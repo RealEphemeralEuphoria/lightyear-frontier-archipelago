@@ -26,7 +26,7 @@ def module_reachable(candidate, name, module_costs, shuffled_modules, owns_item,
         elif milestones.get(name) and not any(candidate.milestone(m) for m in milestones[name]):return False
         if not all(candidate.item(cost) for cost in module_costs[name]):return False
         name=predecessors.get(name)
-    return candidate.construct('MechDock')
+    return candidate.construct('MechDock') and candidate.construct('OilPresser')
 
 def planet_groups_reached(candidate,groups):
     return all(any(candidate.planet_stage_reached(entry['planet'],entry['stage']) for entry in group) for group in groups)
@@ -207,13 +207,14 @@ class ProgressionLogic:
                     if shuffled_modules[name] not in owned_items:return False
                 elif name in module_sources and not (module_sources[name] & milestones):return False
                 return all(item in items for item in module_costs[name])
-            if 'mechdock' in built and all(restoration_tool(name) for name in ('vacuum0','hose0')):
+            mech_fueled='oilpresser' not in constructs or 'oilpresser' in built
+            if mech_fueled and 'mechdock' in built and all(restoration_tool(name) for name in ('vacuum0','hose0')):
                 for crop in (restoration_crops|restoration_drops)-items:
                     items.add(crop);changed=True
             # Candidate route: the final Spike Saw breaks Ancient Scraps,
             # which the Mineral Crusher processes into corrupted Tall Tech.
             # The late quest that grants the Saw is not yet modeled.
-            if ancient_scrap and ancient_scrap not in items and 'mechdock' in built and 'largerockcutter' in built and all(restoration_tool('jackhammer'+str(tier)) for tier in range(8)):
+            if ancient_scrap and ancient_scrap not in items and mech_fueled and 'mechdock' in built and 'largerockcutter' in built and all(restoration_tool('jackhammer'+str(tier)) for tier in range(8)):
                 items.add(ancient_scrap);changed=True
             for output,rows in recipes.items():
                 if output in items:continue
@@ -255,7 +256,9 @@ class ProgressionLogic:
             for output,foods in wild_feed.items():
                 if output not in items and any(food in items for food in foods):
                     items.add(output);changed=True
-            if 'deliverystation' in built:
+            # A working Oil Presser supplies mech fuel. Treat deliveries as
+            # requiring it so progression cannot depend on fuel running out.
+            if 'deliverystation' in built and ('oilpresser' not in constructs or 'oilpresser' in built):
                 for name,row in deliveries.items():
                     if name in completed:continue
                     if story_milestone and name.startswith(('earth_','endgame_')) and story_milestone not in milestones:continue

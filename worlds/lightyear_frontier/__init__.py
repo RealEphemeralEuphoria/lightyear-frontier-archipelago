@@ -267,11 +267,7 @@ class LightyearPrototypeWorld(World):
 
     def early_location_names(self):
         result=set()
-        if self.options.delivery_checks:
-            result.update(row['location_name'] for row in self.selected_deliveries()
-                          if row['game_id'] in OBSERVED_DELIVERIES)
-        if self.options.milestone_checks:result.update({'Delivery Milestone 1','Delivery Milestone 2'})
-        if self.options.quest_objective_checks:result.update({'Quest: First Delivery','Quest: Build Assembler','Quest: Build Seed Extractor'})
+        if self.options.quest_objective_checks:result.update({'Quest: Build Assembler','Quest: Build Seed Extractor'})
         if self.options.observed_quest_events:result.update({'Quest: Find Farmech Ship','Quest: Empty Farmech Ship','Quest: Recycle Farmech Ship','Quest: Build Farm Center','Quest: Interact with Farm Center','Quest: Create a Mound','Quest: Plant a Seed','Quest: Water a Mound'})
         result.update(row['location_name'] for row in self.selected_discoveries() if row['game_id'] in EARLY_DISCOVERIES)
         return result
