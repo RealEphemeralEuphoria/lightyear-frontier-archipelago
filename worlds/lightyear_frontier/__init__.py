@@ -4,7 +4,7 @@ from functools import lru_cache
 import json
 import pkgutil
 from BaseClasses import Item, ItemClassification, Location, Region, LocationProgressType
-from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Toggle
+from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Range, Toggle
 from worlds.AutoWorld import World
 from worlds.generic.Rules import forbid_items_for_player
 from .logic import ProgressionLogic, module_reachable, planet_groups_reached, research_delivery_reachable
@@ -42,7 +42,14 @@ class ItemDiscoveryChecks(Choice):
     option_progression = 1
     option_all = 2
     option_all_candidates = 3
-    default = 1
+    default = 0
+
+class ItemDiscoveryCount(Range):
+    """Maximum non-crop discovery checks to include from the chosen pool. A seed selects the checks once; 260 includes the entire available pool."""
+    display_name = "Item Discovery Count"
+    range_start = 0
+    range_end = 260
+    default = 260
 
 class ArtifactChecks(Choice):
     """Artifact locations: off, 40 IDs checked against a save, or 112 position-based candidates."""
@@ -51,6 +58,13 @@ class ArtifactChecks(Choice):
     option_observed = 1
     option_all_candidates = 2
     default = 1
+
+class ArtifactCheckCount(Range):
+    """Maximum artifacts to include from the chosen pool. Smaller values select a random subset for the seed."""
+    display_name = "Artifact Check Count"
+    range_start = 0
+    range_end = 112
+    default = 20
 
 class RegionRestoreChecks(Toggle):
     """Experimental saved region-health checks; exact restoration logic is incomplete."""
@@ -73,12 +87,13 @@ class DeliveryChecks(DefaultOnToggle):
     display_name = "Delivery Checks"
 
 class DeliveryPool(Choice):
-    """Observed Wheat deliveries, standard colony deliveries, or all candidates including Earth and Orbital Cannon."""
+    """Choose observed Wheat deliveries, the first delivery per colony group, all colony deliveries, or all candidates."""
     display_name = "Delivery Pool"
     option_observed = 0
     option_candidates = 1
     option_standard = 2
-    default = 0
+    option_first_per_group = 3
+    default = 3
 
 class MilestoneChecks(DefaultOnToggle):
     """Include the selected delivery milestone checks."""
@@ -89,14 +104,14 @@ class MilestonePool(Choice):
     display_name = "Milestone Pool"
     option_observed = 0
     option_candidates = 1
-    default = 0
+    default = 1
 
 class ConstructRewardScope(Choice):
     """Experimental only: two tested blueprints, or all milestone construct candidates."""
     display_name = "Building Blueprint Pool"
     option_tested = 0
     option_milestone_candidates = 1
-    default = 0
+    default = 1
 
 class MechUpgradeShuffle(Toggle):
     """Experimental: include milestone chip and mech-module candidates; unverified in game."""
@@ -106,17 +121,24 @@ class RecipeShuffle(Toggle):
     """Experimental milestone recipes; polling gate has an initial unlock window."""
     display_name = "Recipe Shuffle (Experimental)"
 
-class QuestObjectiveChecks(Toggle):
+class QuestObjectiveChecks(DefaultOnToggle):
     """Experimental sample objectives; full quest recovery remains unverified."""
     display_name = "Quest Objective Checks"
 
-class ObservedQuestEvents(Toggle):
+class ObservedQuestEvents(DefaultOnToggle):
     """Add twelve opening/tutorial objectives, including inferred callback IDs."""
     display_name = "Tutorial Quest Checks"
 
-class CompletedQuestChecks(Toggle):
+class CompletedQuestChecks(DefaultOnToggle):
     """Candidate mandatory objectives, mostly checked when quests are saved complete; logic unverified."""
     display_name = "Completed Quest Objective Candidates (Experimental)"
+
+class QuestCheckGranularity(Choice):
+    """Use one objective per quest, or include every supported objective."""
+    display_name = "Quest Check Granularity"
+    option_all_objectives = 0
+    option_one_per_quest = 1
+    default = 1
 
 class EndgameQuestChecks(DefaultOnToggle):
     """Include late story quests, including Save Earth's very large deliveries."""
@@ -132,7 +154,7 @@ class ProgressionPacing(Choice):
     option_guided = 0
     option_balanced = 1
     option_chaos = 2
-    default = 1
+    default = 0
 
 class DeliveryGoal(Choice):
     """Complete a delivery milestone or the experimental full Save Earth story goal."""
@@ -142,12 +164,14 @@ class DeliveryGoal(Choice):
     option_milestone_8 = 8
     option_milestone_13 = 13
     option_save_earth = 14
-    default = 13
+    default = 14
 
 @dataclass
 class LightyearOptions(PerGameCommonOptions):
     item_discovery_checks: ItemDiscoveryChecks
+    item_discovery_count: ItemDiscoveryCount
     artifact_checks: ArtifactChecks
+    artifact_check_count: ArtifactCheckCount
     region_restore_checks: RegionRestoreChecks
     research_delivery_checks: ResearchDeliveryChecks
     crop_discovery_checks: CropDiscoveryChecks
@@ -162,6 +186,7 @@ class LightyearOptions(PerGameCommonOptions):
     quest_objective_checks: QuestObjectiveChecks
     observed_quest_events: ObservedQuestEvents
     completed_quest_checks: CompletedQuestChecks
+    quest_check_granularity: QuestCheckGranularity
     endgame_quest_checks: EndgameQuestChecks
     unverified_check_progression: UnverifiedCheckProgression
     progression_pacing: ProgressionPacing
@@ -227,6 +252,8 @@ class LightyearPrototypeWorld(World):
         if self.options.delivery_pool == DeliveryPool.option_candidates:return DELIVERIES
         if self.options.delivery_pool == DeliveryPool.option_standard:
             return [row for row in DELIVERIES if not row['game_id'].startswith(('Earth_','Endgame_'))]
+        if self.options.delivery_pool == DeliveryPool.option_first_per_group:
+            return [row for row in DELIVERIES if row['tier_candidate']==0 and not row['game_id'].startswith(('Earth_','Endgame_'))]
         return [row for row in DELIVERIES if row['game_id'] in OBSERVED_DELIVERIES]
 
     def selected_milestones(self):
@@ -241,6 +268,11 @@ class LightyearPrototypeWorld(World):
             selected.update((row['game_id'],row) for row in DISCOVERIES if row.get('observed_saved') and not row.get('crop_candidate') and not row.get('mutated_crop_candidate'))
         elif self.options.item_discovery_checks == ItemDiscoveryChecks.option_progression:
             selected.update((row['game_id'],row) for row in DISCOVERIES if row.get('progression_candidate') and not row.get('crop_candidate') and not row.get('mutated_crop_candidate'))
+        count = min(int(self.options.item_discovery_count), len(selected))
+        if count < len(selected):
+            if not hasattr(self, '_sampled_discovery_ids'):
+                self._sampled_discovery_ids = frozenset(self.random.sample(sorted(selected), count))
+            selected = {key: row for key, row in selected.items() if key in self._sampled_discovery_ids}
         if self.options.crop_discovery_checks:
             selected.update((row['game_id'],row) for row in DISCOVERIES if row.get('crop_candidate'))
         if self.options.mutated_crop_discovery_checks:
@@ -248,16 +280,27 @@ class LightyearPrototypeWorld(World):
         return list(selected.values())
 
     def selected_artifacts(self):
-        if self.options.artifact_checks == ArtifactChecks.option_all_candidates:return ARTIFACTS
-        if self.options.artifact_checks == ArtifactChecks.option_observed:return [row for row in ARTIFACTS if row['status']=='observed_in_save']
-        return []
+        if self.options.artifact_checks == ArtifactChecks.option_all_candidates:rows=ARTIFACTS
+        elif self.options.artifact_checks == ArtifactChecks.option_observed:rows=[row for row in ARTIFACTS if row['status']=='observed_in_save']
+        else:rows=[]
+        count=min(int(self.options.artifact_check_count),len(rows))
+        if count < len(rows):
+            if not hasattr(self,'_sampled_artifact_ids'):
+                self._sampled_artifact_ids=frozenset(self.random.sample(sorted(row['location_id'] for row in rows),count))
+            rows=[row for row in rows if row['location_id'] in self._sampled_artifact_ids]
+        return rows
 
     def selected_completed_quests(self):
         if not self.options.completed_quest_checks:return []
         late={'SavingEarth','CallEarth','AllThrivingCall','SignalEnhancer','TheSignal'}
-        return [row for row in COMPLETED_QUESTS
+        rows=[row for row in COMPLETED_QUESTS
                 if 'PLACEHOLDER' not in row['location_name'].upper()
                 and (self.options.endgame_quest_checks or row['quest'] not in late)]
+        if self.options.quest_check_granularity == QuestCheckGranularity.option_one_per_quest:
+            selected={}
+            for row in rows:selected.setdefault((row['scope'],row['quest']),row)
+            return list(selected.values())
+        return rows
 
     def early_items_for_pacing(self):
         if self.options.progression_pacing == ProgressionPacing.option_chaos:return []

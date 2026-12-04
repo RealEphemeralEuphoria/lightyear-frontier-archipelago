@@ -32,6 +32,15 @@ Give `dist/lightyear_frontier.apworld` to the person generating the multiworld,
 or upload it to your tracker. The game is listed as **Lightyear Frontier
 Prototype**. Use the matching YAML when generating the seed.
 
+Start with [Lightyear-Curated.yaml](examples/Lightyear-Curated.yaml) for 134
+checks: one objective per quest, milestone checks, first deliveries, and 20
+artifacts. The comments explain how to add more discoveries, artifacts,
+deliveries, or quest objectives. Change `name` to your slot name before
+generating. The sample uses the experimental Save Earth goal.
+These defaults differ from older prototype YAMLs. To retain every artifact and
+quest objective when regenerating an older configuration, set
+`artifact_check_count: 112` and `quest_check_granularity: all_objectives`.
+
 ## Connect your game
 
 1. Create a new world, save before making any deliveries, and close the game.
@@ -79,3 +88,5 @@ it does not uninstall UE4SS.
   item pool, but the game can briefly unlock one before its Archipelago item
   arrives, allowing it to be used early.
 - **Test Token:** A filler item with no in-game effect.
+- The larger discovery pools contain some checks whose access rules are not
+  yet established; full-accessibility generation can warn about them.

@@ -1,0 +1,60 @@
+# Change this to your Archipelago slot name.
+name: LightyearTest
+game: Lightyear Frontier Prototype
+
+Lightyear Frontier Prototype:
+  # true / false: Add checks for deliveries.
+  delivery_checks: true
+  # observed: First three Wheat deliveries.
+  # first_per_group: First delivery for each of 15 colony resource groups.
+  # standard: All 150 colony deliveries.
+  # candidates: 165 deliveries, including Earth and orbital deliveries.
+  delivery_pool: first_per_group
+  # true / false: Add delivery milestone checks.
+  milestone_checks: true
+  # observed: First two milestones. candidates: All 13 delivery milestones.
+  milestone_pool: candidates
+
+  # true / false: Add the four early delivery and building objectives.
+  quest_objective_checks: true
+  # true / false: Add twelve opening and tutorial objectives.
+  observed_quest_events: true
+  # true / false: Add quest objectives.
+  completed_quest_checks: true
+  # one_per_quest: One objective per quest.
+  # all_objectives: Every supported objective.
+  quest_check_granularity: one_per_quest
+  # true / false: Include late story quests when quest checks are enabled.
+  endgame_quest_checks: true
+
+  # Non-crop first discoveries: 'off', progression, all, all_candidates.
+  # all includes saved discoveries; all_candidates also includes unverified IDs.
+  item_discovery_checks: 'off'
+  # Choose 0-260 non-crop discoveries from the selected pool. 260 includes
+  # the whole pool; smaller numbers select that many checks for the seed.
+  item_discovery_count: 260
+  # true / false: Add first discoveries of normal and mutated crops.
+  crop_discovery_checks: false
+  mutated_crop_discovery_checks: false
+  # 'off': No artifacts. observed: 40 save-matched IDs.
+  # all_candidates: All 112 mapped IDs, including 72 inferred IDs.
+  artifact_checks: observed
+  # Choose 0-112 artifacts from the selected pool. The observed pool has 40.
+  artifact_check_count: 20
+  # true / false: Add experimental region and research checks.
+  region_restore_checks: false
+  research_delivery_checks: false
+
+  # tested: Two tested blueprints. milestone_candidates: 58 blueprints.
+  construct_reward_scope: milestone_candidates
+  # true / false: Shuffle mech modules and chips.
+  mech_upgrade_shuffle: false
+  # true / false: Shuffle recipes. Keep false until the gate is fixed.
+  recipe_shuffle: false
+  # guided: Three local early blueprints. balanced: One early blueprint.
+  # chaos: No early placement preference.
+  progression_pacing: guided
+  # true / false: Allow progression at checks with incomplete logic.
+  unverified_check_progression: false
+  # milestone_2, milestone_4, milestone_8, milestone_13, or save_earth.
+  delivery_goal: save_earth
