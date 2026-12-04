@@ -1,0 +1,2684 @@
+[
+  {
+    "candidate_id": "QFlow_AllThrivingCall:36C9A5E8-4615D43D-552477BD-1324BCC2",
+    "location_id": 1079000000,
+    "location_name": "Quest: Hero of the Frontier — Interact with the Delivery Cannon [36C9A5E8]",
+    "scope": "shared",
+    "quest": "AllThrivingCall",
+    "objective": "__completed_quest_only__:36C9A5E8-4615D43D-552477BD-1324BCC2",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_Automator:9E3C640A-45B8CE8B-F17B83A7-4311B74F",
+    "location_id": 1079000001,
+    "location_name": "Quest: Automation — Set Auto-Craft on any recipe in connected Crafting Construct [9E3C640A]",
+    "scope": "shared",
+    "quest": "Automator",
+    "objective": "__completed_quest_only__:9E3C640A-45B8CE8B-F17B83A7-4311B74F",
+    "construct_groups": [
+      [
+        "Pipe"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Automator:B1FF0FBE-4B57ECCE-33225581-E9FA5180",
+    "location_id": 1079000002,
+    "location_name": "Quest: Automation — Use Automation Pipes to connect a Storage Construct to any Crafting Construct [B1FF0FBE]",
+    "scope": "shared",
+    "quest": "Automator",
+    "objective": "__completed_quest_only__:B1FF0FBE-4B57ECCE-33225581-E9FA5180",
+    "construct_groups": [
+      [
+        "Pipe"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_CallEarth:76D73884-4CF74AC9-6657FAAA-5B8FAB40",
+    "location_id": 1079000003,
+    "location_name": "Quest: Contact Earth — Interact with the Delivery Cannon to Call Earth [76D73884]",
+    "scope": "shared",
+    "quest": "CallEarth",
+    "objective": "__completed_quest_only__:76D73884-4CF74AC9-6657FAAA-5B8FAB40",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_Coziness:E53A2E13-41B48DD8-6A802D8A-8BE4B553",
+    "location_id": 1079000004,
+    "location_name": "Quest: Cozy Home — Build Decorations within Home Area [E53A2E13]",
+    "scope": "shared",
+    "quest": "Coziness",
+    "objective": "__completed_quest_only__:E53A2E13-41B48DD8-6A802D8A-8BE4B553",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_Craft:B64AA341-4EF20300-96C2A984-A3D7A755",
+    "location_id": 1079000155,
+    "location_name": "Quest: Craft Seeds — Craft any Seed in Seed Extractor [B64AA341]",
+    "scope": "shared",
+    "quest": "Craft",
+    "objective": "__completed_quest_only__:B64AA341-4EF20300-96C2A984-A3D7A755",
+    "construct_groups": [
+      [
+        "SeedMaker"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_CraftAssembler:64ED4DF8-402AD029-B47B39AB-9EFE6E6D",
+    "location_id": 1079000005,
+    "location_name": "Quest: Basic Crafting — Craft [64ED4DF8]",
+    "scope": "shared",
+    "quest": "CraftAssembler",
+    "objective": "__completed_quest_only__:64ED4DF8-402AD029-B47B39AB-9EFE6E6D",
+    "construct_groups": [
+      [
+        "Assembler"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_CraftAssembler:ED1235F4-4368EFC5-28702E9E-D6ECC893",
+    "location_id": 1079000006,
+    "location_name": "Quest: Basic Crafting — Construct [ED1235F4]",
+    "scope": "shared",
+    "quest": "CraftAssembler",
+    "objective": "__completed_quest_only__:ED1235F4-4368EFC5-28702E9E-D6ECC893",
+    "construct_groups": [
+      [
+        "Assembler"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_CraftBuff:20191148-40F06E65-94AE588A-35D4BB69",
+    "location_id": 1079000007,
+    "location_name": "Quest: Crafting Efficiency — Build Furnace under roof to get Increased Efficiency [20191148]",
+    "scope": "personal",
+    "quest": "CraftBuff",
+    "objective": "__completed_quest_only__:20191148-40F06E65-94AE588A-35D4BB69",
+    "construct_groups": [
+      [
+        "Furnace"
+      ]
+    ],
+    "item_groups": [
+      [
+        "BronzeBar"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_CraftBuff:7BA04DE4-417DF5CE-B2072783-2D81A31F",
+    "location_id": 1079000008,
+    "location_name": "Quest: Crafting Efficiency — Craft a Bronze Bar in Furnace [7BA04DE4]",
+    "scope": "personal",
+    "quest": "CraftBuff",
+    "objective": "__completed_quest_only__:7BA04DE4-417DF5CE-B2072783-2D81A31F",
+    "construct_groups": [
+      [
+        "Furnace"
+      ]
+    ],
+    "item_groups": [
+      [
+        "BronzeBar"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Cryolis1:E4CD1F8C-48A87D0A-64DD2BA5-BE778498",
+    "location_id": 1079000009,
+    "location_name": "Quest: Cryolis Struggling — Send enough deliveries to help Cryolis recover [E4CD1F8C]",
+    "scope": "shared",
+    "quest": "Cryolis1",
+    "objective": "__completed_quest_only__:E4CD1F8C-48A87D0A-64DD2BA5-BE778498",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Recovering"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Cryolis2:2115133B-4CC2189D-46298FA7-4A20ABD2",
+    "location_id": 1079000010,
+    "location_name": "Quest: Cryolis Recovering — Send enough deliveries to help Cryolis stabilize [2115133B]",
+    "scope": "shared",
+    "quest": "Cryolis2",
+    "objective": "__completed_quest_only__:2115133B-4CC2189D-46298FA7-4A20ABD2",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Stabilizing"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Cryolis3:D803F590-4AB156A6-5C6A5CAC-FCD70FDD",
+    "location_id": 1079000011,
+    "location_name": "Quest: Cryolis Stabilizing — Send enough deliveries to help Cryolis thrive [D803F590]",
+    "scope": "shared",
+    "quest": "Cryolis3",
+    "objective": "__completed_quest_only__:D803F590-4AB156A6-5C6A5CAC-FCD70FDD",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Delivery:86388866-465ACBF3-8E9B9CAA-6EBCC387",
+    "location_id": 1079000156,
+    "location_name": "Quest: First Delivery — Open Resource Scanner in World Map to find resources [86388866]",
+    "scope": "shared",
+    "quest": "Delivery",
+    "objective": "__completed_quest_only__:86388866-465ACBF3-8E9B9CAA-6EBCC387",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "requires_first_delivery": true
+  },
+  {
+    "candidate_id": "QFlow_Delivery:A87D7C65-44CFFADB-2BFFA7B7-5E09E31E",
+    "location_id": 1079000157,
+    "location_name": "Quest: First Delivery — Build Delivery Cannon [A87D7C65]",
+    "scope": "shared",
+    "quest": "Delivery",
+    "objective": "__completed_quest_only__:A87D7C65-44CFFADB-2BFFA7B7-5E09E31E",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "event_objective": "Construct.DeliveryStation1"
+  },
+  {
+    "candidate_id": "QFlow_Delivery:FE658718-4C39BD9C-D6B0BAB5-151D9084",
+    "location_id": 1079000158,
+    "location_name": "Quest: First Delivery — Interact with Delivery Cannon [FE658718]",
+    "scope": "shared",
+    "quest": "Delivery",
+    "objective": "__completed_quest_only__:FE658718-4C39BD9C-D6B0BAB5-151D9084",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "event_objective": "Flag.(GameplayTags=((TagName=\"Flag.Player.InteractedWithDelivery\")))"
+  },
+  {
+    "candidate_id": "QFlow_DianeBoneSample:30F3AB86-43FAF90A-B885CF9F-1D5FDF06",
+    "location_id": 1079000012,
+    "location_name": "Quest: Diane: The Echidna Sample — Wait for Echidna to appear and drop a scale [30F3AB86]",
+    "scope": "shared",
+    "quest": "DianeBoneSample",
+    "objective": "__completed_quest_only__:30F3AB86-43FAF90A-B885CF9F-1D5FDF06",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeBoneSample:5489386B-4996EB29-AD653A84-ACCC43F4",
+    "location_id": 1079000013,
+    "location_name": "Quest: Diane: The Echidna Sample — Collect Bone Sample [5489386B]",
+    "scope": "shared",
+    "quest": "DianeBoneSample",
+    "objective": "__completed_quest_only__:5489386B-4996EB29-AD653A84-ACCC43F4",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeBoneSample:57B8DE32-400F2740-5041F096-0DA1E97D",
+    "location_id": 1079000014,
+    "location_name": "Quest: Diane: The Echidna Sample — Bring the Bone Sample back to Diane [57B8DE32]",
+    "scope": "shared",
+    "quest": "DianeBoneSample",
+    "objective": "__completed_quest_only__:57B8DE32-400F2740-5041F096-0DA1E97D",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeBoneSample:7A6E54AF-430D3392-D7E95B9B-0ADB2E70",
+    "location_id": 1079000015,
+    "location_name": "Quest: Diane: The Echidna Sample — Bring the Echidna Scale back to Diane [7A6E54AF]",
+    "scope": "shared",
+    "quest": "DianeBoneSample",
+    "objective": "__completed_quest_only__:7A6E54AF-430D3392-D7E95B9B-0ADB2E70",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeBoneSample:9C4CD9C3-428B1F10-B9EA7EAD-7714DD10",
+    "location_id": 1079000016,
+    "location_name": "Quest: Diane: The Echidna Sample — Collect Echidna Scale [9C4CD9C3]",
+    "scope": "shared",
+    "quest": "DianeBoneSample",
+    "objective": "__completed_quest_only__:9C4CD9C3-428B1F10-B9EA7EAD-7714DD10",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeBoneSample:BA5A37D0-42F044F0-34E4068A-8B8C8411",
+    "location_id": 1079000017,
+    "location_name": "Quest: Diane: The Echidna Sample — Destination [BA5A37D0]",
+    "scope": "shared",
+    "quest": "DianeBoneSample",
+    "objective": "__completed_quest_only__:BA5A37D0-42F044F0-34E4068A-8B8C8411",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeBoneSample:D396BC86-40C427AC-93B7E4BD-36836C96",
+    "location_id": 1079000018,
+    "location_name": "Quest: Diane: The Echidna Sample — Destination [D396BC86]",
+    "scope": "shared",
+    "quest": "DianeBoneSample",
+    "objective": "__completed_quest_only__:D396BC86-40C427AC-93B7E4BD-36836C96",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeBuildOutpost:15662966-408E606D-1D09C586-16CC6EAF",
+    "location_id": 1079000019,
+    "location_name": "Quest: Diane: Build Outpost — UnassignedOutpost [15662966]",
+    "scope": "shared",
+    "quest": "DianeBuildOutpost",
+    "objective": "__completed_quest_only__:15662966-408E606D-1D09C586-16CC6EAF",
+    "construct_groups": [
+      [
+        "NpcHomeHolder"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeBuildOutpost:19E50BE8-48B5CC5D-C771A880-4E2B113E",
+    "location_id": 1079000020,
+    "location_name": "Quest: Diane: Build Outpost — Assign Diane to an Outpost [19E50BE8]",
+    "scope": "shared",
+    "quest": "DianeBuildOutpost",
+    "objective": "__completed_quest_only__:19E50BE8-48B5CC5D-C771A880-4E2B113E",
+    "construct_groups": [
+      [
+        "NpcHomeHolder"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeBuildOutpost:2A9EF2AD-4A82F3B9-3DB69C93-5B78D9E8",
+    "location_id": 1079000021,
+    "location_name": "Quest: Diane: Build Outpost — Dialogue [2A9EF2AD]",
+    "scope": "shared",
+    "quest": "DianeBuildOutpost",
+    "objective": "__completed_quest_only__:2A9EF2AD-4A82F3B9-3DB69C93-5B78D9E8",
+    "construct_groups": [
+      [
+        "NpcHomeHolder"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeBuildOutpost:9DEA0662-44BC6AE4-09876E82-7256F816",
+    "location_id": 1079000022,
+    "location_name": "Quest: Diane: Build Outpost — Dialogue [9DEA0662]",
+    "scope": "shared",
+    "quest": "DianeBuildOutpost",
+    "objective": "__completed_quest_only__:9DEA0662-44BC6AE4-09876E82-7256F816",
+    "construct_groups": [
+      [
+        "NpcHomeHolder"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeDecor1:66D42EA8-43669777-5AE22DA1-6C097005",
+    "location_id": 1079000023,
+    "location_name": "Quest: Diane: Decorate Outpost — Dialogue [66D42EA8]",
+    "scope": "shared",
+    "quest": "DianeDecor1",
+    "objective": "__completed_quest_only__:66D42EA8-43669777-5AE22DA1-6C097005",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeDecor2:1FF2EBE8-47BD28BF-62D539B2-19E61EB9",
+    "location_id": 1079000024,
+    "location_name": "Quest: Diane: Decorate Outpost Part 2 — Dialogue [1FF2EBE8]",
+    "scope": "shared",
+    "quest": "DianeDecor2",
+    "objective": "__completed_quest_only__:1FF2EBE8-47BD28BF-62D539B2-19E61EB9",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeEggScraps:973B034A-45109E23-2F9D29B2-6BE7F7F9",
+    "location_id": 1079000025,
+    "location_name": "Quest: Diane: Gather Egg Shards — Dialogue [973B034A]",
+    "scope": "shared",
+    "quest": "DianeEggScraps",
+    "objective": "__completed_quest_only__:973B034A-45109E23-2F9D29B2-6BE7F7F9",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeEggScraps:B6921394-49903BD4-87FD2A9F-FF7FBF1B",
+    "location_id": 1079000026,
+    "location_name": "Quest: Diane: Gather Egg Shards — Dialogue [B6921394]",
+    "scope": "shared",
+    "quest": "DianeEggScraps",
+    "objective": "__completed_quest_only__:B6921394-49903BD4-87FD2A9F-FF7FBF1B",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeEggScraps:BC4D8FE6-4E37348F-39C8D8B9-0BF14A1F",
+    "location_id": 1079000027,
+    "location_name": "Quest: Diane: Gather Egg Shards — Destination [BC4D8FE6]",
+    "scope": "shared",
+    "quest": "DianeEggScraps",
+    "objective": "__completed_quest_only__:BC4D8FE6-4E37348F-39C8D8B9-0BF14A1F",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeEggScraps:C8FB532E-43D2B5A5-792CF99A-9D9C77A4",
+    "location_id": 1079000028,
+    "location_name": "Quest: Diane: Gather Egg Shards — Wait for Diane to analyze the Egg Shards [C8FB532E]",
+    "scope": "shared",
+    "quest": "DianeEggScraps",
+    "objective": "__completed_quest_only__:C8FB532E-43D2B5A5-792CF99A-9D9C77A4",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeEnding:3A1F6F4B-417766C9-32BEADBB-486A0459",
+    "location_id": 1079000029,
+    "location_name": "Quest: Diane: A Close Encounter — Ask Diane about her Findings [3A1F6F4B]",
+    "scope": "shared",
+    "quest": "DianeEnding",
+    "objective": "__completed_quest_only__:3A1F6F4B-417766C9-32BEADBB-486A0459",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "CrobEgg",
+        "CrystalDeerEgg",
+        "MoxEgg",
+        "RatscallionEgg",
+        "StalktailEgg",
+        "TookanEgg"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeEnding:77777EC4-4A86B8D5-A08A68A2-9B86F87E",
+    "location_id": 1079000030,
+    "location_name": "Quest: Diane: A Close Encounter — Destination [77777EC4]",
+    "scope": "shared",
+    "quest": "DianeEnding",
+    "objective": "__completed_quest_only__:77777EC4-4A86B8D5-A08A68A2-9B86F87E",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "CrobEgg",
+        "CrystalDeerEgg",
+        "MoxEgg",
+        "RatscallionEgg",
+        "StalktailEgg",
+        "TookanEgg"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeEnding:A68E0E05-423840E8-12E55A90-71BE81D9",
+    "location_id": 1079000031,
+    "location_name": "Quest: Diane: A Close Encounter — Set up Biometric Scanner [A68E0E05]",
+    "scope": "shared",
+    "quest": "DianeEnding",
+    "objective": "__completed_quest_only__:A68E0E05-423840E8-12E55A90-71BE81D9",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "CrobEgg",
+        "CrystalDeerEgg",
+        "MoxEgg",
+        "RatscallionEgg",
+        "StalktailEgg",
+        "TookanEgg"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeEnding:BA42C583-4ADE0BD7-3877D384-0BCFF203",
+    "location_id": 1079000032,
+    "location_name": "Quest: Diane: A Close Encounter — Talk to Diane about the Echidna encounter [BA42C583]",
+    "scope": "shared",
+    "quest": "DianeEnding",
+    "objective": "__completed_quest_only__:BA42C583-4ADE0BD7-3877D384-0BCFF203",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "CrobEgg",
+        "CrystalDeerEgg",
+        "MoxEgg",
+        "RatscallionEgg",
+        "StalktailEgg",
+        "TookanEgg"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeEnding:C51222FC-406B563A-F37599BD-49DAD357",
+    "location_id": 1079000033,
+    "location_name": "Quest: Diane: A Close Encounter — Meet up with Diane [C51222FC]",
+    "scope": "shared",
+    "quest": "DianeEnding",
+    "objective": "__completed_quest_only__:C51222FC-406B563A-F37599BD-49DAD357",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "CrobEgg",
+        "CrystalDeerEgg",
+        "MoxEgg",
+        "RatscallionEgg",
+        "StalktailEgg",
+        "TookanEgg"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeEnding:F62942D5-466EE681-15F09FA0-A3146405",
+    "location_id": 1079000034,
+    "location_name": "Quest: Diane: A Close Encounter — DeliverItem [F62942D5]",
+    "scope": "shared",
+    "quest": "DianeEnding",
+    "objective": "__completed_quest_only__:F62942D5-466EE681-15F09FA0-A3146405",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "CrobEgg",
+        "CrystalDeerEgg",
+        "MoxEgg",
+        "RatscallionEgg",
+        "StalktailEgg",
+        "TookanEgg"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeHappyAnimals:1C55BB84-49BFABDB-83AC71AC-F1E1CF8C",
+    "location_id": 1079000035,
+    "location_name": "Quest: Diane: Animal Care — Dialogue [1C55BB84]",
+    "scope": "shared",
+    "quest": "DianeHappyAnimals",
+    "objective": "__completed_quest_only__:1C55BB84-49BFABDB-83AC71AC-F1E1CF8C",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeHappyAnimals:503A764D-400AE722-12D383A9-502D2435",
+    "location_id": 1079000036,
+    "location_name": "Quest: Diane: Animal Care — RanchAnimalsHappy [503A764D]",
+    "scope": "shared",
+    "quest": "DianeHappyAnimals",
+    "objective": "__completed_quest_only__:503A764D-400AE722-12D383A9-502D2435",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeHappyAnimals:569F2F4C-42ACAFF1-B794F1BE-17B835DD",
+    "location_id": 1079000037,
+    "location_name": "Quest: Diane: Animal Care — Gift any Farm Animal resource to Diane [569F2F4C]",
+    "scope": "shared",
+    "quest": "DianeHappyAnimals",
+    "objective": "__completed_quest_only__:569F2F4C-42ACAFF1-B794F1BE-17B835DD",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_DianeHouse:14B131D0-4B9D2BE3-2441159C-4EE33635",
+    "location_id": 1079000038,
+    "location_name": "Quest: Diane: Moving In — Dialogue [14B131D0]",
+    "scope": "shared",
+    "quest": "DianeHouse",
+    "objective": "__completed_quest_only__:14B131D0-4B9D2BE3-2441159C-4EE33635",
+    "construct_groups": [
+      [
+        "DianeHouse"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeHouse:1CEE6B04-4D92BEFF-C85D3BB9-BEBA948B",
+    "location_id": 1079000039,
+    "location_name": "Quest: Diane: Moving In — NPCConstruct [1CEE6B04]",
+    "scope": "shared",
+    "quest": "DianeHouse",
+    "objective": "__completed_quest_only__:1CEE6B04-4D92BEFF-C85D3BB9-BEBA948B",
+    "construct_groups": [
+      [
+        "DianeHouse"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeHouse:210D8214-42F2FBA6-A112C18A-FFCA9F00",
+    "location_id": 1079000040,
+    "location_name": "Quest: Diane: Moving In — Dialogue [210D8214]",
+    "scope": "shared",
+    "quest": "DianeHouse",
+    "objective": "__completed_quest_only__:210D8214-42F2FBA6-A112C18A-FFCA9F00",
+    "construct_groups": [
+      [
+        "DianeHouse"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_DianeHouse:355DC80D-48219475-32C26F80-BD7CFC2E",
+    "location_id": 1079000041,
+    "location_name": "Quest: Diane: Moving In — Wait until tomorrow [355DC80D]",
+    "scope": "shared",
+    "quest": "DianeHouse",
+    "objective": "__completed_quest_only__:355DC80D-48219475-32C26F80-BD7CFC2E",
+    "construct_groups": [
+      [
+        "DianeHouse"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Energy:BB6AC8AB-4A190D68-808B8385-A7F8DD39",
+    "location_id": 1079000042,
+    "location_name": "Quest: Energized Production — Construct [BB6AC8AB]",
+    "scope": "shared",
+    "quest": "Energy",
+    "objective": "__completed_quest_only__:BB6AC8AB-4A190D68-808B8385-A7F8DD39",
+    "construct_groups": [
+      [
+        "DieselGenerator"
+      ],
+      [
+        "Seedmaker2"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Energy:BB9E0FED-41285300-54DE34BA-0C6A289C",
+    "location_id": 1079000043,
+    "location_name": "Quest: Energized Production — Add any Fuel/Oil to a Generator to activate it [BB9E0FED]",
+    "scope": "shared",
+    "quest": "Energy",
+    "objective": "__completed_quest_only__:BB9E0FED-41285300-54DE34BA-0C6A289C",
+    "construct_groups": [
+      [
+        "DieselGenerator"
+      ],
+      [
+        "Seedmaker2"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Energy:E42FF7E4-404491E8-16EAB9A8-60F21CF7",
+    "location_id": 1079000044,
+    "location_name": "Quest: Energized Production — Construct [E42FF7E4]",
+    "scope": "shared",
+    "quest": "Energy",
+    "objective": "__completed_quest_only__:E42FF7E4-404491E8-16EAB9A8-60F21CF7",
+    "construct_groups": [
+      [
+        "DieselGenerator"
+      ],
+      [
+        "Seedmaker2"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_FeedCritter:1C62D072-48E4F2AA-687ED18C-50F98228",
+    "location_id": 1079000045,
+    "location_name": "Quest: Sharing is Caring — Feed an animal [1C62D072]",
+    "scope": "personal",
+    "quest": "FeedCritter",
+    "objective": "__completed_quest_only__:1C62D072-48E4F2AA-687ED18C-50F98228",
+    "construct_groups": [
+      [
+        "FoodProcessor"
+      ]
+    ],
+    "item_groups": [
+      [
+        "CritterFood1",
+        "CritterFood2",
+        "CritterFood3"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_FeedCritter:1E97898B-4F26A6F3-86F9FB8E-1849C155",
+    "location_id": 1079000046,
+    "location_name": "Quest: Sharing is Caring — Construct [1E97898B]",
+    "scope": "personal",
+    "quest": "FeedCritter",
+    "objective": "__completed_quest_only__:1E97898B-4F26A6F3-86F9FB8E-1849C155",
+    "construct_groups": [
+      [
+        "FoodProcessor"
+      ]
+    ],
+    "item_groups": [
+      [
+        "CritterFood1",
+        "CritterFood2",
+        "CritterFood3"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_FeedCritter:D5C15DF3-427F0689-8501E78C-EB9E4FFD",
+    "location_id": 1079000047,
+    "location_name": "Quest: Sharing is Caring — Craft Fodder in Dehydrator Oven [D5C15DF3]",
+    "scope": "personal",
+    "quest": "FeedCritter",
+    "objective": "__completed_quest_only__:D5C15DF3-427F0689-8501E78C-EB9E4FFD",
+    "construct_groups": [
+      [
+        "FoodProcessor"
+      ]
+    ],
+    "item_groups": [
+      [
+        "CritterFood1",
+        "CritterFood2",
+        "CritterFood3"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Fertilizer:A327B039-43BC1EF3-BEBB628C-81995CF1",
+    "location_id": 1079000048,
+    "location_name": "Quest: Dirty Work II — Use Fertilizer Spreader to spread Fertilizer on any Mound [A327B039]",
+    "scope": "shared",
+    "quest": "Fertilizer",
+    "objective": "__completed_quest_only__:A327B039-43BC1EF3-BEBB628C-81995CF1",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "FertilizerX2"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Fertilizer:BAB3FF08-4A8A5F4D-6C41BB8C-AD2C8CB9",
+    "location_id": 1079000049,
+    "location_name": "Quest: Dirty Work II — Craft Yield Fertilizer X2 in Fertilizer Infuser [BAB3FF08]",
+    "scope": "shared",
+    "quest": "Fertilizer",
+    "objective": "__completed_quest_only__:BAB3FF08-4A8A5F4D-6C41BB8C-AD2C8CB9",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "FertilizerX2"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_FindMech:0F2A4010-4F924F15-B8CC8093-C7A56EE7",
+    "location_id": 1079000134,
+    "location_name": "Quest: Find Your Mech — Use Repair Drill to repair damaged Mech Leg [0F2A4010]",
+    "scope": "personal",
+    "quest": "FindMech",
+    "objective": "__completed_quest_only__:0F2A4010-4F924F15-B8CC8093-C7A56EE7",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_FindMech:3F4C231D-453DB126-6651C5A8-D7AEB13B",
+    "location_id": 1079000135,
+    "location_name": "Quest: Find Your Mech — Hold to enter Mech [3F4C231D]",
+    "scope": "personal",
+    "quest": "FindMech",
+    "objective": "__completed_quest_only__:3F4C231D-453DB126-6651C5A8-D7AEB13B",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_FindMech:6E69EEAF-4E619145-A4DD6183-BEBDCC2E",
+    "location_id": 1079000136,
+    "location_name": "Quest: Find Your Mech — Flip Mech [6E69EEAF]",
+    "scope": "personal",
+    "quest": "FindMech",
+    "objective": "__completed_quest_only__:6E69EEAF-4E619145-A4DD6183-BEBDCC2E",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_FindMech:9C5EE6E0-48CDECC6-6D32A999-C0408DB2",
+    "location_id": 1079000050,
+    "location_name": "Quest: Find Your Mech — Find your Mech [9C5EE6E0]",
+    "scope": "personal",
+    "quest": "FindMech",
+    "objective": "__completed_quest_only__:9C5EE6E0-48CDECC6-6D32A999-C0408DB2",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_Fuel:1F9A3FD4-492001ED-CF788C9F-E5192645",
+    "location_id": 1079000051,
+    "location_name": "Quest: Fuel Your Mech — Construct [1F9A3FD4]",
+    "scope": "personal",
+    "quest": "Fuel",
+    "objective": "__completed_quest_only__:1F9A3FD4-492001ED-CF788C9F-E5192645",
+    "construct_groups": [
+      [
+        "OilPresser"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Fuel:DC8534FC-4A3EFD8A-2CD9EFA1-E9612A28",
+    "location_id": 1079000052,
+    "location_name": "Quest: Fuel Your Mech — Craft any Oil in Oil Presser [DC8534FC]",
+    "scope": "personal",
+    "quest": "Fuel",
+    "objective": "__completed_quest_only__:DC8534FC-4A3EFD8A-2CD9EFA1-E9612A28",
+    "construct_groups": [
+      [
+        "OilPresser"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_GreetColonies:206834BF-49D8F5FB-E29C41A5-0D923E86",
+    "location_id": 1079000137,
+    "location_name": "Quest: Reaching Out — Contact Verdemere [206834BF]",
+    "scope": "shared",
+    "quest": "GreetColonies",
+    "objective": "__completed_quest_only__:206834BF-49D8F5FB-E29C41A5-0D923E86",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_GreetColonies:2E40B0FB-4A04536C-E3BC3C8E-48F31969",
+    "location_id": 1079000138,
+    "location_name": "Quest: Reaching Out — Contact Hewstone Outpost [2E40B0FB]",
+    "scope": "shared",
+    "quest": "GreetColonies",
+    "objective": "__completed_quest_only__:2E40B0FB-4A04536C-E3BC3C8E-48F31969",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_GreetColonies:67CB6748-46912BC5-A4A13CA1-2BA1E77D",
+    "location_id": 1079000139,
+    "location_name": "Quest: Reaching Out — Contact Tempest Prime [67CB6748]",
+    "scope": "shared",
+    "quest": "GreetColonies",
+    "objective": "__completed_quest_only__:67CB6748-46912BC5-A4A13CA1-2BA1E77D",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_GreetColonies:C60594F9-4B5872C0-4F2115A6-4461F8FB",
+    "location_id": 1079000140,
+    "location_name": "Quest: Reaching Out — Contact Wildernest [C60594F9]",
+    "scope": "shared",
+    "quest": "GreetColonies",
+    "objective": "__completed_quest_only__:C60594F9-4B5872C0-4F2115A6-4461F8FB",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_GreetColonies:FE24D195-48F5C095-2C68D28F-904C3351",
+    "location_id": 1079000141,
+    "location_name": "Quest: Reaching Out — Contact Cryolis [FE24D195]",
+    "scope": "shared",
+    "quest": "GreetColonies",
+    "objective": "__completed_quest_only__:FE24D195-48F5C095-2C68D28F-904C3351",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_Hewstone1:C3B907BE-46723024-E8FF828A-75C39A8A",
+    "location_id": 1079000053,
+    "location_name": "Quest: Hewstone Outpost Struggling — Send enough deliveries to help Hewstone Outpost recover [C3B907BE]",
+    "scope": "shared",
+    "quest": "Hewstone1",
+    "objective": "__completed_quest_only__:C3B907BE-46723024-E8FF828A-75C39A8A",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Hewstone",
+          "stage": "Recovering"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Hewstone2:3BF02F3E-4CCF4E7F-FF4F27A1-9BB1A9FE",
+    "location_id": 1079000054,
+    "location_name": "Quest: Hewstone Outpost Recovering — Send enough deliveries to help Hewstone Outpost stabilize [3BF02F3E]",
+    "scope": "shared",
+    "quest": "Hewstone2",
+    "objective": "__completed_quest_only__:3BF02F3E-4CCF4E7F-FF4F27A1-9BB1A9FE",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Hewstone",
+          "stage": "Stabilizing"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Hewstone3:2CDF17FA-4E0F845F-1F8A4CA0-A277DF94",
+    "location_id": 1079000055,
+    "location_name": "Quest: Hewstone Outpost Stabilizing — Send enough deliveries to help Hewstone Outpost thrive [2CDF17FA]",
+    "scope": "shared",
+    "quest": "Hewstone3",
+    "objective": "__completed_quest_only__:2CDF17FA-4E0F845F-1F8A4CA0-A277DF94",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Hewstone",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_LolaRepaintShip:917F0255-4AFC13A5-AED3AEBE-3CF249AA",
+    "location_id": 1079000056,
+    "location_name": "Quest: PLACEHOLDER Lola: Repainting Ship — Dialogue [917F0255]",
+    "scope": "shared",
+    "quest": "LolaRepaintShip",
+    "objective": "__completed_quest_only__:917F0255-4AFC13A5-AED3AEBE-3CF249AA",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_LolaRepaintShip:AA29D141-4071F728-51E475A9-953B5B11",
+    "location_id": 1079000057,
+    "location_name": "Quest: PLACEHOLDER Lola: Repainting Ship — CollectItem [AA29D141]",
+    "scope": "shared",
+    "quest": "LolaRepaintShip",
+    "objective": "__completed_quest_only__:AA29D141-4071F728-51E475A9-953B5B11",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_LolaRepaintShip:DE3D1C18-4B8B54F1-14BA38A7-1E830365",
+    "location_id": 1079000058,
+    "location_name": "Quest: PLACEHOLDER Lola: Repainting Ship — Dialogue [DE3D1C18]",
+    "scope": "shared",
+    "quest": "LolaRepaintShip",
+    "objective": "__completed_quest_only__:DE3D1C18-4B8B54F1-14BA38A7-1E830365",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_LolaShopWares:0136D94E-4448B60F-017D849E-5B840EFA",
+    "location_id": 1079000059,
+    "location_name": "Quest: PLACEHOLDER Lola: Obtain Shop Wares — Dialogue [0136D94E]",
+    "scope": "shared",
+    "quest": "LolaShopWares",
+    "objective": "__completed_quest_only__:0136D94E-4448B60F-017D849E-5B840EFA",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_LolaUpgradeShip:3EFF8C58-40996164-189042B6-C0F7FDF2",
+    "location_id": 1079000060,
+    "location_name": "Quest: PLACEHOLDER Lola: Upgrading Ship — Destination [3EFF8C58]",
+    "scope": "shared",
+    "quest": "LolaUpgradeShip",
+    "objective": "__completed_quest_only__:3EFF8C58-40996164-189042B6-C0F7FDF2",
+    "construct_groups": [
+      [
+        "AlienChair"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_LolaUpgradeShip:4303356F-4A34C9BE-8AFF3C9F-94546C19",
+    "location_id": 1079000061,
+    "location_name": "Quest: PLACEHOLDER Lola: Upgrading Ship — Event [4303356F]",
+    "scope": "shared",
+    "quest": "LolaUpgradeShip",
+    "objective": "__completed_quest_only__:4303356F-4A34C9BE-8AFF3C9F-94546C19",
+    "construct_groups": [
+      [
+        "AlienChair"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_LolaUpgradeShip:5ED0B3CB-42745B06-0E53BE93-396678B8",
+    "location_id": 1079000062,
+    "location_name": "Quest: PLACEHOLDER Lola: Upgrading Ship — Dialogue [5ED0B3CB]",
+    "scope": "shared",
+    "quest": "LolaUpgradeShip",
+    "objective": "__completed_quest_only__:5ED0B3CB-42745B06-0E53BE93-396678B8",
+    "construct_groups": [
+      [
+        "AlienChair"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_LolaUpgradeShip:7E14871A-44BB83F4-1FC895B6-DBBE8F7E",
+    "location_id": 1079000063,
+    "location_name": "Quest: PLACEHOLDER Lola: Upgrading Ship — Dialogue [7E14871A]",
+    "scope": "shared",
+    "quest": "LolaUpgradeShip",
+    "objective": "__completed_quest_only__:7E14871A-44BB83F4-1FC895B6-DBBE8F7E",
+    "construct_groups": [
+      [
+        "AlienChair"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_LolaUpgradeShip:831DB977-447F3B66-DDE955B8-78695F27",
+    "location_id": 1079000064,
+    "location_name": "Quest: PLACEHOLDER Lola: Upgrading Ship — NPCConstruct [831DB977]",
+    "scope": "shared",
+    "quest": "LolaUpgradeShip",
+    "objective": "__completed_quest_only__:831DB977-447F3B66-DDE955B8-78695F27",
+    "construct_groups": [
+      [
+        "AlienChair"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_LolaUpgradeShip:A0EA4C45-40CF56F1-029615A0-DB63B8A1",
+    "location_id": 1079000065,
+    "location_name": "Quest: PLACEHOLDER Lola: Upgrading Ship — Dialogue [A0EA4C45]",
+    "scope": "shared",
+    "quest": "LolaUpgradeShip",
+    "objective": "__completed_quest_only__:A0EA4C45-40CF56F1-029615A0-DB63B8A1",
+    "construct_groups": [
+      [
+        "AlienChair"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_MechParts:159152F9-47E49323-BA14AA9D-D04AF989",
+    "location_id": 1079000159,
+    "location_name": "Quest: Craft Mech Parts — Craft or upgrade a Part or Tool in Mech Depot [159152F9]",
+    "scope": "personal",
+    "quest": "MechParts",
+    "objective": "__completed_quest_only__:159152F9-47E49323-BA14AA9D-D04AF989",
+    "construct_groups": [
+      [
+        "MechDock"
+      ]
+    ],
+    "event_objective": "MechDockUpgrade.Any"
+  },
+  {
+    "candidate_id": "QFlow_MechParts:871FED70-4005C2C8-117342B3-35DA1957",
+    "location_id": 1079000160,
+    "location_name": "Quest: Craft Mech Parts — Build Mech Depot [871FED70]",
+    "scope": "personal",
+    "quest": "MechParts",
+    "objective": "__completed_quest_only__:871FED70-4005C2C8-117342B3-35DA1957",
+    "construct_groups": [
+      [
+        "MechDock"
+      ]
+    ],
+    "event_objective": "Construct.MechDock1"
+  },
+  {
+    "candidate_id": "QFlow_ModChips:00A8DF88-45183E15-FFB13EB3-644D9210",
+    "location_id": 1079000066,
+    "location_name": "Quest: Craft Mech Mods — Equip any Mod on a Part or Tool in Mech Depot [00A8DF88]",
+    "scope": "personal",
+    "quest": "ModChips",
+    "objective": "__completed_quest_only__:00A8DF88-45183E15-FFB13EB3-644D9210",
+    "construct_groups": [
+      [
+        "MechDock"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_ModChips:58C5190A-41B6FCF7-812F5EAF-C68E73D2",
+    "location_id": 1079000067,
+    "location_name": "Quest: Craft Mech Mods — Craft any Mod in Mech Depot [58C5190A]",
+    "scope": "personal",
+    "quest": "ModChips",
+    "objective": "__completed_quest_only__:58C5190A-41B6FCF7-812F5EAF-C68E73D2",
+    "construct_groups": [
+      [
+        "MechDock"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Mulch:ABD74455-46CD5556-2EB6E892-C28CF210",
+    "location_id": 1079000161,
+    "location_name": "Quest: Dirty Work — Craft any Mulch in Fertilizer Infuser [ABD74455]",
+    "scope": "shared",
+    "quest": "Mulch",
+    "objective": "__completed_quest_only__:ABD74455-46CD5556-2EB6E892-C28CF210",
+    "construct_groups": [
+      [
+        "CompostBox"
+      ]
+    ],
+    "module_requirements": [
+      "FertilizerSpreader0"
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Mulch:CD7B8E0C-40C8C445-74B1B5AF-FB89CE73",
+    "location_id": 1079000162,
+    "location_name": "Quest: Dirty Work — Use Fertilizer Spreader to spread Mulch on any Mound [CD7B8E0C]",
+    "scope": "shared",
+    "quest": "Mulch",
+    "objective": "__completed_quest_only__:CD7B8E0C-40C8C445-74B1B5AF-FB89CE73",
+    "construct_groups": [
+      [
+        "CompostBox"
+      ]
+    ],
+    "module_requirements": [
+      "FertilizerSpreader0"
+    ]
+  },
+  {
+    "candidate_id": "QFlow_OpenVault:4ED010D8-44520D91-D334E798-4A279BC5",
+    "location_id": 1079000068,
+    "location_name": "Quest: The Structure — Go to Strange Structure [4ED010D8]",
+    "scope": "shared",
+    "quest": "OpenVault",
+    "objective": "__completed_quest_only__:4ED010D8-44520D91-D334E798-4A279BC5",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_OpenVault:723C6259-428CBE68-270ECAAF-9D349FB4",
+    "location_id": 1079000142,
+    "location_name": "Quest: The Structure — Find a way out of the Vault [723C6259]",
+    "scope": "shared",
+    "quest": "OpenVault",
+    "objective": "__completed_quest_only__:723C6259-428CBE68-270ECAAF-9D349FB4",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_OpenVault:9D7CB29B-4DDAEE4B-1E45BA9D-B1EE3070",
+    "location_id": 1079000069,
+    "location_name": "Quest: The Structure — Explore Strange Structure [9D7CB29B]",
+    "scope": "shared",
+    "quest": "OpenVault",
+    "objective": "__completed_quest_only__:9D7CB29B-4DDAEE4B-1E45BA9D-B1EE3070",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_Paint:04A562C1-42BD3408-9FD7069A-971E4B55",
+    "location_id": 1079000163,
+    "location_name": "Quest: Colorful World — Use the Paint Gun to paint a Construct [04A562C1]",
+    "scope": "personal",
+    "quest": "Paint",
+    "objective": "__completed_quest_only__:04A562C1-42BD3408-9FD7069A-971E4B55",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "BlackDye",
+        "BlueDye",
+        "GreenDye",
+        "OrangeDye",
+        "PurpleDye",
+        "RedDye",
+        "WhiteDye",
+        "YellowDye"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Paint:5B4F529E-48270E9D-CC441BB1-EFD5F470",
+    "location_id": 1079000164,
+    "location_name": "Quest: Colorful World — While outside the Mech, hold and select the Paint Gun [5B4F529E]",
+    "scope": "personal",
+    "quest": "Paint",
+    "objective": "__completed_quest_only__:5B4F529E-48270E9D-CC441BB1-EFD5F470",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "BlackDye",
+        "BlueDye",
+        "GreenDye",
+        "OrangeDye",
+        "PurpleDye",
+        "RedDye",
+        "WhiteDye",
+        "YellowDye"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Paint:A4E8A5E6-45F2EA89-134631B1-9A7767E1",
+    "location_id": 1079000165,
+    "location_name": "Quest: Colorful World — Craft any Paint in the Flower Press [A4E8A5E6]",
+    "scope": "personal",
+    "quest": "Paint",
+    "objective": "__completed_quest_only__:A4E8A5E6-45F2EA89-134631B1-9A7767E1",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "BlackDye",
+        "BlueDye",
+        "GreenDye",
+        "OrangeDye",
+        "PurpleDye",
+        "RedDye",
+        "WhiteDye",
+        "YellowDye"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_RadioTowerV2:2A8721D0-495AF251-88701DAA-5343ACD0",
+    "location_id": 1079000070,
+    "location_name": "Quest: Radio Tower — Build the Radio Tower [2A8721D0]",
+    "scope": "shared",
+    "quest": "RadioTowerV2",
+    "objective": "__completed_quest_only__:2A8721D0-495AF251-88701DAA-5343ACD0",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_RadioTowerV2:6FE41070-4E3CD883-5AB4BDA2-BD73C46B",
+    "location_id": 1079000071,
+    "location_name": "Quest: Radio Tower — Destination [6FE41070]",
+    "scope": "shared",
+    "quest": "RadioTowerV2",
+    "objective": "__completed_quest_only__:6FE41070-4E3CD883-5AB4BDA2-BD73C46B",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_ReservoirDrone:3505C791-4476EF59-9DE98C88-6CE90637",
+    "location_id": 1079000072,
+    "location_name": "Quest: Water Flow — Use Automation Pipes to connect your Water Reservoir to your Watering Drone Station [3505C791]",
+    "scope": "shared",
+    "quest": "ReservoirDrone",
+    "objective": "__completed_quest_only__:3505C791-4476EF59-9DE98C88-6CE90637",
+    "construct_groups": [
+      [
+        "WaterReservoir"
+      ],
+      [
+        "DroneStation"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_ReservoirDrone:56F156A4-4948807B-AA34EFBD-4752717C",
+    "location_id": 1079000143,
+    "location_name": "Quest: Water Flow — Construct [56F156A4]",
+    "scope": "shared",
+    "quest": "ReservoirDrone",
+    "objective": "__completed_quest_only__:56F156A4-4948807B-AA34EFBD-4752717C",
+    "construct_groups": [
+      [
+        "WaterReservoir"
+      ],
+      [
+        "DroneStation"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_ReservoirDrone:BD95F258-4C96AF72-608F62B3-EB9F08F4",
+    "location_id": 1079000144,
+    "location_name": "Quest: Water Flow — Construct [BD95F258]",
+    "scope": "shared",
+    "quest": "ReservoirDrone",
+    "objective": "__completed_quest_only__:BD95F258-4C96AF72-608F62B3-EB9F08F4",
+    "construct_groups": [
+      [
+        "WaterReservoir"
+      ],
+      [
+        "DroneStation"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_SaveColonies1:58C601DE-4112FD74-E4CAEB8F-D198FAC6",
+    "location_id": 1079000073,
+    "location_name": "Quest: Save the Colonies I — Help a colony become Recovering [58C601DE]",
+    "scope": "shared",
+    "quest": "SaveColonies1",
+    "objective": "__completed_quest_only__:58C601DE-4112FD74-E4CAEB8F-D198FAC6",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Recovering"
+        },
+        {
+          "planet": "Hewstone",
+          "stage": "Recovering"
+        },
+        {
+          "planet": "Tempest",
+          "stage": "Recovering"
+        },
+        {
+          "planet": "Verdemere",
+          "stage": "Recovering"
+        },
+        {
+          "planet": "Wildernest",
+          "stage": "Recovering"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_SaveColonies2:FCC22075-495321B4-4AAD0291-E5507629",
+    "location_id": 1079000074,
+    "location_name": "Quest: Save the Colonies II — Help all colonies become Recovering [FCC22075]",
+    "scope": "shared",
+    "quest": "SaveColonies2",
+    "objective": "__completed_quest_only__:FCC22075-495321B4-4AAD0291-E5507629",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Recovering"
+        }
+      ],
+      [
+        {
+          "planet": "Hewstone",
+          "stage": "Recovering"
+        }
+      ],
+      [
+        {
+          "planet": "Tempest",
+          "stage": "Recovering"
+        }
+      ],
+      [
+        {
+          "planet": "Verdemere",
+          "stage": "Recovering"
+        }
+      ],
+      [
+        {
+          "planet": "Wildernest",
+          "stage": "Recovering"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_SaveColonies3:A4C24314-4A010F5A-6C72C9B3-C4149AA5",
+    "location_id": 1079000075,
+    "location_name": "Quest: Save the Colonies III — Help a colony become Stabilizing [A4C24314]",
+    "scope": "shared",
+    "quest": "SaveColonies3",
+    "objective": "__completed_quest_only__:A4C24314-4A010F5A-6C72C9B3-C4149AA5",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Stabilizing"
+        },
+        {
+          "planet": "Hewstone",
+          "stage": "Stabilizing"
+        },
+        {
+          "planet": "Tempest",
+          "stage": "Stabilizing"
+        },
+        {
+          "planet": "Verdemere",
+          "stage": "Stabilizing"
+        },
+        {
+          "planet": "Wildernest",
+          "stage": "Stabilizing"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_SaveColonies4:5CB961E2-40DDB090-A9F2BA95-25ADDE40",
+    "location_id": 1079000076,
+    "location_name": "Quest: Save the Colonies IV — Help all colonies become Stabilizing [5CB961E2]",
+    "scope": "shared",
+    "quest": "SaveColonies4",
+    "objective": "__completed_quest_only__:5CB961E2-40DDB090-A9F2BA95-25ADDE40",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Stabilizing"
+        }
+      ],
+      [
+        {
+          "planet": "Hewstone",
+          "stage": "Stabilizing"
+        }
+      ],
+      [
+        {
+          "planet": "Tempest",
+          "stage": "Stabilizing"
+        }
+      ],
+      [
+        {
+          "planet": "Verdemere",
+          "stage": "Stabilizing"
+        }
+      ],
+      [
+        {
+          "planet": "Wildernest",
+          "stage": "Stabilizing"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_SaveColonies5:0BACC05A-44A176E1-2A089F8B-F7676581",
+    "location_id": 1079000077,
+    "location_name": "Quest: Save the Colonies V — Help a colony become Thriving [0BACC05A]",
+    "scope": "shared",
+    "quest": "SaveColonies5",
+    "objective": "__completed_quest_only__:0BACC05A-44A176E1-2A089F8B-F7676581",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Thriving"
+        },
+        {
+          "planet": "Hewstone",
+          "stage": "Thriving"
+        },
+        {
+          "planet": "Tempest",
+          "stage": "Thriving"
+        },
+        {
+          "planet": "Verdemere",
+          "stage": "Thriving"
+        },
+        {
+          "planet": "Wildernest",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_SaveColonies6:BA7CADF3-4781BF07-1ED8658C-D1F4A149",
+    "location_id": 1079000078,
+    "location_name": "Quest: Save the Colonies VI — Help all colonies become Thriving [BA7CADF3]",
+    "scope": "shared",
+    "quest": "SaveColonies6",
+    "objective": "__completed_quest_only__:BA7CADF3-4781BF07-1ED8658C-D1F4A149",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Thriving"
+        }
+      ],
+      [
+        {
+          "planet": "Hewstone",
+          "stage": "Thriving"
+        }
+      ],
+      [
+        {
+          "planet": "Tempest",
+          "stage": "Thriving"
+        }
+      ],
+      [
+        {
+          "planet": "Verdemere",
+          "stage": "Thriving"
+        }
+      ],
+      [
+        {
+          "planet": "Wildernest",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_SavingEarth:0A645FFE-4A3E206D-0178BFA6-60A5934C",
+    "location_id": 1079000145,
+    "location_name": "Quest: Save Earth — Construct the Orbital Cannon: Phase 1/3 [0A645FFE]",
+    "scope": "shared",
+    "quest": "SavingEarth",
+    "objective": "__completed_quest_only__:0A645FFE-4A3E206D-0178BFA6-60A5934C",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "delivery_groups": [
+      [
+        "Endgame_1"
+      ],
+      [
+        "Endgame_3"
+      ],
+      [
+        "Endgame_2"
+      ],
+      [
+        "Earth_Blooms_1"
+      ],
+      [
+        "Earth_Caroot_1"
+      ],
+      [
+        "Earth_Chromaize_1"
+      ],
+      [
+        "Earth_CoilPlant_1"
+      ],
+      [
+        "Earth_CottonCrop_1"
+      ],
+      [
+        "Earth_ElectricPlant_1"
+      ],
+      [
+        "Earth_FuelWild_1"
+      ],
+      [
+        "Earth_Papristalk_1"
+      ],
+      [
+        "Earth_Polyberry_1"
+      ],
+      [
+        "Earth_Quartznip_1"
+      ],
+      [
+        "Earth_Rabbage_1"
+      ],
+      [
+        "Earth_Wheat_1"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_SavingEarth:0EAEAFA7-467585BE-2DC3F6B4-C77BB23B",
+    "location_id": 1079000146,
+    "location_name": "Quest: Save Earth — Construct the Orbital Cannon: Phase 3/3 [0EAEAFA7]",
+    "scope": "shared",
+    "quest": "SavingEarth",
+    "objective": "__completed_quest_only__:0EAEAFA7-467585BE-2DC3F6B4-C77BB23B",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "delivery_groups": [
+      [
+        "Endgame_1"
+      ],
+      [
+        "Endgame_3"
+      ],
+      [
+        "Endgame_2"
+      ],
+      [
+        "Earth_Blooms_1"
+      ],
+      [
+        "Earth_Caroot_1"
+      ],
+      [
+        "Earth_Chromaize_1"
+      ],
+      [
+        "Earth_CoilPlant_1"
+      ],
+      [
+        "Earth_CottonCrop_1"
+      ],
+      [
+        "Earth_ElectricPlant_1"
+      ],
+      [
+        "Earth_FuelWild_1"
+      ],
+      [
+        "Earth_Papristalk_1"
+      ],
+      [
+        "Earth_Polyberry_1"
+      ],
+      [
+        "Earth_Quartznip_1"
+      ],
+      [
+        "Earth_Rabbage_1"
+      ],
+      [
+        "Earth_Wheat_1"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_SavingEarth:7F3CF852-43502968-8D0C419E-4F17C5DA",
+    "location_id": 1079000147,
+    "location_name": "Quest: Save Earth — Construct the Orbital Cannon: Phase 2/3 [7F3CF852]",
+    "scope": "shared",
+    "quest": "SavingEarth",
+    "objective": "__completed_quest_only__:7F3CF852-43502968-8D0C419E-4F17C5DA",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "delivery_groups": [
+      [
+        "Endgame_1"
+      ],
+      [
+        "Endgame_3"
+      ],
+      [
+        "Endgame_2"
+      ],
+      [
+        "Earth_Blooms_1"
+      ],
+      [
+        "Earth_Caroot_1"
+      ],
+      [
+        "Earth_Chromaize_1"
+      ],
+      [
+        "Earth_CoilPlant_1"
+      ],
+      [
+        "Earth_CottonCrop_1"
+      ],
+      [
+        "Earth_ElectricPlant_1"
+      ],
+      [
+        "Earth_FuelWild_1"
+      ],
+      [
+        "Earth_Papristalk_1"
+      ],
+      [
+        "Earth_Polyberry_1"
+      ],
+      [
+        "Earth_Quartznip_1"
+      ],
+      [
+        "Earth_Rabbage_1"
+      ],
+      [
+        "Earth_Wheat_1"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_SavingEarth:C2D3284E-48BFF207-49FA768E-7E6F9D7C",
+    "location_id": 1079000079,
+    "location_name": "Quest: Save Earth — Go to viewpoint to watch the Orbital Cannon fire [C2D3284E]",
+    "scope": "shared",
+    "quest": "SavingEarth",
+    "objective": "__completed_quest_only__:C2D3284E-48BFF207-49FA768E-7E6F9D7C",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "delivery_groups": [
+      [
+        "Endgame_1"
+      ],
+      [
+        "Endgame_3"
+      ],
+      [
+        "Endgame_2"
+      ],
+      [
+        "Earth_Blooms_1"
+      ],
+      [
+        "Earth_Caroot_1"
+      ],
+      [
+        "Earth_Chromaize_1"
+      ],
+      [
+        "Earth_CoilPlant_1"
+      ],
+      [
+        "Earth_CottonCrop_1"
+      ],
+      [
+        "Earth_ElectricPlant_1"
+      ],
+      [
+        "Earth_FuelWild_1"
+      ],
+      [
+        "Earth_Papristalk_1"
+      ],
+      [
+        "Earth_Polyberry_1"
+      ],
+      [
+        "Earth_Quartznip_1"
+      ],
+      [
+        "Earth_Rabbage_1"
+      ],
+      [
+        "Earth_Wheat_1"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_SavingEarth:E5DAD674-421283B0-494CBD8F-3C9D7E0A",
+    "location_id": 1079000080,
+    "location_name": "Quest: Save Earth — Interact with the Delivery Cannon [E5DAD674]",
+    "scope": "shared",
+    "quest": "SavingEarth",
+    "objective": "__completed_quest_only__:E5DAD674-421283B0-494CBD8F-3C9D7E0A",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "delivery_groups": [
+      [
+        "Endgame_1"
+      ],
+      [
+        "Endgame_3"
+      ],
+      [
+        "Endgame_2"
+      ],
+      [
+        "Earth_Blooms_1"
+      ],
+      [
+        "Earth_Caroot_1"
+      ],
+      [
+        "Earth_Chromaize_1"
+      ],
+      [
+        "Earth_CoilPlant_1"
+      ],
+      [
+        "Earth_CottonCrop_1"
+      ],
+      [
+        "Earth_ElectricPlant_1"
+      ],
+      [
+        "Earth_FuelWild_1"
+      ],
+      [
+        "Earth_Papristalk_1"
+      ],
+      [
+        "Earth_Polyberry_1"
+      ],
+      [
+        "Earth_Quartznip_1"
+      ],
+      [
+        "Earth_Rabbage_1"
+      ],
+      [
+        "Earth_Wheat_1"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_SavingEarth:EC829A62-4769B704-B5EE41AE-E1248A03",
+    "location_id": 1079000148,
+    "location_name": "Quest: Save Earth — Prepare the ultimate delivery to Earth [EC829A62]",
+    "scope": "shared",
+    "quest": "SavingEarth",
+    "objective": "__completed_quest_only__:EC829A62-4769B704-B5EE41AE-E1248A03",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "delivery_groups": [
+      [
+        "Endgame_1"
+      ],
+      [
+        "Endgame_3"
+      ],
+      [
+        "Endgame_2"
+      ],
+      [
+        "Earth_Blooms_1"
+      ],
+      [
+        "Earth_Caroot_1"
+      ],
+      [
+        "Earth_Chromaize_1"
+      ],
+      [
+        "Earth_CoilPlant_1"
+      ],
+      [
+        "Earth_CottonCrop_1"
+      ],
+      [
+        "Earth_ElectricPlant_1"
+      ],
+      [
+        "Earth_FuelWild_1"
+      ],
+      [
+        "Earth_Papristalk_1"
+      ],
+      [
+        "Earth_Polyberry_1"
+      ],
+      [
+        "Earth_Quartznip_1"
+      ],
+      [
+        "Earth_Rabbage_1"
+      ],
+      [
+        "Earth_Wheat_1"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_SeedStacking:A3686B3C-4E29E7EC-6C7E958A-A917A9E8",
+    "location_id": 1079000081,
+    "location_name": "Quest: Double Tap — Use Seed Shooter to plant 2 Seeds in the same Mound (Mk. 4 and up) [A3686B3C]",
+    "scope": "shared",
+    "quest": "SeedStacking",
+    "objective": "__completed_quest_only__:A3686B3C-4E29E7EC-6C7E958A-A917A9E8",
+    "construct_groups": [],
+    "module_requirements": [
+      "SeedShooter3"
+    ]
+  },
+  {
+    "candidate_id": "QFlow_SeedStacking:E10B87B9-4FB6D37B-C92E9BAB-E74846B9",
+    "location_id": 1079000082,
+    "location_name": "Quest: Double Tap — Upgrade Seed Shooter to Mk. 4 [E10B87B9]",
+    "scope": "shared",
+    "quest": "SeedStacking",
+    "objective": "__completed_quest_only__:E10B87B9-4FB6D37B-C92E9BAB-E74846B9",
+    "construct_groups": [],
+    "module_requirements": [
+      "SeedShooter3"
+    ]
+  },
+  {
+    "candidate_id": "QFlow_SignalEnhancer:0E433BE6-41C1EDC6-68720AB8-7B8C4353",
+    "location_id": 1079000083,
+    "location_name": "Quest: Purified Tall Technology — Construct [0E433BE6]",
+    "scope": "shared",
+    "quest": "SignalEnhancer",
+    "objective": "__completed_quest_only__:0E433BE6-41C1EDC6-68720AB8-7B8C4353",
+    "construct_groups": [
+      [
+        "SignalEnhancer"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_Sleep:45BAA8D0-4FACD9EF-F1E627A6-88D4B57A",
+    "location_id": 1079000084,
+    "location_name": "Quest: Catch Some Z's — Sleep in Bed [45BAA8D0]",
+    "scope": "shared",
+    "quest": "Sleep",
+    "objective": "__completed_quest_only__:45BAA8D0-4FACD9EF-F1E627A6-88D4B57A",
+    "construct_groups": [
+      [
+        "Bed"
+      ],
+      [
+        "HomeBase"
+      ],
+      [
+        "RoofFlat"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Sleep:DE280424-44A2F1C5-A5B92B98-5822BF5A",
+    "location_id": 1079000085,
+    "location_name": "Quest: Catch Some Z's — Build Bed beneath a roof within Home Area [DE280424]",
+    "scope": "shared",
+    "quest": "Sleep",
+    "objective": "__completed_quest_only__:DE280424-44A2F1C5-A5B92B98-5822BF5A",
+    "construct_groups": [
+      [
+        "Bed"
+      ],
+      [
+        "HomeBase"
+      ],
+      [
+        "RoofFlat"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Tempest1:4692DFD7-40B454AA-4516DE8D-931BBD68",
+    "location_id": 1079000086,
+    "location_name": "Quest: Tempest Prime Struggling — Send enough deliveries to help Tempest Prime recover [4692DFD7]",
+    "scope": "shared",
+    "quest": "Tempest1",
+    "objective": "__completed_quest_only__:4692DFD7-40B454AA-4516DE8D-931BBD68",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Tempest",
+          "stage": "Recovering"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Tempest2:BF6D028D-4C56D229-058D7785-906A94E4",
+    "location_id": 1079000087,
+    "location_name": "Quest: Tempest Prime Recovering — Send enough deliveries to help Tempest Prime stabilize [BF6D028D]",
+    "scope": "shared",
+    "quest": "Tempest2",
+    "objective": "__completed_quest_only__:BF6D028D-4C56D229-058D7785-906A94E4",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Tempest",
+          "stage": "Stabilizing"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Tempest3:29C9D9CF-4BB0B746-7695E2A4-B2D21C85",
+    "location_id": 1079000088,
+    "location_name": "Quest: Tempest Prime Stabilizing — Send enough deliveries to help Tempest Prime thrive [29C9D9CF]",
+    "scope": "shared",
+    "quest": "Tempest3",
+    "objective": "__completed_quest_only__:29C9D9CF-4BB0B746-7695E2A4-B2D21C85",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Tempest",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_TheSignal:789E09FC-44E2AD90-C7A9DE91-E851EC37",
+    "location_id": 1079000089,
+    "location_name": "Quest: The Signal — Find the source of the signal [789E09FC]",
+    "scope": "shared",
+    "quest": "TheSignal",
+    "objective": "__completed_quest_only__:789E09FC-44E2AD90-C7A9DE91-E851EC37",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_TheSignal:85ADE846-41467256-0B8C4497-49ED3D04",
+    "location_id": 1079000090,
+    "location_name": "Quest: The Signal — Contact Prometheus Station from Delivery Cannon [85ADE846]",
+    "scope": "shared",
+    "quest": "TheSignal",
+    "objective": "__completed_quest_only__:85ADE846-41467256-0B8C4497-49ED3D04",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_TheSignal:E5BC6EF5-486F9714-CF2528A0-0903B991",
+    "location_id": 1079000091,
+    "location_name": "Quest: The Signal — Interact with Strange Hologram [E5BC6EF5]",
+    "scope": "shared",
+    "quest": "TheSignal",
+    "objective": "__completed_quest_only__:E5BC6EF5-486F9714-CF2528A0-0903B991",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "requires_all_thriving": true
+  },
+  {
+    "candidate_id": "QFlow_ThrivingCryolis:BFEA94DD-4C071D78-D83E2AA3-96F67CEB",
+    "location_id": 1079000092,
+    "location_name": "Quest: Cryolis Thriving — Interact with the Delivery Cannon [BFEA94DD]",
+    "scope": "shared",
+    "quest": "ThrivingCryolis",
+    "objective": "__completed_quest_only__:BFEA94DD-4C071D78-D83E2AA3-96F67CEB",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Cryolis",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_ThrivingHewstone:80CA3DCA-488B6EC3-D45A27A6-C19814BB",
+    "location_id": 1079000093,
+    "location_name": "Quest: Hewstone Outpost Thriving — Interact with the Delivery Cannon [80CA3DCA]",
+    "scope": "shared",
+    "quest": "ThrivingHewstone",
+    "objective": "__completed_quest_only__:80CA3DCA-488B6EC3-D45A27A6-C19814BB",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Hewstone",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_ThrivingTempest:5113F8FE-4F1D0DE0-4C17379A-C0F29E0D",
+    "location_id": 1079000094,
+    "location_name": "Quest: Tempest Prime Thriving — Interact with the Delivery Cannon [5113F8FE]",
+    "scope": "shared",
+    "quest": "ThrivingTempest",
+    "objective": "__completed_quest_only__:5113F8FE-4F1D0DE0-4C17379A-C0F29E0D",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Tempest",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_ThrivingVerdemere:AE1F84FB-43C96D08-D454E283-647D05AF",
+    "location_id": 1079000095,
+    "location_name": "Quest: Verdemere Thriving — Interact with the Delivery Cannon [AE1F84FB]",
+    "scope": "shared",
+    "quest": "ThrivingVerdemere",
+    "objective": "__completed_quest_only__:AE1F84FB-43C96D08-D454E283-647D05AF",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Verdemere",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_ThrivingWildernest:41041B32-47ECA472-4AFDD1AC-D57C79B4",
+    "location_id": 1079000096,
+    "location_name": "Quest: Wildernest Thriving — Interact with the Delivery Cannon [41041B32]",
+    "scope": "shared",
+    "quest": "ThrivingWildernest",
+    "objective": "__completed_quest_only__:41041B32-47ECA472-4AFDD1AC-D57C79B4",
+    "construct_groups": [
+      [
+        "DeliveryStation"
+      ]
+    ],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Wildernest",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_TradingRoute:1002A720-4999BD80-7CB59BBA-8C0D4827",
+    "location_id": 1079000097,
+    "location_name": "Quest: Trading Route — Wait for the merchant to arrive [1002A720]",
+    "scope": "shared",
+    "quest": "TradingRoute",
+    "objective": "__completed_quest_only__:1002A720-4999BD80-7CB59BBA-8C0D4827",
+    "construct_groups": [
+      [
+        "LandingPad"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_TradingRoute:CA8C1709-4A29B0FD-86DB289A-2C77C6E8",
+    "location_id": 1079000098,
+    "location_name": "Quest: Trading Route — Sell an Item [CA8C1709]",
+    "scope": "shared",
+    "quest": "TradingRoute",
+    "objective": "__completed_quest_only__:CA8C1709-4A29B0FD-86DB289A-2C77C6E8",
+    "construct_groups": [
+      [
+        "LandingPad"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_TradingRoute:E647EA5F-43BCE144-CEF973B2-1817592E",
+    "location_id": 1079000099,
+    "location_name": "Quest: Trading Route — Construct [E647EA5F]",
+    "scope": "shared",
+    "quest": "TradingRoute",
+    "objective": "__completed_quest_only__:E647EA5F-43BCE144-CEF973B2-1817592E",
+    "construct_groups": [
+      [
+        "LandingPad"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfBigTree:9F610BFD-4FF45BD5-311152BB-17113381",
+    "location_id": 1079000100,
+    "location_name": "Quest: Ulf: Investigate the Giant Tree — Destination [9F610BFD]",
+    "scope": "shared",
+    "quest": "UlfBigTree",
+    "objective": "__completed_quest_only__:9F610BFD-4FF45BD5-311152BB-17113381",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_UlfBigTree:BAE97B8C-4145619B-012B7A8D-072FA93E",
+    "location_id": 1079000101,
+    "location_name": "Quest: Ulf: Investigate the Giant Tree — Dialogue [BAE97B8C]",
+    "scope": "shared",
+    "quest": "UlfBigTree",
+    "objective": "__completed_quest_only__:BAE97B8C-4145619B-012B7A8D-072FA93E",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_UlfBigTree:DA516EB7-48FE1B11-BED54083-780048CF",
+    "location_id": 1079000102,
+    "location_name": "Quest: Ulf: Investigate the Giant Tree — Wait for Ulf to finish his research [DA516EB7]",
+    "scope": "shared",
+    "quest": "UlfBigTree",
+    "objective": "__completed_quest_only__:DA516EB7-48FE1B11-BED54083-780048CF",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_UlfBigTree:FB70A545-42463D26-272BEF81-5F93C92F",
+    "location_id": 1079000103,
+    "location_name": "Quest: Ulf: Investigate the Giant Tree — Dialogue [FB70A545]",
+    "scope": "shared",
+    "quest": "UlfBigTree",
+    "objective": "__completed_quest_only__:FB70A545-42463D26-272BEF81-5F93C92F",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_UlfBuildLab:36A24E89-405425F0-D914B38B-AE586A53",
+    "location_id": 1079000104,
+    "location_name": "Quest: Ulf: Use the Seed Splicer — Craft Spliced Polyberry Seeds in Ulf's Seed Splicer [36A24E89]",
+    "scope": "shared",
+    "quest": "UlfBuildLab",
+    "objective": "__completed_quest_only__:36A24E89-405425F0-D914B38B-AE586A53",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "PolyberrySeeds_Refined"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfBuildLab:C6F48D7A-48C67632-EDF358AB-07BCA3DA",
+    "location_id": 1079000105,
+    "location_name": "Quest: Ulf: Use the Seed Splicer — Gift any Mutated plant to Ulf [C6F48D7A]",
+    "scope": "shared",
+    "quest": "UlfBuildLab",
+    "objective": "__completed_quest_only__:C6F48D7A-48C67632-EDF358AB-07BCA3DA",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "PolyberrySeeds_Refined"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfBuildLab:EF33C4ED-43966EA0-175098B2-579AE3BA",
+    "location_id": 1079000106,
+    "location_name": "Quest: Ulf: Use the Seed Splicer — Dialogue [EF33C4ED]",
+    "scope": "shared",
+    "quest": "UlfBuildLab",
+    "objective": "__completed_quest_only__:EF33C4ED-43966EA0-175098B2-579AE3BA",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "PolyberrySeeds_Refined"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfBuildOutpost:6EF14164-4F2C5980-EFCBA9B0-5D80A821",
+    "location_id": 1079000107,
+    "location_name": "Quest: Ulf: Build Outpost — Dialogue [6EF14164]",
+    "scope": "shared",
+    "quest": "UlfBuildOutpost",
+    "objective": "__completed_quest_only__:6EF14164-4F2C5980-EFCBA9B0-5D80A821",
+    "construct_groups": [
+      [
+        "NpcHomeHolder"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfBuildOutpost:7AD88600-4B95B5EB-861BB294-62BB243D",
+    "location_id": 1079000108,
+    "location_name": "Quest: Ulf: Build Outpost — Dialogue [7AD88600]",
+    "scope": "shared",
+    "quest": "UlfBuildOutpost",
+    "objective": "__completed_quest_only__:7AD88600-4B95B5EB-861BB294-62BB243D",
+    "construct_groups": [
+      [
+        "NpcHomeHolder"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfBuildOutpost:DC312A79-4FBBDE79-30158AB6-C4F87821",
+    "location_id": 1079000109,
+    "location_name": "Quest: Ulf: Build Outpost — Assign Ulf to an Outpost [DC312A79]",
+    "scope": "shared",
+    "quest": "UlfBuildOutpost",
+    "objective": "__completed_quest_only__:DC312A79-4FBBDE79-30158AB6-C4F87821",
+    "construct_groups": [
+      [
+        "NpcHomeHolder"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfBuildOutpost:DE8A060F-4F9F3197-9653A78E-D0BDEB6A",
+    "location_id": 1079000110,
+    "location_name": "Quest: Ulf: Build Outpost — UnassignedOutpost [DE8A060F]",
+    "scope": "shared",
+    "quest": "UlfBuildOutpost",
+    "objective": "__completed_quest_only__:DE8A060F-4F9F3197-9653A78E-D0BDEB6A",
+    "construct_groups": [
+      [
+        "NpcHomeHolder"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfDecor1:D83ADD1A-4903B284-6C246380-795F6FA8",
+    "location_id": 1079000111,
+    "location_name": "Quest: Ulf: Decorate Outpost — Dialogue [D83ADD1A]",
+    "scope": "shared",
+    "quest": "UlfDecor1",
+    "objective": "__completed_quest_only__:D83ADD1A-4903B284-6C246380-795F6FA8",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_UlfDecor2:B05301A1-4FFDB6BF-69C30B81-F028641B",
+    "location_id": 1079000112,
+    "location_name": "Quest: Ulf: Decorate Outpost Part 2 — Dialogue [B05301A1]",
+    "scope": "shared",
+    "quest": "UlfDecor2",
+    "objective": "__completed_quest_only__:B05301A1-4FFDB6BF-69C30B81-F028641B",
+    "construct_groups": []
+  },
+  {
+    "candidate_id": "QFlow_UlfEnding:084CFCEC-44E82D10-D89F7580-9F911A12",
+    "location_id": 1079000113,
+    "location_name": "Quest: Ulf: The Breakthrough — Talk to Ulf about the grown Giant Wood Tree [084CFCEC]",
+    "scope": "shared",
+    "quest": "UlfEnding",
+    "objective": "__completed_quest_only__:084CFCEC-44E82D10-D89F7580-9F911A12",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "WoodGigaSprout"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfEnding:2822032D-4B3C4C2C-DC9DAA99-FA3DB966",
+    "location_id": 1079000114,
+    "location_name": "Quest: Ulf: The Breakthrough — Craft Giant Wood Tree Sprout in Seed Splicer [2822032D]",
+    "scope": "shared",
+    "quest": "UlfEnding",
+    "objective": "__completed_quest_only__:2822032D-4B3C4C2C-DC9DAA99-FA3DB966",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "WoodGigaSprout"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfEnding:93B200DE-413DDFA5-01175C9D-CDF61AF5",
+    "location_id": 1079000115,
+    "location_name": "Quest: Ulf: The Breakthrough — Plant Giant Wood Tree Sprout with Sprout Cannon and wait for it to grow [93B200DE]",
+    "scope": "shared",
+    "quest": "UlfEnding",
+    "objective": "__completed_quest_only__:93B200DE-413DDFA5-01175C9D-CDF61AF5",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "WoodGigaSprout"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfHouse:2725B916-442DFDA9-D9A948BF-FE164C06",
+    "location_id": 1079000116,
+    "location_name": "Quest: Ulf: Moving In — Dialogue [2725B916]",
+    "scope": "shared",
+    "quest": "UlfHouse",
+    "objective": "__completed_quest_only__:2725B916-442DFDA9-D9A948BF-FE164C06",
+    "construct_groups": [
+      [
+        "UlfHouse"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfHouse:319B30CC-4E701C5C-BF31C99F-B0F27C47",
+    "location_id": 1079000117,
+    "location_name": "Quest: Ulf: Moving In — NPCConstruct [319B30CC]",
+    "scope": "shared",
+    "quest": "UlfHouse",
+    "objective": "__completed_quest_only__:319B30CC-4E701C5C-BF31C99F-B0F27C47",
+    "construct_groups": [
+      [
+        "UlfHouse"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfHouse:872686ED-4933DAE5-37D038BB-BD1C74BE",
+    "location_id": 1079000118,
+    "location_name": "Quest: Ulf: Moving In — Dialogue [872686ED]",
+    "scope": "shared",
+    "quest": "UlfHouse",
+    "objective": "__completed_quest_only__:872686ED-4933DAE5-37D038BB-BD1C74BE",
+    "construct_groups": [
+      [
+        "UlfHouse"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfHouse:9090C9B9-4C000EE2-73AF4284-D35C49A3",
+    "location_id": 1079000119,
+    "location_name": "Quest: Ulf: Moving In — Wait until tomorrow [9090C9B9]",
+    "scope": "shared",
+    "quest": "UlfHouse",
+    "objective": "__completed_quest_only__:9090C9B9-4C000EE2-73AF4284-D35C49A3",
+    "construct_groups": [
+      [
+        "UlfHouse"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:3468BF8E-4E53338D-0FEB36B6-14938A08",
+    "location_id": 1079000120,
+    "location_name": "Quest: Ulf: Back to Basics — Bring the Toxic Soil Sample back to Ulf [3468BF8E]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:3468BF8E-4E53338D-0FEB36B6-14938A08",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:3F28D0EC-49DCA579-E7F0BEA2-E39379BA",
+    "location_id": 1079000149,
+    "location_name": "Quest: Ulf: Back to Basics — Destination [3F28D0EC]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:3F28D0EC-49DCA579-E7F0BEA2-E39379BA",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:43375614-49C017FB-ECF02E99-880006F5",
+    "location_id": 1079000121,
+    "location_name": "Quest: Ulf: Back to Basics — Talk to Ulf about the soil samples [43375614]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:43375614-49C017FB-ECF02E99-880006F5",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:5D1746C7-4DA33192-3EB79090-2E7DF7DC",
+    "location_id": 1079000150,
+    "location_name": "Quest: Ulf: Back to Basics — Collect Frostpeak Ridge Soil Sample [5D1746C7]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:5D1746C7-4DA33192-3EB79090-2E7DF7DC",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:5F1F8421-4D4EB0BE-ED01BD9F-D1476092",
+    "location_id": 1079000151,
+    "location_name": "Quest: Ulf: Back to Basics — Destination [5F1F8421]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:5F1F8421-4D4EB0BE-ED01BD9F-D1476092",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:60EC183A-4FED931B-F24063AC-B02112FF",
+    "location_id": 1079000122,
+    "location_name": "Quest: Ulf: Back to Basics — Bring the soil samples back to Ulf [60EC183A]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:60EC183A-4FED931B-F24063AC-B02112FF",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:797E4081-42AB5C0D-A3FC7488-412E03AF",
+    "location_id": 1079000152,
+    "location_name": "Quest: Ulf: Back to Basics — Collect Hexagon Valley Soil Sample [797E4081]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:797E4081-42AB5C0D-A3FC7488-412E03AF",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:7B7E2E26-4FE80BCE-CE23AF99-EF14CBED",
+    "location_id": 1079000153,
+    "location_name": "Quest: Ulf: Back to Basics — Destination [7B7E2E26]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:7B7E2E26-4FE80BCE-CE23AF99-EF14CBED",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:949373B2-4E984608-A311E087-BD4776A7",
+    "location_id": 1079000123,
+    "location_name": "Quest: Ulf: Back to Basics — DeliverItem [949373B2]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:949373B2-4E984608-A311E087-BD4776A7",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:B1A744AF-4AE922B0-3600E7BB-2C8529B6",
+    "location_id": 1079000124,
+    "location_name": "Quest: Ulf: Back to Basics — Collect Sandswept Highlands Toxic Soil Sample [B1A744AF]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:B1A744AF-4AE922B0-3600E7BB-2C8529B6",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:C9CCDD04-47AF22B5-E04193A3-D97CF475",
+    "location_id": 1079000154,
+    "location_name": "Quest: Ulf: Back to Basics — Collect Outset Grasslands Soil Sample [C9CCDD04]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:C9CCDD04-47AF22B5-E04193A3-D97CF475",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_UlfSoilSamples:D61E5C3E-446C85D0-44E9A1B7-A247D0F1",
+    "location_id": 1079000125,
+    "location_name": "Quest: Ulf: Back to Basics — Destination [D61E5C3E]",
+    "scope": "shared",
+    "quest": "UlfSoilSamples",
+    "objective": "__completed_quest_only__:D61E5C3E-446C85D0-44E9A1B7-A247D0F1",
+    "construct_groups": [],
+    "item_groups": [
+      [
+        "ElectricPlantOil"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Upgrade:77338849-4982EF0B-40FA2ABB-D93B1A96",
+    "location_id": 1079000126,
+    "location_name": "Quest: Upgrade Your Mech — Equip any Mod on a Part or Tool in Mech Depot [77338849]",
+    "scope": "personal",
+    "quest": "Upgrade",
+    "objective": "__completed_quest_only__:77338849-4982EF0B-40FA2ABB-D93B1A96",
+    "construct_groups": [
+      [
+        "MechDock"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Upgrade:D47F5341-4D0CFC45-4B1CEEAD-B40874F3",
+    "location_id": 1079000127,
+    "location_name": "Quest: Upgrade Your Mech — Construct [D47F5341]",
+    "scope": "personal",
+    "quest": "Upgrade",
+    "objective": "__completed_quest_only__:D47F5341-4D0CFC45-4B1CEEAD-B40874F3",
+    "construct_groups": [
+      [
+        "MechDock"
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Verdemere1:D2D03D53-4D092E11-F5E011AA-AC4C8471",
+    "location_id": 1079000128,
+    "location_name": "Quest: Verdemere Struggling — Send enough deliveries to help Verdemere recover [D2D03D53]",
+    "scope": "shared",
+    "quest": "Verdemere1",
+    "objective": "__completed_quest_only__:D2D03D53-4D092E11-F5E011AA-AC4C8471",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Verdemere",
+          "stage": "Recovering"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Verdemere2:741CF7B4-4177C713-661EBD90-575E7E84",
+    "location_id": 1079000129,
+    "location_name": "Quest: Verdemere Recovering — Send enough deliveries to help Verdemere stabilize [741CF7B4]",
+    "scope": "shared",
+    "quest": "Verdemere2",
+    "objective": "__completed_quest_only__:741CF7B4-4177C713-661EBD90-575E7E84",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Verdemere",
+          "stage": "Stabilizing"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Verdemere3:E6FAF05B-402D2DA5-250D31A6-A760175B",
+    "location_id": 1079000130,
+    "location_name": "Quest: Verdemere Stabilizing — Send enough deliveries to help Verdemere thrive [E6FAF05B]",
+    "scope": "shared",
+    "quest": "Verdemere3",
+    "objective": "__completed_quest_only__:E6FAF05B-402D2DA5-250D31A6-A760175B",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Verdemere",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Wildernest1:8711946C-45F5A536-6ED61ABC-D91FB6F8",
+    "location_id": 1079000131,
+    "location_name": "Quest: Wildernest Struggling — Send enough deliveries to help Wildernest recover [8711946C]",
+    "scope": "shared",
+    "quest": "Wildernest1",
+    "objective": "__completed_quest_only__:8711946C-45F5A536-6ED61ABC-D91FB6F8",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Wildernest",
+          "stage": "Recovering"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Wildernest2:7F04556F-4AE41AFE-C2E15282-9D37C767",
+    "location_id": 1079000132,
+    "location_name": "Quest: Wildernest Recovering — Send enough deliveries to help Wildernest stabilize [7F04556F]",
+    "scope": "shared",
+    "quest": "Wildernest2",
+    "objective": "__completed_quest_only__:7F04556F-4AE41AFE-C2E15282-9D37C767",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Wildernest",
+          "stage": "Stabilizing"
+        }
+      ]
+    ]
+  },
+  {
+    "candidate_id": "QFlow_Wildernest3:50B9C312-44819A12-094B2BB6-A974A8A0",
+    "location_id": 1079000133,
+    "location_name": "Quest: Wildernest Stabilizing — Send enough deliveries to help Wildernest thrive [50B9C312]",
+    "scope": "shared",
+    "quest": "Wildernest3",
+    "objective": "__completed_quest_only__:50B9C312-44819A12-094B2BB6-A974A8A0",
+    "construct_groups": [],
+    "planet_stage_groups": [
+      [
+        {
+          "planet": "Wildernest",
+          "stage": "Thriving"
+        }
+      ]
+    ]
+  }
+]

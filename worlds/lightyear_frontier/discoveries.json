@@ -1,0 +1,2595 @@
+[
+  {
+    "game_id": "AluminiumRod",
+    "location_name": "Discover Aluminum Rod [AluminiumRod]",
+    "location_id": 1078910000,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "AluminiumWire",
+    "location_name": "Discover Aluminum Wire [AluminiumWire]",
+    "location_id": 1078910001,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Amber",
+    "location_name": "Discover Amber [Amber]",
+    "location_id": 1078910002,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "AmberFragments",
+    "location_name": "Discover Amber Fragments [AmberFragments]",
+    "location_id": 1078910003,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BasicRepairKit",
+    "location_name": "Discover Basic Repair Kit [BasicRepairKit]",
+    "location_id": 1078910004,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BlackDye",
+    "location_name": "Discover Black Paint [BlackDye]",
+    "location_id": 1078910005,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Blooms",
+    "location_name": "Discover Lumbloom [Blooms]",
+    "location_id": 1078910006,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "BloomsOil",
+    "location_name": "Discover Lumbloom Oil [BloomsOil]",
+    "location_id": 1078910007,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BloomsSeeds",
+    "location_name": "Discover Lumbloom Seeds [BloomsSeeds]",
+    "location_id": 1078910008,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BloomsSeeds_Refined",
+    "location_name": "Discover Spliced Lumbloom Seeds [BloomsSeeds_Refined]",
+    "location_id": 1078910009,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Blooms_Rare",
+    "location_name": "Discover Lumbloom (Mutated) [Blooms_Rare]",
+    "location_id": 1078910010,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true
+  },
+  {
+    "game_id": "BlueColorflower",
+    "location_name": "Discover Blue Colorflower [BlueColorflower]",
+    "location_id": 1078910011,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BronzeBar",
+    "location_name": "Discover Bronze Bar [BronzeBar]",
+    "location_id": 1078910012,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BronzeElectronics",
+    "location_name": "Discover Bronze Electronics [BronzeElectronics]",
+    "location_id": 1078910013,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BronzeFrame",
+    "location_name": "Discover Bronze Frame [BronzeFrame]",
+    "location_id": 1078910014,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BronzeParts",
+    "location_name": "Discover Bronze Parts [BronzeParts]",
+    "location_id": 1078910015,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BulbTreeSeed",
+    "location_name": "Discover Spirepot Tree Sprout [BulbTreeSeed]",
+    "location_id": 1078910016,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "BumbleBeeYellowDye",
+    "location_name": "Discover Bronze Paint [BumbleBeeYellowDye]",
+    "location_id": 1078910017,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CamoGreenDye",
+    "location_name": "Discover Moss Green Paint [CamoGreenDye]",
+    "location_id": 1078910018,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Caroot",
+    "location_name": "Discover Caroot [Caroot]",
+    "location_id": 1078910019,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "CarootJuice",
+    "location_name": "Discover Caroot Oil [CarootJuice]",
+    "location_id": 1078910020,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CarootSeeds",
+    "location_name": "Discover Caroot Seeds [CarootSeeds]",
+    "location_id": 1078910021,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CarootSeeds_Refined",
+    "location_name": "Discover Spliced Caroot Seeds [CarootSeeds_Refined]",
+    "location_id": 1078910022,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Caroot_Rare",
+    "location_name": "Discover Caroot (Mutated) [Caroot_Rare]",
+    "location_id": 1078910023,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true
+  },
+  {
+    "game_id": "Clay",
+    "location_name": "Discover Clay [Clay]",
+    "location_id": 1078910024,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "ClearGlass",
+    "location_name": "Discover Clear Glass [ClearGlass]",
+    "location_id": 1078910025,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "ClearLens",
+    "location_name": "Discover Clear Lens [ClearLens]",
+    "location_id": 1078910026,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Cloth",
+    "location_name": "Discover Cloth [Cloth]",
+    "location_id": 1078910027,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Coal",
+    "location_name": "Discover Coal [Coal]",
+    "location_id": 1078910028,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Concrete",
+    "location_name": "Discover Concrete [Concrete]",
+    "location_id": 1078910029,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CopperOre",
+    "location_name": "Discover Copper Ore [CopperOre]",
+    "location_id": 1078910030,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CopperWire",
+    "location_name": "Discover Copper Wire [CopperWire]",
+    "location_id": 1078910031,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CottonCrop",
+    "location_name": "Discover Cloudbud [CottonCrop]",
+    "location_id": 1078910032,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "CottonCropOil",
+    "location_name": "Discover Cloudbud Oil [CottonCropOil]",
+    "location_id": 1078910033,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CottonCropSeeds",
+    "location_name": "Discover Cloudbud Seeds [CottonCropSeeds]",
+    "location_id": 1078910034,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CottonCropSeeds_Refined",
+    "location_name": "Discover Spliced Cloudbud Seeds [CottonCropSeeds_Refined]",
+    "location_id": 1078910035,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CottonCrop_Rare",
+    "location_name": "Discover Cloudbud (Mutated) [CottonCrop_Rare]",
+    "location_id": 1078910036,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true
+  },
+  {
+    "game_id": "CrimsonRedDye",
+    "location_name": "Discover Wine Red Paint [CrimsonRedDye]",
+    "location_id": 1078910037,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CritterFood1",
+    "location_name": "Discover Mild Fodder [CritterFood1]",
+    "location_id": 1078910038,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CritterFood2",
+    "location_name": "Discover Sour Fodder [CritterFood2]",
+    "location_id": 1078910039,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CritterFood3",
+    "location_name": "Discover Sweet Fodder [CritterFood3]",
+    "location_id": 1078910040,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CrobEgg",
+    "location_name": "Discover Crobling Egg [CrobEgg]",
+    "location_id": 1078910041,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CrystalDeerEgg",
+    "location_name": "Discover Crystalhoof Egg [CrystalDeerEgg]",
+    "location_id": 1078910042,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "CrystalShards",
+    "location_name": "Discover Crystal Shards [CrystalShards]",
+    "location_id": 1078910043,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Eggs",
+    "location_name": "Discover Pinecorn [Eggs]",
+    "location_id": 1078910044,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Feather",
+    "location_name": "Discover Feather [Feather]",
+    "location_id": 1078910045,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "FernBushSeed",
+    "location_name": "Discover Green Fern Sprout [FernBushSeed]",
+    "location_id": 1078910046,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "FuelPlantOil",
+    "location_name": "Discover Honeybottle Oil [FuelPlantOil]",
+    "location_id": 1078910047,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "FuelRock",
+    "location_name": "Discover Refillite [FuelRock]",
+    "location_id": 1078910048,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "FuelWild",
+    "location_name": "Discover Honeybottle [FuelWild]",
+    "location_id": 1078910049,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "FuelWildSeeds",
+    "location_name": "Discover Honeybottle Seeds [FuelWildSeeds]",
+    "location_id": 1078910050,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "FuelWildSeeds_Refined",
+    "location_name": "Discover Spliced Honeybottle Seeds [FuelWildSeeds_Refined]",
+    "location_id": 1078910051,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "FuelWild_Rare",
+    "location_name": "Discover Honeybottle (Mutated) [FuelWild_Rare]",
+    "location_id": 1078910052,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true
+  },
+  {
+    "game_id": "Fur",
+    "location_name": "Discover Fur [Fur]",
+    "location_id": 1078910053,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "GeodeShards",
+    "location_name": "Discover Geode Shards [GeodeShards]",
+    "location_id": 1078910054,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "GloFruit",
+    "location_name": "Discover Glo Fruit [GloFruit]",
+    "location_id": 1078910055,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "GloSeed",
+    "location_name": "Discover Glo Tree Sprout [GloSeed]",
+    "location_id": 1078910056,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "GloWood",
+    "location_name": "Discover Glo Wood [GloWood]",
+    "location_id": 1078910057,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "HardWood",
+    "location_name": "Discover Hardwood [HardWood]",
+    "location_id": 1078910058,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "HortensiaBushSeed",
+    "location_name": "Discover Green Hortensia Bush Sprout [HortensiaBushSeed]",
+    "location_id": 1078910059,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "HortensiaBush_FlowerSeed",
+    "location_name": "Discover Flowering Hortensia Bush Sprout [HortensiaBush_FlowerSeed]",
+    "location_id": 1078910060,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "HortensiaBush_YellowSeed",
+    "location_name": "Discover Red Hortensia Bush Sprout [HortensiaBush_YellowSeed]",
+    "location_id": 1078910061,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "IronBar",
+    "location_name": "Discover Iron Bar [IronBar]",
+    "location_id": 1078910062,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "IronElectronics",
+    "location_name": "Discover Iron Electronics [IronElectronics]",
+    "location_id": 1078910063,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "IronFrame",
+    "location_name": "Discover Iron Frame [IronFrame]",
+    "location_id": 1078910064,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "IronMechanicalParts",
+    "location_name": "Discover Iron Parts [IronMechanicalParts]",
+    "location_id": 1078910065,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "IronOre",
+    "location_name": "Discover Iron Ore [IronOre]",
+    "location_id": 1078910066,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "LargeBushSeed",
+    "location_name": "Discover Large Bush Sprout [LargeBushSeed]",
+    "location_id": 1078910067,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "LargeBush_YellowSeed",
+    "location_name": "Discover Large Red Bush Sprout [LargeBush_YellowSeed]",
+    "location_id": 1078910068,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "LightBulb",
+    "location_name": "Discover Light Bulb [LightBulb]",
+    "location_id": 1078910069,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "MeadowTreeLarge_GreenSeed",
+    "location_name": "Discover Large Green Tree Sprout [MeadowTreeLarge_GreenSeed]",
+    "location_id": 1078910070,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "MeadowTreeLarge_YellowSeed",
+    "location_name": "Discover Large Yellow Tree Sprout [MeadowTreeLarge_YellowSeed]",
+    "location_id": 1078910071,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "MeadowTreeSmall_GreenSeed",
+    "location_name": "Discover Green Tree Sprout",
+    "location_id": 1078900001,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "MeadowTreeSmall_YellowSeed",
+    "location_name": "Discover Yellow Tree Sprout [MeadowTreeSmall_YellowSeed]",
+    "location_id": 1078910073,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "MoxEgg",
+    "location_name": "Discover Mox Egg [MoxEgg]",
+    "location_id": 1078910074,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "NickelOre",
+    "location_name": "Discover Nickel Ore [NickelOre]",
+    "location_id": 1078910075,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "NitrogenicDropping",
+    "location_name": "Discover Nitrogenic Droppings [NitrogenicDropping]",
+    "location_id": 1078910076,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "NitrogenicFertilizer",
+    "location_name": "Discover Nitrogenic Mulch [NitrogenicFertilizer]",
+    "location_id": 1078910077,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "NoxiousSpore",
+    "location_name": "Discover Noxious Spore [NoxiousSpore]",
+    "location_id": 1078910078,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "PearlDrop",
+    "location_name": "Discover Shimmerpearl [PearlDrop]",
+    "location_id": 1078910079,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "PhosphoricDropping",
+    "location_name": "Discover Phosphoric Droppings [PhosphoricDropping]",
+    "location_id": 1078910080,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "PhosphoricFertilizer",
+    "location_name": "Discover Phosphoric Mulch [PhosphoricFertilizer]",
+    "location_id": 1078910081,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Pillow",
+    "location_name": "Discover Pillow Fluff [Pillow]",
+    "location_id": 1078910082,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "PlantFiber",
+    "location_name": "Discover Plant Fiber [PlantFiber]",
+    "location_id": 1078910083,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "PlantOil",
+    "location_name": "Discover Plant Oil [PlantOil]",
+    "location_id": 1078910084,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Polyberry",
+    "location_name": "Discover Polyberry [Polyberry]",
+    "location_id": 1078910085,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "PolyberryOil",
+    "location_name": "Discover Polyberry Oil [PolyberryOil]",
+    "location_id": 1078910086,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "PolyberrySeeds",
+    "location_name": "Discover Polyberry Seeds [PolyberrySeeds]",
+    "location_id": 1078910087,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "PolyberrySeeds_Refined",
+    "location_name": "Discover Spliced Polyberry Seeds [PolyberrySeeds_Refined]",
+    "location_id": 1078910088,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Polyberry_Rare",
+    "location_name": "Discover Polyberry (Mutated) [Polyberry_Rare]",
+    "location_id": 1078910089,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true
+  },
+  {
+    "game_id": "Polymer",
+    "location_name": "Discover Polymer [Polymer]",
+    "location_id": 1078910090,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "PotassicDropping",
+    "location_name": "Discover Potassic Droppings [PotassicDropping]",
+    "location_id": 1078910091,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "PotassicFertilizer",
+    "location_name": "Discover Potassic Mulch [PotassicFertilizer]",
+    "location_id": 1078910092,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Rabbage",
+    "location_name": "Discover Rabbage [Rabbage]",
+    "location_id": 1078910093,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "RabbageOil",
+    "location_name": "Discover Rabbage Oil [RabbageOil]",
+    "location_id": 1078910094,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "RabbageSeeds",
+    "location_name": "Discover Rabbage Seeds [RabbageSeeds]",
+    "location_id": 1078910095,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Rabbage_Rare",
+    "location_name": "Discover Rabbage (Mutated) [Rabbage_Rare]",
+    "location_id": 1078910096,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true
+  },
+  {
+    "game_id": "RatscallionEgg",
+    "location_name": "Discover Ratscallion Egg [RatscallionEgg]",
+    "location_id": 1078910097,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "RedColorflower",
+    "location_name": "Discover Red Colorflower [RedColorflower]",
+    "location_id": 1078910098,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "RedColorflowerSeed",
+    "location_name": "Discover Red Colorflower Sprout [RedColorflowerSeed]",
+    "location_id": 1078910099,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "RedCrystal",
+    "location_name": "Discover Red Crystal [RedCrystal]",
+    "location_id": 1078910100,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "RedCrystalDust",
+    "location_name": "Discover Red Crystal Dust [RedCrystalDust]",
+    "location_id": 1078910101,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "RedLens",
+    "location_name": "Discover Red Lens [RedLens]",
+    "location_id": 1078910102,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Rope",
+    "location_name": "Discover Rope [Rope]",
+    "location_id": 1078910103,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "SafetyOrangeDye",
+    "location_name": "Discover Citrine Brown Paint [SafetyOrangeDye]",
+    "location_id": 1078910104,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Sand",
+    "location_name": "Discover Sand [Sand]",
+    "location_id": 1078910105,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Seashell",
+    "location_name": "Discover Seashell [Seashell]",
+    "location_id": 1078910106,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "SilverWire",
+    "location_name": "Discover Silver Wire [SilverWire]",
+    "location_id": 1078910107,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Softwood",
+    "location_name": "Discover Softwood [Softwood]",
+    "location_id": 1078910108,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "SteelFrame",
+    "location_name": "Discover Steel Frame [SteelFrame]",
+    "location_id": 1078910109,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Stone",
+    "location_name": "Discover Stone [Stone]",
+    "location_id": 1078910110,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "TinOre",
+    "location_name": "Discover Tin Ore [TinOre]",
+    "location_id": 1078910111,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "TookanEgg",
+    "location_name": "Discover Swiftplume Egg [TookanEgg]",
+    "location_id": 1078910112,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "WaterPlantSeed",
+    "location_name": "Discover Pondpitcher Sprout [WaterPlantSeed]",
+    "location_id": 1078910113,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Wheat",
+    "location_name": "Discover Wheat [Wheat]",
+    "location_id": 1078910114,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "WheatSeeds",
+    "location_name": "Discover Wheat Seeds [WheatSeeds]",
+    "location_id": 1078910115,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Wheat_Rare",
+    "location_name": "Discover Wheat (Mutated) [Wheat_Rare]",
+    "location_id": 1078910116,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true
+  },
+  {
+    "game_id": "WhiteDye",
+    "location_name": "Discover White Paint [WhiteDye]",
+    "location_id": 1078910117,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Wood",
+    "location_name": "Discover Wood [Wood]",
+    "location_id": 1078910118,
+    "progression_candidate": true,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "YellowCrystal",
+    "location_name": "Discover Yellow Crystal [YellowCrystal]",
+    "location_id": 1078910119,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "YellowCrystalDust",
+    "location_name": "Discover Yellow Crystal Dust [YellowCrystalDust]",
+    "location_id": 1078910120,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "YellowLens",
+    "location_name": "Discover Yellow Lens [YellowLens]",
+    "location_id": 1078910121,
+    "progression_candidate": false,
+    "observed_saved": true,
+    "crop_candidate": false
+  },
+  {
+    "game_id": "Chromaize",
+    "location_name": "Discover Chromaize [Chromaize]",
+    "location_id": 1078910122,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "CoilPlant",
+    "location_name": "Discover Coilvine Stem [CoilPlant]",
+    "location_id": 1078910123,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "ElectricPlant",
+    "location_name": "Discover Zappertwig [ElectricPlant]",
+    "location_id": 1078910124,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "Papristalk",
+    "location_name": "Discover Papristalk [Papristalk]",
+    "location_id": 1078910125,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "Quartznip",
+    "location_name": "Discover Quartznip [Quartznip]",
+    "location_id": 1078910126,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": true
+  },
+  {
+    "game_id": "AdvancedFuel1",
+    "location_name": "Discover Rabberry Oil [AdvancedFuel1]",
+    "location_id": 1078910127,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "AdvancedFuel2",
+    "location_name": "Discover Chromoot Oil [AdvancedFuel2]",
+    "location_id": 1078910128,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "AdvancedFuel3",
+    "location_name": "Discover Lumtwig Oil [AdvancedFuel3]",
+    "location_id": 1078910129,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "AdvancedFuel4",
+    "location_name": "Discover Honeyvine Oil [AdvancedFuel4]",
+    "location_id": 1078910130,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "AdvancedFuel5",
+    "location_name": "Discover Papriznip Oil [AdvancedFuel5]",
+    "location_id": 1078910131,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "AdvancedRepairKit",
+    "location_name": "Discover Superior Repair Kit [AdvancedRepairKit]",
+    "location_id": 1078910132,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "AluminiumElectronics",
+    "location_name": "Discover Aluminum Electronics [AluminiumElectronics]",
+    "location_id": 1078910133,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "AluminiumFrame",
+    "location_name": "Discover Aluminum Frame [AluminiumFrame]",
+    "location_id": 1078910134,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "AluminiumMechanicalParts",
+    "location_name": "Discover Aluminum Parts [AluminiumMechanicalParts]",
+    "location_id": 1078910135,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BabyBlueDye",
+    "location_name": "Discover Sky Blue Paint [BabyBlueDye]",
+    "location_id": 1078910136,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Battery",
+    "location_name": "Discover Battery [Battery]",
+    "location_id": 1078910137,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BentTreeSeed",
+    "location_name": "Discover Steadwood Tree Sprout [BentTreeSeed]",
+    "location_id": 1078910138,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BeretHat",
+    "location_name": "Discover Beret [BeretHat]",
+    "location_id": 1078910139,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BlackColorflower",
+    "location_name": "Discover Black Colorflower [BlackColorflower]",
+    "location_id": 1078910140,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BlackColorflowerSeed",
+    "location_name": "Discover Black Colorflower Sprout [BlackColorflowerSeed]",
+    "location_id": 1078910141,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BlueColorflowerSeed",
+    "location_name": "Discover Blue Colorflower Sprout [BlueColorflowerSeed]",
+    "location_id": 1078910142,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BlueCrystal",
+    "location_name": "Discover Blue Crystal [BlueCrystal]",
+    "location_id": 1078910143,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BlueCrystalDust",
+    "location_name": "Discover Blue Crystal Dust [BlueCrystalDust]",
+    "location_id": 1078910144,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BlueDye",
+    "location_name": "Discover Blue Paint [BlueDye]",
+    "location_id": 1078910145,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BlueGlass",
+    "location_name": "Discover Blue Glass [BlueGlass]",
+    "location_id": 1078910146,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BlueLens",
+    "location_name": "Discover Blue Lens [BlueLens]",
+    "location_id": 1078910147,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BowAccessory",
+    "location_name": "Discover Bow [BowAccessory]",
+    "location_id": 1078910148,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BrownDye",
+    "location_name": "Discover Brown Paint [BrownDye]",
+    "location_id": 1078910149,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "BugAmber",
+    "location_name": "Discover Bug Fossil [BugAmber]",
+    "location_id": 1078910150,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CherryTreeSeed",
+    "location_name": "Discover Blossom Tree Sprout (Mutated) [CherryTreeSeed]",
+    "location_id": 1078910151,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ChromaizeOil",
+    "location_name": "Discover Chromaize Oil [ChromaizeOil]",
+    "location_id": 1078910152,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ChromaizeSeeds",
+    "location_name": "Discover Chromaize Seeds [ChromaizeSeeds]",
+    "location_id": 1078910153,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ChromaizeSeeds_Refined",
+    "location_name": "Discover Spliced Chromaize Seeds [ChromaizeSeeds_Refined]",
+    "location_id": 1078910154,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Chromaize_Rare",
+    "location_name": "Discover Chromaize (Mutated) [Chromaize_Rare]",
+    "location_id": 1078910155,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Clam",
+    "location_name": "Discover Clam [Clam]",
+    "location_id": 1078910156,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CoilPlantOil",
+    "location_name": "Discover Coilvine Oil [CoilPlantOil]",
+    "location_id": 1078910157,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CoilPlantSeeds",
+    "location_name": "Discover Coilvine Seed [CoilPlantSeeds]",
+    "location_id": 1078910158,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CoilPlantSeeds_Refined",
+    "location_name": "Discover Spliced Coilvine Seed [CoilPlantSeeds_Refined]",
+    "location_id": 1078910159,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CoilPlantStem",
+    "location_name": "Discover Natural Coil [CoilPlantStem]",
+    "location_id": 1078910160,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CoilPlant_Rare",
+    "location_name": "Discover Coilvine Stem (Mutated) [CoilPlant_Rare]",
+    "location_id": 1078910161,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CowboyHat",
+    "location_name": "Discover Cowboy Hat [CowboyHat]",
+    "location_id": 1078910162,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CrystalMatrix",
+    "location_name": "Discover Crystal Prism [CrystalMatrix]",
+    "location_id": 1078910163,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CubeMetalElectronics",
+    "location_name": "Discover Fractalite Electronics [CubeMetalElectronics]",
+    "location_id": 1078910164,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CubeMetalFrame",
+    "location_name": "Discover Fractalite Frame [CubeMetalFrame]",
+    "location_id": 1078910165,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CubeMetalOre",
+    "location_name": "Discover Fractalite Ore [CubeMetalOre]",
+    "location_id": 1078910166,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CubeMetalParts",
+    "location_name": "Discover Fractalite Parts [CubeMetalParts]",
+    "location_id": 1078910167,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "CubeMetalRefined",
+    "location_name": "Discover Fractalite Bar [CubeMetalRefined]",
+    "location_id": 1078910168,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "DarkBlueDye",
+    "location_name": "Discover Sapphire Blue Paint [DarkBlueDye]",
+    "location_id": 1078910169,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "DeepPurpleDye",
+    "location_name": "Discover Night Violet Paint [DeepPurpleDye]",
+    "location_id": 1078910170,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ElectricPlantOil",
+    "location_name": "Discover Zappertwig Oil [ElectricPlantOil]",
+    "location_id": 1078910171,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ElectricPlantSeeds",
+    "location_name": "Discover Zappertwig Seeds [ElectricPlantSeeds]",
+    "location_id": 1078910172,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ElectricPlantSeeds_Refined",
+    "location_name": "Discover Spliced Zappertwig Seeds [ElectricPlantSeeds_Refined]",
+    "location_id": 1078910173,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ElectricPlant_Rare",
+    "location_name": "Discover Zappertwig (Mutated) [ElectricPlant_Rare]",
+    "location_id": 1078910174,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ElfHat",
+    "location_name": "Discover Elf Hat [ElfHat]",
+    "location_id": 1078910175,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "FanBushSeed",
+    "location_name": "Discover Fan Bush Sprout [FanBushSeed]",
+    "location_id": 1078910176,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "FernBush_YellowSeed",
+    "location_name": "Discover Yellow Fern Sprout [FernBush_YellowSeed]",
+    "location_id": 1078910177,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "FertilizerX2",
+    "location_name": "Discover Yield Fertilizer x2 [FertilizerX2]",
+    "location_id": 1078910178,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "FertilizerX4",
+    "location_name": "Discover Yield Fertilizer x4 [FertilizerX4]",
+    "location_id": 1078910179,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "FlowerCrown",
+    "location_name": "Discover Flower Crown [FlowerCrown]",
+    "location_id": 1078910180,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "FossilFish",
+    "location_name": "Discover Fossil Fish [FossilFish]",
+    "location_id": 1078910181,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "GloFruitDried",
+    "location_name": "Discover Dried Glo Fruit [GloFruitDried]",
+    "location_id": 1078910182,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "GoldBar",
+    "location_name": "Discover Gold Bar [GoldBar]",
+    "location_id": 1078910183,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "GoldOre",
+    "location_name": "Discover Gold Ore [GoldOre]",
+    "location_id": 1078910184,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "GoldWire",
+    "location_name": "Discover Gold Wire [GoldWire]",
+    "location_id": 1078910185,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "GoldenEgg",
+    "location_name": "Discover Radiant Egg [GoldenEgg]",
+    "location_id": 1078910186,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "GrayDye",
+    "location_name": "Discover Gray Paint [GrayDye]",
+    "location_id": 1078910187,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "GreenColorflower",
+    "location_name": "Discover Green Colorflower [GreenColorflower]",
+    "location_id": 1078910188,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "GreenColorflowerSeed",
+    "location_name": "Discover Green Colorflower Sprout [GreenColorflowerSeed]",
+    "location_id": 1078910189,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "GreenDye",
+    "location_name": "Discover Green Paint [GreenDye]",
+    "location_id": 1078910190,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "HardwoodGigaLog",
+    "location_name": "Discover Giant Hardwood Log [HardwoodGigaLog]",
+    "location_id": 1078910191,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "HardwoodGigaSprout",
+    "location_name": "Discover Giant Hardwood Tree Sprout [HardwoodGigaSprout]",
+    "location_id": 1078910192,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "HardwoodLog",
+    "location_name": "Discover Hardwood Log [HardwoodLog]",
+    "location_id": 1078910193,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Helmet",
+    "location_name": "Discover Helmet [Helmet]",
+    "location_id": 1078910194,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeAluminium",
+    "location_name": "Discover Aluminum Chunk [LargeAluminium]",
+    "location_id": 1078910195,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeBlueCrystal",
+    "location_name": "Discover Blue Crystal Chunk [LargeBlueCrystal]",
+    "location_id": 1078910196,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeCoal",
+    "location_name": "Discover Coal Chunk [LargeCoal]",
+    "location_id": 1078910197,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeCopper",
+    "location_name": "Discover Copper Chunk [LargeCopper]",
+    "location_id": 1078910198,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeCubeMetal",
+    "location_name": "Discover Fractalite Chunk [LargeCubeMetal]",
+    "location_id": 1078910199,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeFuelRock",
+    "location_name": "Discover Refillite Chunk [LargeFuelRock]",
+    "location_id": 1078910200,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeGold",
+    "location_name": "Discover Gold Chunk [LargeGold]",
+    "location_id": 1078910201,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeIron",
+    "location_name": "Discover Iron Chunk [LargeIron]",
+    "location_id": 1078910202,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeItemTrailer",
+    "location_name": "Discover Large Object Trailer II [LargeItemTrailer]",
+    "location_id": 1078910203,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeItemTrailer3",
+    "location_name": "Discover Large Object Trailer III [LargeItemTrailer3]",
+    "location_id": 1078910204,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeItemTrailerMini",
+    "location_name": "Discover Large Object Trailer [LargeItemTrailerMini]",
+    "location_id": 1078910205,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeNickel",
+    "location_name": "Discover Nickel Chunk [LargeNickel]",
+    "location_id": 1078910206,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeRedCrystal",
+    "location_name": "Discover Red Crystal Chunk [LargeRedCrystal]",
+    "location_id": 1078910207,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeRock",
+    "location_name": "Discover Rock Chunk [LargeRock]",
+    "location_id": 1078910208,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeSilver",
+    "location_name": "Discover Silver Chunk [LargeSilver]",
+    "location_id": 1078910209,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeTallTech",
+    "location_name": "Discover Ancient Scraps [LargeTallTech]",
+    "location_id": 1078910210,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeTin",
+    "location_name": "Discover Tin Chunk [LargeTin]",
+    "location_id": 1078910211,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LargeYellowCrystal",
+    "location_name": "Discover Yellow Crystal Chunk [LargeYellowCrystal]",
+    "location_id": 1078910212,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LilypadTreeFloweringSprout",
+    "location_name": "Discover Flowering Lilypad Tree Sprout [LilypadTreeFloweringSprout]",
+    "location_id": 1078910213,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "LilypadTreeSprout",
+    "location_name": "Discover Lilypad Tree Sprout [LilypadTreeSprout]",
+    "location_id": 1078910214,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "MagentaDye",
+    "location_name": "Discover Pink Paint [MagentaDye]",
+    "location_id": 1078910215,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "MeadowTreeLarge_PinkSeed",
+    "location_name": "Discover Large Pink Tree Sprout (Mutated) [MeadowTreeLarge_PinkSeed]",
+    "location_id": 1078910216,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "MeteoriteShard",
+    "location_name": "Discover Meteorite Shard [MeteoriteShard]",
+    "location_id": 1078910217,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "MushroomTreeSprout",
+    "location_name": "Discover Mushroom Tree Sprout [MushroomTreeSprout]",
+    "location_id": 1078910218,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "NitrogenicPowder",
+    "location_name": "Discover Nitrogenic Powder [NitrogenicPowder]",
+    "location_id": 1078910219,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "NoxiousPod",
+    "location_name": "Discover Noxious Pod [NoxiousPod]",
+    "location_id": 1078910220,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "OrangeColorflower",
+    "location_name": "Discover Orange Colorflower [OrangeColorflower]",
+    "location_id": 1078910221,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "OrangeColorflowerSeed",
+    "location_name": "Discover Orange Colorflower Sprout [OrangeColorflowerSeed]",
+    "location_id": 1078910222,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "OrangeDye",
+    "location_name": "Discover Orange Paint [OrangeDye]",
+    "location_id": 1078910223,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PalmTree01Seed",
+    "location_name": "Discover Wingleaf Palm Sprout [PalmTree01Seed]",
+    "location_id": 1078910224,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PapristalkOil",
+    "location_name": "Discover Papristalk Oil [PapristalkOil]",
+    "location_id": 1078910225,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PapristalkSeeds",
+    "location_name": "Discover Papristalk Seeds [PapristalkSeeds]",
+    "location_id": 1078910226,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PapristalkSeeds_Refined",
+    "location_name": "Discover Spliced Papristalk Seeds [PapristalkSeeds_Refined]",
+    "location_id": 1078910227,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Papristalk_Rare",
+    "location_name": "Discover Papristalk (Mutated) [Papristalk_Rare]",
+    "location_id": 1078910228,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PhosphoricPowder",
+    "location_name": "Discover Phosphoric Powder [PhosphoricPowder]",
+    "location_id": 1078910229,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PineSeed",
+    "location_name": "Discover Pine Sprout [PineSeed]",
+    "location_id": 1078910230,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PinkDye",
+    "location_name": "Discover Rose Paint [PinkDye]",
+    "location_id": 1078910231,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PotassicPowder",
+    "location_name": "Discover Potassic Powder [PotassicPowder]",
+    "location_id": 1078910232,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PropellerHat",
+    "location_name": "Discover Propeller Hat [PropellerHat]",
+    "location_id": 1078910233,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PurpleColorflower",
+    "location_name": "Discover Purple Colorflower [PurpleColorflower]",
+    "location_id": 1078910234,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PurpleColorflowerSeed",
+    "location_name": "Discover Purple Colorflower Sprout [PurpleColorflowerSeed]",
+    "location_id": 1078910235,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "PurpleDye",
+    "location_name": "Discover Purple Paint [PurpleDye]",
+    "location_id": 1078910236,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "QuartznipOil",
+    "location_name": "Discover Quartznip Oil [QuartznipOil]",
+    "location_id": 1078910237,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "QuartznipSeeds",
+    "location_name": "Discover Quartznip Seeds [QuartznipSeeds]",
+    "location_id": 1078910238,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "QuartznipSeeds_Refined",
+    "location_name": "Discover Spliced Quartznip Seeds [QuartznipSeeds_Refined]",
+    "location_id": 1078910239,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Quartznip_Rare",
+    "location_name": "Discover Quartznip (Mutated) [Quartznip_Rare]",
+    "location_id": 1078910240,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": true,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "RabbageSeeds_Refined",
+    "location_name": "Discover Spliced Rabbage Seeds [RabbageSeeds_Refined]",
+    "location_id": 1078910241,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "RedDye",
+    "location_name": "Discover Red Paint [RedDye]",
+    "location_id": 1078910242,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "RedGlass",
+    "location_name": "Discover Red Glass [RedGlass]",
+    "location_id": 1078910243,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ReindeerAntlers",
+    "location_name": "Discover Reindeer Antlers [ReindeerAntlers]",
+    "location_id": 1078910244,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "ReinforcedTallTech",
+    "location_name": "Discover Reinforced Tall Tech [ReinforcedTallTech]",
+    "location_id": 1078910245,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "RockPlantSeed",
+    "location_name": "Discover Gravelgourd Sprout [RockPlantSeed]",
+    "location_id": 1078910246,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "SantaHat",
+    "location_name": "Discover Santa Hat [SantaHat]",
+    "location_id": 1078910247,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "SilverBar",
+    "location_name": "Discover Silver Bar [SilverBar]",
+    "location_id": 1078910248,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "SilverOre",
+    "location_name": "Discover Silver Ore [SilverOre]",
+    "location_id": 1078910249,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "SoftWoodLog",
+    "location_name": "Discover Softwood Log [SoftWoodLog]",
+    "location_id": 1078910250,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "SoftwoodGigaLog",
+    "location_name": "Discover Giant Softwood Log [SoftwoodGigaLog]",
+    "location_id": 1078910251,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "SoftwoodGigaSprout",
+    "location_name": "Discover Giant Softwood Tree Sprout [SoftwoodGigaSprout]",
+    "location_id": 1078910252,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Spring",
+    "location_name": "Discover Spring [Spring]",
+    "location_id": 1078910253,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "StalktailEgg",
+    "location_name": "Discover Stalktail Egg [StalktailEgg]",
+    "location_id": 1078910254,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "StandardRepairKit",
+    "location_name": "Discover Advanced Repair Kit [StandardRepairKit]",
+    "location_id": 1078910255,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Starfish",
+    "location_name": "Discover Starfish [Starfish]",
+    "location_id": 1078910256,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "SteelBar",
+    "location_name": "Discover Steel Bar [SteelBar]",
+    "location_id": 1078910257,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "SteelElectronics",
+    "location_name": "Discover Steel Electronics [SteelElectronics]",
+    "location_id": 1078910258,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "SteelMechanicalParts",
+    "location_name": "Discover Steel Parts [SteelMechanicalParts]",
+    "location_id": 1078910259,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "StorageTrailer",
+    "location_name": "Discover Storage Trailer II [StorageTrailer]",
+    "location_id": 1078910260,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "StorageTrailer3",
+    "location_name": "Discover Storage Trailer III [StorageTrailer3]",
+    "location_id": 1078910261,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "StorageTrailerMini",
+    "location_name": "Discover Storage Trailer [StorageTrailerMini]",
+    "location_id": 1078910262,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "StrawHat",
+    "location_name": "Discover Straw Hat [StrawHat]",
+    "location_id": 1078910263,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Sunglasses",
+    "location_name": "Discover Sunglasses [Sunglasses]",
+    "location_id": 1078910264,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "TallSwampTreeSprout",
+    "location_name": "Discover Starfall Tree Sprout [TallSwampTreeSprout]",
+    "location_id": 1078910265,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "TallTech",
+    "location_name": "Discover Tall Tech. (Corrupted) [TallTech]",
+    "location_id": 1078910266,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "TallTechPure",
+    "location_name": "Discover Tall Tech. (Purified) [TallTechPure]",
+    "location_id": 1078910267,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "TopHat",
+    "location_name": "Discover Top Hat [TopHat]",
+    "location_id": 1078910268,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "TurquoiseDye",
+    "location_name": "Discover Turquoise Paint [TurquoiseDye]",
+    "location_id": 1078910269,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "VikingHelmet",
+    "location_name": "Discover Viking Helmet [VikingHelmet]",
+    "location_id": 1078910270,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Water",
+    "location_name": "Discover Water [Water]",
+    "location_id": 1078910271,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "Wax",
+    "location_name": "Discover Wax [Wax]",
+    "location_id": 1078910272,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "WheatSeeds_Refined",
+    "location_name": "Discover Spliced Wheat Seeds [WheatSeeds_Refined]",
+    "location_id": 1078910273,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "WhiteColorflower",
+    "location_name": "Discover White Colorflower [WhiteColorflower]",
+    "location_id": 1078910274,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "WhiteColorflowerSeed",
+    "location_name": "Discover White Colorflower Sprout [WhiteColorflowerSeed]",
+    "location_id": 1078910275,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "WiredTallTech",
+    "location_name": "Discover Rewired Tall Tech [WiredTallTech]",
+    "location_id": 1078910276,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "WoodGigaLog",
+    "location_name": "Discover Giant Wood Log [WoodGigaLog]",
+    "location_id": 1078910277,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "WoodGigaSprout",
+    "location_name": "Discover Giant Wood Tree Sprout [WoodGigaSprout]",
+    "location_id": 1078910278,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "WoodLog",
+    "location_name": "Discover Wood Log [WoodLog]",
+    "location_id": 1078910279,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "YellowColorflower",
+    "location_name": "Discover Yellow Colorflower [YellowColorflower]",
+    "location_id": 1078910280,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "YellowColorflowerSeed",
+    "location_name": "Discover Yellow Colorflower Sprout [YellowColorflowerSeed]",
+    "location_id": 1078910281,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "YellowDye",
+    "location_name": "Discover Yellow Paint [YellowDye]",
+    "location_id": 1078910282,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  },
+  {
+    "game_id": "YellowGlass",
+    "location_name": "Discover Yellow Glass [YellowGlass]",
+    "location_id": 1078910283,
+    "progression_candidate": false,
+    "observed_saved": false,
+    "crop_candidate": false,
+    "mutated_crop_candidate": false,
+    "item_table_candidate": true
+  }
+]

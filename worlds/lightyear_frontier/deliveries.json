@@ -1,0 +1,1157 @@
+[
+  {
+    "game_id": "AmberFragments_1",
+    "location_name": "Delivery AmberFragments_1",
+    "location_id": 1078930000,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "AmberFragments_10",
+    "location_name": "Delivery AmberFragments_10",
+    "location_id": 1078930001,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "AmberFragments_2",
+    "location_name": "Delivery AmberFragments_2",
+    "location_id": 1078930002,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "AmberFragments_3",
+    "location_name": "Delivery AmberFragments_3",
+    "location_id": 1078930003,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "AmberFragments_4",
+    "location_name": "Delivery AmberFragments_4",
+    "location_id": 1078930004,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "AmberFragments_5",
+    "location_name": "Delivery AmberFragments_5",
+    "location_id": 1078930005,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "AmberFragments_6",
+    "location_name": "Delivery AmberFragments_6",
+    "location_id": 1078930006,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "AmberFragments_7",
+    "location_name": "Delivery AmberFragments_7",
+    "location_id": 1078930007,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "AmberFragments_8",
+    "location_name": "Delivery AmberFragments_8",
+    "location_id": 1078930008,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "AmberFragments_9",
+    "location_name": "Delivery AmberFragments_9",
+    "location_id": 1078930009,
+    "group_candidate": "AmberFragments",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Caroot_1",
+    "location_name": "Delivery Caroot_1",
+    "location_id": 1078930010,
+    "group_candidate": "Caroot",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Caroot_10",
+    "location_name": "Delivery Caroot_10",
+    "location_id": 1078930011,
+    "group_candidate": "Caroot",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Caroot_2",
+    "location_name": "Delivery Caroot_2",
+    "location_id": 1078930012,
+    "group_candidate": "Caroot",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Caroot_3",
+    "location_name": "Delivery Caroot_3",
+    "location_id": 1078930013,
+    "group_candidate": "Caroot",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Caroot_4",
+    "location_name": "Delivery Caroot_4",
+    "location_id": 1078930014,
+    "group_candidate": "Caroot",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Caroot_5",
+    "location_name": "Delivery Caroot_5",
+    "location_id": 1078930015,
+    "group_candidate": "Caroot",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Caroot_6",
+    "location_name": "Delivery Caroot_6",
+    "location_id": 1078930016,
+    "group_candidate": "Caroot",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Caroot_7",
+    "location_name": "Delivery Caroot_7",
+    "location_id": 1078930017,
+    "group_candidate": "Caroot",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Caroot_8",
+    "location_name": "Delivery Caroot_8",
+    "location_id": 1078930018,
+    "group_candidate": "Caroot",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Caroot_9",
+    "location_name": "Delivery Caroot_9",
+    "location_id": 1078930019,
+    "group_candidate": "Caroot",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Chromaize_1",
+    "location_name": "Delivery Chromaize_1",
+    "location_id": 1078930020,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Chromaize_10",
+    "location_name": "Delivery Chromaize_10",
+    "location_id": 1078930021,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Chromaize_2",
+    "location_name": "Delivery Chromaize_2",
+    "location_id": 1078930022,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Chromaize_3",
+    "location_name": "Delivery Chromaize_3",
+    "location_id": 1078930023,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Chromaize_4",
+    "location_name": "Delivery Chromaize_4",
+    "location_id": 1078930024,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Chromaize_5",
+    "location_name": "Delivery Chromaize_5",
+    "location_id": 1078930025,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Chromaize_6",
+    "location_name": "Delivery Chromaize_6",
+    "location_id": 1078930026,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Chromaize_7",
+    "location_name": "Delivery Chromaize_7",
+    "location_id": 1078930027,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Chromaize_8",
+    "location_name": "Delivery Chromaize_8",
+    "location_id": 1078930028,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Chromaize_9",
+    "location_name": "Delivery Chromaize_9",
+    "location_id": 1078930029,
+    "group_candidate": "Chromaize",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Coilvine_1",
+    "location_name": "Delivery Coilvine_1",
+    "location_id": 1078930030,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Coilvine_10",
+    "location_name": "Delivery Coilvine_10",
+    "location_id": 1078930031,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Coilvine_2",
+    "location_name": "Delivery Coilvine_2",
+    "location_id": 1078930032,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Coilvine_3",
+    "location_name": "Delivery Coilvine_3",
+    "location_id": 1078930033,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Coilvine_4",
+    "location_name": "Delivery Coilvine_4",
+    "location_id": 1078930034,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Coilvine_5",
+    "location_name": "Delivery Coilvine_5",
+    "location_id": 1078930035,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Coilvine_6",
+    "location_name": "Delivery Coilvine_6",
+    "location_id": 1078930036,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Coilvine_7",
+    "location_name": "Delivery Coilvine_7",
+    "location_id": 1078930037,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Coilvine_8",
+    "location_name": "Delivery Coilvine_8",
+    "location_id": 1078930038,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Coilvine_9",
+    "location_name": "Delivery Coilvine_9",
+    "location_id": 1078930039,
+    "group_candidate": "Coilvine",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "CottonCrop_1",
+    "location_name": "Delivery CottonCrop_1",
+    "location_id": 1078930040,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "CottonCrop_10",
+    "location_name": "Delivery CottonCrop_10",
+    "location_id": 1078930041,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "CottonCrop_2",
+    "location_name": "Delivery CottonCrop_2",
+    "location_id": 1078930042,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "CottonCrop_3",
+    "location_name": "Delivery CottonCrop_3",
+    "location_id": 1078930043,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "CottonCrop_4",
+    "location_name": "Delivery CottonCrop_4",
+    "location_id": 1078930044,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "CottonCrop_5",
+    "location_name": "Delivery CottonCrop_5",
+    "location_id": 1078930045,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "CottonCrop_6",
+    "location_name": "Delivery CottonCrop_6",
+    "location_id": 1078930046,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "CottonCrop_7",
+    "location_name": "Delivery CottonCrop_7",
+    "location_id": 1078930047,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "CottonCrop_8",
+    "location_name": "Delivery CottonCrop_8",
+    "location_id": 1078930048,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "CottonCrop_9",
+    "location_name": "Delivery CottonCrop_9",
+    "location_id": 1078930049,
+    "group_candidate": "CottonCrop",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Earth_Blooms_1",
+    "location_name": "Delivery Earth_Blooms_1",
+    "location_id": 1078930050,
+    "group_candidate": "Earth_Blooms",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_Caroot_1",
+    "location_name": "Delivery Earth_Caroot_1",
+    "location_id": 1078930051,
+    "group_candidate": "Earth_Caroot",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_Chromaize_1",
+    "location_name": "Delivery Earth_Chromaize_1",
+    "location_id": 1078930052,
+    "group_candidate": "Earth_Chromaize",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_CoilPlant_1",
+    "location_name": "Delivery Earth_CoilPlant_1",
+    "location_id": 1078930053,
+    "group_candidate": "Earth_CoilPlant",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_CottonCrop_1",
+    "location_name": "Delivery Earth_CottonCrop_1",
+    "location_id": 1078930054,
+    "group_candidate": "Earth_CottonCrop",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_ElectricPlant_1",
+    "location_name": "Delivery Earth_ElectricPlant_1",
+    "location_id": 1078930055,
+    "group_candidate": "Earth_ElectricPlant",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_FuelWild_1",
+    "location_name": "Delivery Earth_FuelWild_1",
+    "location_id": 1078930056,
+    "group_candidate": "Earth_FuelWild",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_Papristalk_1",
+    "location_name": "Delivery Earth_Papristalk_1",
+    "location_id": 1078930057,
+    "group_candidate": "Earth_Papristalk",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_Polyberry_1",
+    "location_name": "Delivery Earth_Polyberry_1",
+    "location_id": 1078930058,
+    "group_candidate": "Earth_Polyberry",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_Quartznip_1",
+    "location_name": "Delivery Earth_Quartznip_1",
+    "location_id": 1078930059,
+    "group_candidate": "Earth_Quartznip",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_Rabbage_1",
+    "location_name": "Delivery Earth_Rabbage_1",
+    "location_id": 1078930060,
+    "group_candidate": "Earth_Rabbage",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Earth_Wheat_1",
+    "location_name": "Delivery Earth_Wheat_1",
+    "location_id": 1078930061,
+    "group_candidate": "Earth_Wheat",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Endgame_1",
+    "location_name": "Delivery Endgame_1",
+    "location_id": 1078930062,
+    "group_candidate": "Endgame",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Endgame_2",
+    "location_name": "Delivery Endgame_2",
+    "location_id": 1078930063,
+    "group_candidate": "Endgame",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Endgame_3",
+    "location_name": "Delivery Endgame_3",
+    "location_id": 1078930064,
+    "group_candidate": "Endgame",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Feather_1",
+    "location_name": "Delivery Feather_1",
+    "location_id": 1078930065,
+    "group_candidate": "Feather",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Feather_10",
+    "location_name": "Delivery Feather_10",
+    "location_id": 1078930066,
+    "group_candidate": "Feather",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Feather_2",
+    "location_name": "Delivery Feather_2",
+    "location_id": 1078930067,
+    "group_candidate": "Feather",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Feather_3",
+    "location_name": "Delivery Feather_3",
+    "location_id": 1078930068,
+    "group_candidate": "Feather",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Feather_4",
+    "location_name": "Delivery Feather_4",
+    "location_id": 1078930069,
+    "group_candidate": "Feather",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Feather_5",
+    "location_name": "Delivery Feather_5",
+    "location_id": 1078930070,
+    "group_candidate": "Feather",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Feather_6",
+    "location_name": "Delivery Feather_6",
+    "location_id": 1078930071,
+    "group_candidate": "Feather",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Feather_7",
+    "location_name": "Delivery Feather_7",
+    "location_id": 1078930072,
+    "group_candidate": "Feather",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Feather_8",
+    "location_name": "Delivery Feather_8",
+    "location_id": 1078930073,
+    "group_candidate": "Feather",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Feather_9",
+    "location_name": "Delivery Feather_9",
+    "location_id": 1078930074,
+    "group_candidate": "Feather",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "GloFruit_1",
+    "location_name": "Delivery GloFruit_1",
+    "location_id": 1078930075,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "GloFruit_10",
+    "location_name": "Delivery GloFruit_10",
+    "location_id": 1078930076,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "GloFruit_2",
+    "location_name": "Delivery GloFruit_2",
+    "location_id": 1078930077,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "GloFruit_3",
+    "location_name": "Delivery GloFruit_3",
+    "location_id": 1078930078,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "GloFruit_4",
+    "location_name": "Delivery GloFruit_4",
+    "location_id": 1078930079,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "GloFruit_5",
+    "location_name": "Delivery GloFruit_5",
+    "location_id": 1078930080,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "GloFruit_6",
+    "location_name": "Delivery GloFruit_6",
+    "location_id": 1078930081,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "GloFruit_7",
+    "location_name": "Delivery GloFruit_7",
+    "location_id": 1078930082,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "GloFruit_8",
+    "location_name": "Delivery GloFruit_8",
+    "location_id": 1078930083,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "GloFruit_9",
+    "location_name": "Delivery GloFruit_9",
+    "location_id": 1078930084,
+    "group_candidate": "GloFruit",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Honeybottle_1",
+    "location_name": "Delivery Honeybottle_1",
+    "location_id": 1078930085,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Honeybottle_10",
+    "location_name": "Delivery Honeybottle_10",
+    "location_id": 1078930086,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Honeybottle_2",
+    "location_name": "Delivery Honeybottle_2",
+    "location_id": 1078930087,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Honeybottle_3",
+    "location_name": "Delivery Honeybottle_3",
+    "location_id": 1078930088,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Honeybottle_4",
+    "location_name": "Delivery Honeybottle_4",
+    "location_id": 1078930089,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Honeybottle_5",
+    "location_name": "Delivery Honeybottle_5",
+    "location_id": 1078930090,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Honeybottle_6",
+    "location_name": "Delivery Honeybottle_6",
+    "location_id": 1078930091,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Honeybottle_7",
+    "location_name": "Delivery Honeybottle_7",
+    "location_id": 1078930092,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Honeybottle_8",
+    "location_name": "Delivery Honeybottle_8",
+    "location_id": 1078930093,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Honeybottle_9",
+    "location_name": "Delivery Honeybottle_9",
+    "location_id": 1078930094,
+    "group_candidate": "Honeybottle",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Lumbloom_1",
+    "location_name": "Delivery Lumbloom_1",
+    "location_id": 1078930095,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Lumbloom_10",
+    "location_name": "Delivery Lumbloom_10",
+    "location_id": 1078930096,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Lumbloom_2",
+    "location_name": "Delivery Lumbloom_2",
+    "location_id": 1078930097,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Lumbloom_3",
+    "location_name": "Delivery Lumbloom_3",
+    "location_id": 1078930098,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Lumbloom_4",
+    "location_name": "Delivery Lumbloom_4",
+    "location_id": 1078930099,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Lumbloom_5",
+    "location_name": "Delivery Lumbloom_5",
+    "location_id": 1078930100,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Lumbloom_6",
+    "location_name": "Delivery Lumbloom_6",
+    "location_id": 1078930101,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Lumbloom_7",
+    "location_name": "Delivery Lumbloom_7",
+    "location_id": 1078930102,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Lumbloom_8",
+    "location_name": "Delivery Lumbloom_8",
+    "location_id": 1078930103,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Lumbloom_9",
+    "location_name": "Delivery Lumbloom_9",
+    "location_id": 1078930104,
+    "group_candidate": "Lumbloom",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Papristalk_1",
+    "location_name": "Delivery Papristalk_1",
+    "location_id": 1078930105,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Papristalk_10",
+    "location_name": "Delivery Papristalk_10",
+    "location_id": 1078930106,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Papristalk_2",
+    "location_name": "Delivery Papristalk_2",
+    "location_id": 1078930107,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Papristalk_3",
+    "location_name": "Delivery Papristalk_3",
+    "location_id": 1078930108,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Papristalk_4",
+    "location_name": "Delivery Papristalk_4",
+    "location_id": 1078930109,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Papristalk_5",
+    "location_name": "Delivery Papristalk_5",
+    "location_id": 1078930110,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Papristalk_6",
+    "location_name": "Delivery Papristalk_6",
+    "location_id": 1078930111,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Papristalk_7",
+    "location_name": "Delivery Papristalk_7",
+    "location_id": 1078930112,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Papristalk_8",
+    "location_name": "Delivery Papristalk_8",
+    "location_id": 1078930113,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Papristalk_9",
+    "location_name": "Delivery Papristalk_9",
+    "location_id": 1078930114,
+    "group_candidate": "Papristalk",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Polyberry_1",
+    "location_name": "Delivery Polyberry_1",
+    "location_id": 1078930115,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Polyberry_10",
+    "location_name": "Delivery Polyberry_10",
+    "location_id": 1078930116,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Polyberry_2",
+    "location_name": "Delivery Polyberry_2",
+    "location_id": 1078930117,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Polyberry_3",
+    "location_name": "Delivery Polyberry_3",
+    "location_id": 1078930118,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Polyberry_4",
+    "location_name": "Delivery Polyberry_4",
+    "location_id": 1078930119,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Polyberry_5",
+    "location_name": "Delivery Polyberry_5",
+    "location_id": 1078930120,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Polyberry_6",
+    "location_name": "Delivery Polyberry_6",
+    "location_id": 1078930121,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Polyberry_7",
+    "location_name": "Delivery Polyberry_7",
+    "location_id": 1078930122,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Polyberry_8",
+    "location_name": "Delivery Polyberry_8",
+    "location_id": 1078930123,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Polyberry_9",
+    "location_name": "Delivery Polyberry_9",
+    "location_id": 1078930124,
+    "group_candidate": "Polyberry",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Quartznip_1",
+    "location_name": "Delivery Quartznip_1",
+    "location_id": 1078930125,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Quartznip_10",
+    "location_name": "Delivery Quartznip_10",
+    "location_id": 1078930126,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Quartznip_2",
+    "location_name": "Delivery Quartznip_2",
+    "location_id": 1078930127,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Quartznip_3",
+    "location_name": "Delivery Quartznip_3",
+    "location_id": 1078930128,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Quartznip_4",
+    "location_name": "Delivery Quartznip_4",
+    "location_id": 1078930129,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Quartznip_5",
+    "location_name": "Delivery Quartznip_5",
+    "location_id": 1078930130,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Quartznip_6",
+    "location_name": "Delivery Quartznip_6",
+    "location_id": 1078930131,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Quartznip_7",
+    "location_name": "Delivery Quartznip_7",
+    "location_id": 1078930132,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Quartznip_8",
+    "location_name": "Delivery Quartznip_8",
+    "location_id": 1078930133,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Quartznip_9",
+    "location_name": "Delivery Quartznip_9",
+    "location_id": 1078930134,
+    "group_candidate": "Quartznip",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Rabbage_1",
+    "location_name": "Delivery Rabbage_1",
+    "location_id": 1078930135,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Rabbage_10",
+    "location_name": "Delivery Rabbage_10",
+    "location_id": 1078930136,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Rabbage_2",
+    "location_name": "Delivery Rabbage_2",
+    "location_id": 1078930137,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Rabbage_3",
+    "location_name": "Delivery Rabbage_3",
+    "location_id": 1078930138,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Rabbage_4",
+    "location_name": "Delivery Rabbage_4",
+    "location_id": 1078930139,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Rabbage_5",
+    "location_name": "Delivery Rabbage_5",
+    "location_id": 1078930140,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Rabbage_6",
+    "location_name": "Delivery Rabbage_6",
+    "location_id": 1078930141,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Rabbage_7",
+    "location_name": "Delivery Rabbage_7",
+    "location_id": 1078930142,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Rabbage_8",
+    "location_name": "Delivery Rabbage_8",
+    "location_id": 1078930143,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Rabbage_9",
+    "location_name": "Delivery Rabbage_9",
+    "location_id": 1078930144,
+    "group_candidate": "Rabbage",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Wheat_1",
+    "location_name": "Wheat_1",
+    "location_id": 1078900000,
+    "group_candidate": "Wheat",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Wheat_10",
+    "location_name": "Delivery Wheat_10",
+    "location_id": 1078930146,
+    "group_candidate": "Wheat",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Wheat_2",
+    "location_name": "Wheat_2",
+    "location_id": 1078900002,
+    "group_candidate": "Wheat",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Wheat_3",
+    "location_name": "Wheat_3",
+    "location_id": 1078900003,
+    "group_candidate": "Wheat",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Wheat_4",
+    "location_name": "Delivery Wheat_4",
+    "location_id": 1078930149,
+    "group_candidate": "Wheat",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Wheat_5",
+    "location_name": "Delivery Wheat_5",
+    "location_id": 1078930150,
+    "group_candidate": "Wheat",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Wheat_6",
+    "location_name": "Delivery Wheat_6",
+    "location_id": 1078930151,
+    "group_candidate": "Wheat",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Wheat_7",
+    "location_name": "Delivery Wheat_7",
+    "location_id": 1078930152,
+    "group_candidate": "Wheat",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Wheat_8",
+    "location_name": "Delivery Wheat_8",
+    "location_id": 1078930153,
+    "group_candidate": "Wheat",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Wheat_9",
+    "location_name": "Delivery Wheat_9",
+    "location_id": 1078930154,
+    "group_candidate": "Wheat",
+    "tier_candidate": 8
+  },
+  {
+    "game_id": "Zappertwig_1",
+    "location_name": "Delivery Zappertwig_1",
+    "location_id": 1078930155,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 0
+  },
+  {
+    "game_id": "Zappertwig_10",
+    "location_name": "Delivery Zappertwig_10",
+    "location_id": 1078930156,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 9
+  },
+  {
+    "game_id": "Zappertwig_2",
+    "location_name": "Delivery Zappertwig_2",
+    "location_id": 1078930157,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 1
+  },
+  {
+    "game_id": "Zappertwig_3",
+    "location_name": "Delivery Zappertwig_3",
+    "location_id": 1078930158,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 2
+  },
+  {
+    "game_id": "Zappertwig_4",
+    "location_name": "Delivery Zappertwig_4",
+    "location_id": 1078930159,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 3
+  },
+  {
+    "game_id": "Zappertwig_5",
+    "location_name": "Delivery Zappertwig_5",
+    "location_id": 1078930160,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 4
+  },
+  {
+    "game_id": "Zappertwig_6",
+    "location_name": "Delivery Zappertwig_6",
+    "location_id": 1078930161,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 5
+  },
+  {
+    "game_id": "Zappertwig_7",
+    "location_name": "Delivery Zappertwig_7",
+    "location_id": 1078930162,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 6
+  },
+  {
+    "game_id": "Zappertwig_8",
+    "location_name": "Delivery Zappertwig_8",
+    "location_id": 1078930163,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 7
+  },
+  {
+    "game_id": "Zappertwig_9",
+    "location_name": "Delivery Zappertwig_9",
+    "location_id": 1078930164,
+    "group_candidate": "Zappertwig",
+    "tier_candidate": 8
+  }
+]

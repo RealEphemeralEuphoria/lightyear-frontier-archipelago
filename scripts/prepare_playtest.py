@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Prepare the experimental AP gates and install the matching UE4SS bridges.
+
+Requires an already-hosted seed, a fresh throwaway save, and a closed game.
+Progression and several gate behaviors remain unverified.
+"""
+import argparse,pathlib,subprocess,sys
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from install_experimental_bridge import DEFAULT_GAME,_game_running,infer_options,install
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--server',required=True);parser.add_argument('--slot',required=True)
+    parser.add_argument('--save',type=pathlib.Path,required=True)
+    parser.add_argument('--game-root',type=pathlib.Path,default=DEFAULT_GAME)
+    parser.add_argument('--manual-save',action='store_true')
+    args=parser.parse_args()
+    if _game_running(args.game_root):parser.error('Close Lightyear Frontier before preparing the playtest')
+    for directory,name in [('construct-bridge','grant.request'),('upgrade-bridge','grant.request'),('recipe-bridge','grant.request'),('save-test','request.tsv')]:
+        if (ROOT/'data/runtime'/directory/name).exists():parser.error('Resolve the pending request first: '+directory+'/'+name)
+    command=[sys.executable,str(ROOT/'client/setup_gate.py'),'--server',args.server,'--slot',args.slot,'--save',str(args.save)]
+    subprocess.run(command,cwd=ROOT,check=True)
+    options=infer_options(ROOT,manual_save=args.manual_save)
+    manifest=install(args.game_root,ROOT,options)
+    print('Prepared experimental playtest. Undo manifest:',manifest,flush=True)
+    print('Launch the same world, then run client/run_experimental.py with the same server, slot, and save.',flush=True)
+
+if __name__=='__main__':main()

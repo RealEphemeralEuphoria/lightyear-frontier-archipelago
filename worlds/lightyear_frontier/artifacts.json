@@ -1,0 +1,1762 @@
+[
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact42_6",
+    "location_id": 1078950000,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact42_6]",
+    "value": -414939,
+    "coordinate_sum": -414939.225,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -304662.72,
+      "Y": -119250.164,
+      "Z": 8973.659
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact43_2",
+    "location_id": 1078950001,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact43_2]",
+    "value": -606539,
+    "coordinate_sum": -606539.5519999999,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -308593.6,
+      "Y": -300265.8,
+      "Z": 2319.848
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact45",
+    "location_id": 1078950002,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact45]",
+    "value": -417586,
+    "coordinate_sum": -417586.658,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -307822.16,
+      "Y": -119632.54,
+      "Z": 9868.042
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact46",
+    "location_id": 1078950003,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact46]",
+    "value": -435605,
+    "coordinate_sum": -435605.1484,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -309787.3,
+      "Y": -133412.95,
+      "Z": 7595.1016
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact56",
+    "location_id": 1078950004,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact56]",
+    "value": -608236,
+    "coordinate_sum": -608236.523,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -307447.94,
+      "Y": -302124.28,
+      "Z": 1335.697
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact57",
+    "location_id": 1078950005,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact57]",
+    "value": -604544,
+    "coordinate_sum": -604544.8469,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -316107.62,
+      "Y": -289765.03,
+      "Z": 1327.8031
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact58",
+    "location_id": 1078950006,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact58]",
+    "value": -639757,
+    "coordinate_sum": -639757.34507,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -321368.25,
+      "Y": -318536.9,
+      "Z": 147.80493
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact62",
+    "location_id": 1078950007,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact62]",
+    "value": -589138,
+    "coordinate_sum": -589138.0119599999,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -293062.66,
+      "Y": -296673.22,
+      "Z": 597.86804
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact63",
+    "location_id": 1078950008,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact63]",
+    "value": -601564,
+    "coordinate_sum": -601564.50766,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -314326.38,
+      "Y": -288228.28,
+      "Z": 990.15234
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact64",
+    "location_id": 1078950009,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact64]",
+    "value": -601989,
+    "coordinate_sum": -601989.8091,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -294880.16,
+      "Y": -308373.56,
+      "Z": 1263.9109
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact66",
+    "location_id": 1078950010,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact66]",
+    "value": -599264,
+    "coordinate_sum": -599264.6899,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -313656.62,
+      "Y": -287214.7,
+      "Z": 1606.6301
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact71",
+    "location_id": 1078950011,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact71]",
+    "value": -606512,
+    "coordinate_sum": -606512.9529,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -317054.03,
+      "Y": -290441.62,
+      "Z": 982.6971
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact72",
+    "location_id": 1078950012,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact72]",
+    "value": -603444,
+    "coordinate_sum": -603444.7618,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -297919.12,
+      "Y": -306643.0,
+      "Z": 1117.3582
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact89",
+    "location_id": 1078950013,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact89]",
+    "value": -531854,
+    "coordinate_sum": -531854.478,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -223684.81,
+      "Y": -314120.62,
+      "Z": 5950.952
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact91",
+    "location_id": 1078950014,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Loki/L_Canyon_Loki_Actors.json:BP_AlienArtifact91]",
+    "value": -566227,
+    "coordinate_sum": -566227.399,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -284864.22,
+      "Y": -284260.62,
+      "Z": 2897.441
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact105",
+    "location_id": 1078950015,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact105]",
+    "value": -448662,
+    "coordinate_sum": -448662.9252,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -140379.75,
+      "Y": -309037.38,
+      "Z": 754.2048
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Canyon"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact106",
+    "location_id": 1078950016,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact106]",
+    "value": -450310,
+    "coordinate_sum": -450310.13113,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -137448.38,
+      "Y": -313325.66,
+      "Z": 463.90887
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Canyon"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact107",
+    "location_id": 1078950017,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact107]",
+    "value": -448534,
+    "coordinate_sum": -448534.9975,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -132260.58,
+      "Y": -316549.34,
+      "Z": 274.9225
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Canyon"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact108",
+    "location_id": 1078950018,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact108]",
+    "value": -449353,
+    "coordinate_sum": -449353.42666999996,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -140639.56,
+      "Y": -308900.97,
+      "Z": 187.10333
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Canyon"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact87",
+    "location_id": 1078950019,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact87]",
+    "value": -253471,
+    "coordinate_sum": -253471.849,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -28252.771,
+      "Y": -243731.25,
+      "Z": 18512.172
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact88",
+    "location_id": 1078950020,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact88]",
+    "value": -450828,
+    "coordinate_sum": -450828.6792,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -139579.06,
+      "Y": -311305.44,
+      "Z": 55.8208
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Canyon"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact90",
+    "location_id": 1078950021,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact90]",
+    "value": -243819,
+    "coordinate_sum": -243819.984,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -27070.637,
+      "Y": -234996.23,
+      "Z": 18246.883
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact98",
+    "location_id": 1078950022,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact98]",
+    "value": -253210,
+    "coordinate_sum": -253210.521,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -31317.916,
+      "Y": -241227.97,
+      "Z": 19335.365
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact99",
+    "location_id": 1078950023,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact99]",
+    "value": -252302,
+    "coordinate_sum": -252302.274,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -32573.78,
+      "Y": -238524.67,
+      "Z": 18796.176
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact_2",
+    "location_id": 1078950024,
+    "location_name": "Artifact: Hexagon Valley [L_Canyon_Tor/L_Canyon_Tor_Actors.json:BP_AlienArtifact_2]",
+    "value": -236689,
+    "coordinate_sum": -236689.018,
+    "map_region": "Region.OutsetGrasslands.Canyon",
+    "world_location": {
+      "X": -22094.713,
+      "Y": -232802.78,
+      "Z": 18208.475
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact40",
+    "location_id": 1078950025,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact40]",
+    "value": 78615,
+    "coordinate_sum": 78615.10500000001,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -30783.945,
+      "Y": 92982.8,
+      "Z": 16416.25
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.BioLab"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact76",
+    "location_id": 1078950026,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact76]",
+    "value": 94531,
+    "coordinate_sum": 94531.26599999999,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -23292.86,
+      "Y": 100818.54,
+      "Z": 17005.586
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact78",
+    "location_id": 1078950027,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact78]",
+    "value": 100608,
+    "coordinate_sum": 100608.27249999999,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -16254.6875,
+      "Y": 99068.75,
+      "Z": 17794.21
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.BioLab"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact80",
+    "location_id": 1078950028,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact80]",
+    "value": 101788,
+    "coordinate_sum": 101788.382,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -16309.865,
+      "Y": 101004.95,
+      "Z": 17093.297
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.BioLab"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact83",
+    "location_id": 1078950029,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact83]",
+    "value": 101912,
+    "coordinate_sum": 101912.945,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -18388.238,
+      "Y": 102580.66,
+      "Z": 17720.523
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.BioLab"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact84",
+    "location_id": 1078950030,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact84]",
+    "value": 102245,
+    "coordinate_sum": 102245.474,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -17395.988,
+      "Y": 102602.22,
+      "Z": 17039.242
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact85",
+    "location_id": 1078950031,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact85]",
+    "value": 87290,
+    "coordinate_sum": 87290.179,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -28224.176,
+      "Y": 98725.91,
+      "Z": 16788.445
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.BioLab"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact86",
+    "location_id": 1078950032,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact86]",
+    "value": 83792,
+    "coordinate_sum": 83792.088,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -29162.785,
+      "Y": 97493.88,
+      "Z": 15460.993
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.BioLab"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact88",
+    "location_id": 1078950033,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact88]",
+    "value": 99328,
+    "coordinate_sum": 99328.485,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -18558.87,
+      "Y": 100886.3,
+      "Z": 17001.055
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.BioLab"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact89",
+    "location_id": 1078950034,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_Biolab_Actors.json:BP_AlienArtifact89]",
+    "value": 102350,
+    "coordinate_sum": 102350.601,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -17678.666,
+      "Y": 103037.73,
+      "Z": 16991.537
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.BioLab"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact33_2",
+    "location_id": 1078950035,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact33_2]",
+    "value": 389873,
+    "coordinate_sum": 389873.519,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 106147.34,
+      "Y": 270073.1,
+      "Z": 13653.079
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact34",
+    "location_id": 1078950036,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact34]",
+    "value": 387968,
+    "coordinate_sum": 387968.12499999994,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 105130.29,
+      "Y": 268644.16,
+      "Z": 14193.675
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact35",
+    "location_id": 1078950037,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact35]",
+    "value": 389753,
+    "coordinate_sum": 389753.27499999997,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 108962.93,
+      "Y": 266982.75,
+      "Z": 13807.595
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact36",
+    "location_id": 1078950038,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact36]",
+    "value": 386393,
+    "coordinate_sum": 386393.509,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 107244.875,
+      "Y": 265645.4,
+      "Z": 13503.234
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact37",
+    "location_id": 1078950039,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact37]",
+    "value": 385980,
+    "coordinate_sum": 385980.43700000003,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 107340.32,
+      "Y": 264425.56,
+      "Z": 14214.557
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact38",
+    "location_id": 1078950040,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact38]",
+    "value": 385108,
+    "coordinate_sum": 385108.894,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 107903.53,
+      "Y": 263544.16,
+      "Z": 13661.204
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact39",
+    "location_id": 1078950041,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact39]",
+    "value": 390541,
+    "coordinate_sum": 390541.223,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 109977.266,
+      "Y": 266519.12,
+      "Z": 14044.837
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact41",
+    "location_id": 1078950042,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact41]",
+    "value": 385638,
+    "coordinate_sum": 385638.577,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 103806.734,
+      "Y": 267956.22,
+      "Z": 13875.623
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact47",
+    "location_id": 1078950043,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact47]",
+    "value": 387539,
+    "coordinate_sum": 387539.2,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 108522.93,
+      "Y": 265533.38,
+      "Z": 13482.89
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact49",
+    "location_id": 1078950044,
+    "location_name": "Artifact: Outset Grasslands [L_Caves/L_Cave_HallOfFame_Actors.json:BP_AlienArtifact49]",
+    "value": 390713,
+    "coordinate_sum": 390713.959,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 107773.0,
+      "Y": 268940.75,
+      "Z": 14000.209
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.HallOfFame"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact10_2",
+    "location_id": 1078950045,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact10_2]",
+    "value": -278664,
+    "coordinate_sum": -278664.46900000004,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -288663.53,
+      "Y": -12171.433,
+      "Z": 22170.494
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact11_5",
+    "location_id": 1078950046,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact11_5]",
+    "value": -288333,
+    "coordinate_sum": -288333.624,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -292433.4,
+      "Y": -19207.834,
+      "Z": 23307.61
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact16",
+    "location_id": 1078950047,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact16]",
+    "value": -288078,
+    "coordinate_sum": -288078.15499999997,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -292316.97,
+      "Y": -17348.193,
+      "Z": 21587.008
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact18",
+    "location_id": 1078950048,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact18]",
+    "value": -294591,
+    "coordinate_sum": -294591.829,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -290385.25,
+      "Y": -25794.727,
+      "Z": 21588.148
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact19",
+    "location_id": 1078950049,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact19]",
+    "value": -281812,
+    "coordinate_sum": -281812.27900000004,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -289835.78,
+      "Y": -14040.565,
+      "Z": 22064.066
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact20",
+    "location_id": 1078950050,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact20]",
+    "value": -281381,
+    "coordinate_sum": -281381.557,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -280580.62,
+      "Y": -22231.55,
+      "Z": 21430.613
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact60",
+    "location_id": 1078950051,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact60]",
+    "value": -291649,
+    "coordinate_sum": -291649.069,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -292085.84,
+      "Y": -21765.752,
+      "Z": 22202.523
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact61",
+    "location_id": 1078950052,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Kim/L_Mesa_Kim_Actors.json:BP_AlienArtifact61]",
+    "value": -291717,
+    "coordinate_sum": -291717.013,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -292744.94,
+      "Y": -23534.36,
+      "Z": 24562.287
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact2",
+    "location_id": 1078950053,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact2]",
+    "value": -71562,
+    "coordinate_sum": -71562.99054,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -357208.97,
+      "Y": 285030.16,
+      "Z": 615.81946
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact3",
+    "location_id": 1078950054,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact3]",
+    "value": -104492,
+    "coordinate_sum": -104492.54530000003,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -383346.12,
+      "Y": 275042.97,
+      "Z": 3810.6047
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact4",
+    "location_id": 1078950055,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact4]",
+    "value": -105197,
+    "coordinate_sum": -105197.7083,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -397429.56,
+      "Y": 284518.88,
+      "Z": 7712.9717
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact5",
+    "location_id": 1078950056,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact5]",
+    "value": -115956,
+    "coordinate_sum": -115956.43306999997,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -392445.66,
+      "Y": 276190.75,
+      "Z": 298.47693
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact7",
+    "location_id": 1078950057,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact7]",
+    "value": -69256,
+    "coordinate_sum": -69256.84999999995,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -377876.6,
+      "Y": 304446.03,
+      "Z": 4173.72
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact_2",
+    "location_id": 1078950058,
+    "location_name": "Artifact: Sandswept Highlands [L_Mesa_Liz/L_Mesa_Liz_Actors.json:BP_AlienArtifact_2]",
+    "value": -36478,
+    "coordinate_sum": -36478.512000000024,
+    "map_region": "Region.OutsetGrasslands.Mesa.Ash",
+    "world_location": {
+      "X": -358688.5,
+      "Y": 316646.66,
+      "Z": 5563.328
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact100",
+    "location_id": 1078950059,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact100]",
+    "value": 218926,
+    "coordinate_sum": 218926.25399999996,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 269674.72,
+      "Y": -106240.13,
+      "Z": 55491.664
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact101",
+    "location_id": 1078950060,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact101]",
+    "value": 206120,
+    "coordinate_sum": 206120.41400000002,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 268724.84,
+      "Y": -117533.016,
+      "Z": 54928.59
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact102",
+    "location_id": 1078950061,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact102]",
+    "value": 191510,
+    "coordinate_sum": 191510.28399999999,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 266522.75,
+      "Y": -129382.56,
+      "Z": 54370.094
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact103",
+    "location_id": 1078950062,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact103]",
+    "value": 196357,
+    "coordinate_sum": 196357.253,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 267501.88,
+      "Y": -125753.67,
+      "Z": 54609.043
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact104",
+    "location_id": 1078950063,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact104]",
+    "value": 190791,
+    "coordinate_sum": 190791.26599999997,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 266500.22,
+      "Y": -130144.7,
+      "Z": 54435.746
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact2_2",
+    "location_id": 1078950064,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact2_2]",
+    "value": -38727,
+    "coordinate_sum": -38727.306,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 118091.62,
+      "Y": -194589.77,
+      "Z": 37770.844
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Mountain"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact3",
+    "location_id": 1078950065,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact3]",
+    "value": -89503,
+    "coordinate_sum": -89503.021,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 41406.645,
+      "Y": -182721.58,
+      "Z": 51811.914
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact48",
+    "location_id": 1078950066,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact48]",
+    "value": -93711,
+    "coordinate_sum": -93711.57799999998,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 81764.1,
+      "Y": -221240.08,
+      "Z": 45764.402
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact67",
+    "location_id": 1078950067,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact67]",
+    "value": 220894,
+    "coordinate_sum": 220894.80500000002,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 269720.34,
+      "Y": -105620.445,
+      "Z": 56794.91
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact68",
+    "location_id": 1078950068,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact68]",
+    "value": 201757,
+    "coordinate_sum": 201757.84,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 267707.0,
+      "Y": -120359.5,
+      "Z": 54410.34
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact69",
+    "location_id": 1078950069,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact69]",
+    "value": 203263,
+    "coordinate_sum": 203263.40000000002,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 268168.7,
+      "Y": -119896.31,
+      "Z": 54991.01
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact70",
+    "location_id": 1078950070,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact70]",
+    "value": 222692,
+    "coordinate_sum": 222692.68399999998,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 271311.22,
+      "Y": -104197.36,
+      "Z": 55578.824
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact74",
+    "location_id": 1078950071,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Eve/L_Mountain_Eve_Actors.json:BP_AlienArtifact74]",
+    "value": 194078,
+    "coordinate_sum": 194078.44300000003,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 266780.4,
+      "Y": -127183.91,
+      "Z": 54481.953
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact40",
+    "location_id": 1078950072,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact40]",
+    "value": -37931,
+    "coordinate_sum": -37931.695000000014,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 63833.914,
+      "Y": -133740.48,
+      "Z": 31974.871
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact4_3",
+    "location_id": 1078950073,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact4_3]",
+    "value": 99317,
+    "coordinate_sum": 99317.92499999999,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 79844.305,
+      "Y": -5978.568,
+      "Z": 25452.188
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Mountain"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact5",
+    "location_id": 1078950074,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact5]",
+    "value": 96298,
+    "coordinate_sum": 96298.2493,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 75019.76,
+      "Y": -3922.2207,
+      "Z": 25200.71
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Mountain"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact6",
+    "location_id": 1078950075,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact6]",
+    "value": 106512,
+    "coordinate_sum": 106512.5355,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 86350.73,
+      "Y": -7201.8955,
+      "Z": 27363.701
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Mountain"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact7",
+    "location_id": 1078950076,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact7]",
+    "value": 31227,
+    "coordinate_sum": 31227.611,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 40352.566,
+      "Y": -24588.744,
+      "Z": 15463.789
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact9",
+    "location_id": 1078950077,
+    "location_name": "Artifact: Frostpeak Ridge [L_Mountain_Zoe/L_Mountain_Zoe_Actors.json:BP_AlienArtifact9]",
+    "value": -77685,
+    "coordinate_sum": -77685.488,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 31873.408,
+      "Y": -135190.72,
+      "Z": 25631.824
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact44_2",
+    "location_id": 1078950078,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact44_2]",
+    "value": 311709,
+    "coordinate_sum": 311709.735,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 142259.03,
+      "Y": 144169.0,
+      "Z": 25281.705
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact79",
+    "location_id": 1078950079,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact79]",
+    "value": 317556,
+    "coordinate_sum": 317556.822,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 153204.48,
+      "Y": 139108.52,
+      "Z": 25243.822
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact80",
+    "location_id": 1078950080,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact80]",
+    "value": 321104,
+    "coordinate_sum": 321104.174,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 155542.75,
+      "Y": 140154.1,
+      "Z": 25407.324
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact81",
+    "location_id": 1078950081,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact81]",
+    "value": 324809,
+    "coordinate_sum": 324809.964,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 131970.58,
+      "Y": 169450.97,
+      "Z": 23388.414
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Plains"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact83",
+    "location_id": 1078950082,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact83]",
+    "value": 186485,
+    "coordinate_sum": 186485.967,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 84915.02,
+      "Y": 85472.74,
+      "Z": 16098.207
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Plains"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact87",
+    "location_id": 1078950083,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact87]",
+    "value": 173400,
+    "coordinate_sum": 173400.311,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 84733.23,
+      "Y": 74566.305,
+      "Z": 14100.776
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact90",
+    "location_id": 1078950084,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Clara/L_Plains_Clara_Actors.json:BP_AlienArtifact90]",
+    "value": 173665,
+    "coordinate_sum": 173665.807,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 83673.62,
+      "Y": 75881.305,
+      "Z": 14110.882
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Delta/L_Plains_Delta_Actors.json:BP_AlienArtifact82_2",
+    "location_id": 1078950085,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Delta/L_Plains_Delta_Actors.json:BP_AlienArtifact82_2]",
+    "value": 474073,
+    "coordinate_sum": 474073.895,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 200327.78,
+      "Y": 265319.56,
+      "Z": 8426.555
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Delta/L_Plains_Delta_Actors.json:BP_AlienArtifact8_2",
+    "location_id": 1078950086,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Delta/L_Plains_Delta_Actors.json:BP_AlienArtifact8_2]",
+    "value": 491394,
+    "coordinate_sum": 491394.31899999996,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": 245411.0,
+      "Y": 236255.86,
+      "Z": 9727.459
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Delta/L_Plains_Delta_Actors.json:BP_AlienArtifact93_5",
+    "location_id": 1078950087,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Delta/L_Plains_Delta_Actors.json:BP_AlienArtifact93_5]",
+    "value": 183099,
+    "coordinate_sum": 183099.4535,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -15171.972,
+      "Y": 188760.28,
+      "Z": 9511.1455
+    },
+    "observed_saved_regions": [
+      "Region.OutsetGrasslands.Plains"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact50_2",
+    "location_id": 1078950088,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact50_2]",
+    "value": -156137,
+    "coordinate_sum": -156137.837,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -122810.805,
+      "Y": -41263.156,
+      "Z": 7936.124
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Factory"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact51",
+    "location_id": 1078950089,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact51]",
+    "value": -142581,
+    "coordinate_sum": -142581.478,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -111884.64,
+      "Y": -40594.676,
+      "Z": 9897.838
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Factory"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact52",
+    "location_id": 1078950090,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact52]",
+    "value": -150911,
+    "coordinate_sum": -150911.459,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -111985.3,
+      "Y": -48520.117,
+      "Z": 9593.958
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Factory"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact53",
+    "location_id": 1078950091,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact53]",
+    "value": -137408,
+    "coordinate_sum": -137408.313,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -93763.66,
+      "Y": -53146.707,
+      "Z": 9502.054
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Factory"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact54_2",
+    "location_id": 1078950092,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact54_2]",
+    "value": -43997,
+    "coordinate_sum": -43997.095,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -32825.402,
+      "Y": -24990.945,
+      "Z": 13819.252
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Monument"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact55",
+    "location_id": 1078950093,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact55]",
+    "value": -36758,
+    "coordinate_sum": -36758.943,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -28249.104,
+      "Y": -22280.902,
+      "Z": 13771.063
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Monument"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact65",
+    "location_id": 1078950094,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact65]",
+    "value": -38605,
+    "coordinate_sum": -38605.189999999995,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -12744.569,
+      "Y": -35983.734,
+      "Z": 10123.113
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Monument"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact73",
+    "location_id": 1078950095,
+    "location_name": "Artifact: Frostpeak Ridge [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact73]",
+    "value": -136459,
+    "coordinate_sum": -136459.0041,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": -1411.1951,
+      "Y": -152029.5,
+      "Z": 16981.691
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact75_3",
+    "location_id": 1078950096,
+    "location_name": "Artifact: Frostpeak Ridge [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact75_3]",
+    "value": -138203,
+    "coordinate_sum": -138203.33297,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": -888.18097,
+      "Y": -154302.4,
+      "Z": 16987.248
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact76",
+    "location_id": 1078950097,
+    "location_name": "Artifact: Frostpeak Ridge [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact76]",
+    "value": -138075,
+    "coordinate_sum": -138075.8201,
+    "map_region": "Region.OutsetGrasslands.Mountain",
+    "world_location": {
+      "X": 2631.8699,
+      "Y": -158337.48,
+      "Z": 17629.79
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact77",
+    "location_id": 1078950098,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact77]",
+    "value": -161711,
+    "coordinate_sum": -161711.34100000001,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -116669.3,
+      "Y": -63033.5,
+      "Z": 17991.459
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact78",
+    "location_id": 1078950099,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact78]",
+    "value": -130284,
+    "coordinate_sum": -130284.72,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -104817.13,
+      "Y": -37662.098,
+      "Z": 12194.508
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Factory"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact94",
+    "location_id": 1078950100,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact94]",
+    "value": -42408,
+    "coordinate_sum": -42408.532999999996,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -34839.918,
+      "Y": -21230.53,
+      "Z": 13661.915
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Monument"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact95",
+    "location_id": 1078950101,
+    "location_name": "Artifact: Outset Grasslands [L_Plains_Moa/L_Plains_Moa_Actors.json:BP_AlienArtifact95]",
+    "value": -36132,
+    "coordinate_sum": -36132.971999999994,
+    "map_region": "Region.OutsetGrasslands.Plains",
+    "world_location": {
+      "X": -30501.818,
+      "Y": -19291.297,
+      "Z": 13660.143
+    },
+    "observed_saved_regions": [
+      "Region.SubRegion.Monument"
+    ],
+    "status": "observed_in_save"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact3_16",
+    "location_id": 1078950102,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact3_16]",
+    "value": -913252,
+    "coordinate_sum": -913252.699,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -1002444.25,
+      "Y": 34114.453,
+      "Z": 55077.098
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact4",
+    "location_id": 1078950103,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact4]",
+    "value": -917016,
+    "coordinate_sum": -917016.789,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -998861.1,
+      "Y": 24707.531,
+      "Z": 57136.78
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact5",
+    "location_id": 1078950104,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact5]",
+    "value": -937029,
+    "coordinate_sum": -937029.293,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -1027191.25,
+      "Y": 33772.547,
+      "Z": 56389.41
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact6",
+    "location_id": 1078950105,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact6]",
+    "value": -938547,
+    "coordinate_sum": -938547.4639999999,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -1025025.94,
+      "Y": 31422.586,
+      "Z": 55055.89
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact7",
+    "location_id": 1078950106,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact7]",
+    "value": -937931,
+    "coordinate_sum": -937931.4944999999,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -1002477.44,
+      "Y": 7326.5625,
+      "Z": 57219.383
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact73",
+    "location_id": 1078950107,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact73]",
+    "value": -943715,
+    "coordinate_sum": -943715.463,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -1033497.44,
+      "Y": 34199.844,
+      "Z": 55582.133
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact75",
+    "location_id": 1078950108,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact75]",
+    "value": -923774,
+    "coordinate_sum": -923774.659,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -998017.94,
+      "Y": 16413.719,
+      "Z": 57829.562
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact77",
+    "location_id": 1078950109,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact77]",
+    "value": -883456,
+    "coordinate_sum": -883456.27,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -1002089.75,
+      "Y": 61073.75,
+      "Z": 57559.73
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact8",
+    "location_id": 1078950110,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact8]",
+    "value": -926758,
+    "coordinate_sum": -926758.909,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -1002134.94,
+      "Y": 17855.969,
+      "Z": 57520.062
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  },
+  {
+    "candidate_id": "Vault/Meadow_VaultGameplay.json:BP_AlienArtifact9",
+    "location_id": 1078950111,
+    "location_name": "Artifact: Meadow Vault [Vault/Meadow_VaultGameplay.json:BP_AlienArtifact9]",
+    "value": -906534,
+    "coordinate_sum": -906534.547,
+    "map_region": "Region.Vault",
+    "world_location": {
+      "X": -995600.06,
+      "Y": 33943.203,
+      "Z": 55122.31
+    },
+    "observed_saved_regions": [],
+    "status": "inferred"
+  }
+]

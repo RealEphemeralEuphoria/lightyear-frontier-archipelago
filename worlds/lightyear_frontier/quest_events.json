@@ -1,0 +1,95 @@
+[
+  {
+    "location_id": 1078970000,
+    "location_name": "Quest: Find Farmech Ship",
+    "scope": "personal",
+    "quest": "BasicBase",
+    "objective": "Destination.Destination.StartingShip"
+  },
+  {
+    "location_id": 1078970001,
+    "location_name": "Quest: Empty Farmech Ship",
+    "scope": "personal",
+    "quest": "BasicBase",
+    "objective": "Flag.(GameplayTags=((TagName=\"Flag.World.Ship.IsEmptied\")))"
+  },
+  {
+    "location_id": 1078970002,
+    "location_name": "Quest: Recycle Farmech Ship",
+    "scope": "personal",
+    "quest": "BasicBase",
+    "objective": "Flag.(GameplayTags=((TagName=\"Flag.World.Ship.IsDemolished\")))"
+  },
+  {
+    "location_id": 1078970003,
+    "location_name": "Quest: Build Fertilizer Infuser",
+    "scope": "shared",
+    "quest": "Mulch",
+    "objective": "Construct.CompostBox1",
+    "construct": "CompostBox"
+  },
+  {
+    "location_id": 1078970004,
+    "location_name": "Quest: Craft Fertilizer Spreader",
+    "scope": "shared",
+    "quest": "Mulch",
+    "objective": "CraftModule.FertilizerSpreader0"
+  },
+  {
+    "location_id": 1078970005,
+    "location_name": "Quest: Find a Colorflower",
+    "scope": "personal",
+    "quest": "Paint",
+    "objective": "CollectItem.Any.BlackColorflower1.BlueColorflower1.GreenColorflower1.OrangeColorflower1.PurpleColorflower1.RedColorflower1.WhiteColorflower1.YellowColorflower1."
+  },
+  {
+    "location_id": 1078970006,
+    "location_name": "Quest: Build Flower Press",
+    "scope": "personal",
+    "quest": "Paint",
+    "objective": "Construct.ColorRefiner1",
+    "construct": "ColorRefiner"
+  },
+  {
+    "location_id": 1078970007,
+    "location_name": "Quest: Build Farm Center",
+    "scope": "personal",
+    "quest": "BasicBase",
+    "objective": "Construct.HomeBase1",
+    "construct": "HomeBase",
+    "identity_evidence": "inferred from observed construct objective format"
+  },
+  {
+    "location_id": 1078970008,
+    "location_name": "Quest: Interact with Farm Center",
+    "scope": "personal",
+    "quest": "BasicBase",
+    "objective": "Flag.(GameplayTags=((TagName=\"Flag.Player.InteractedFarmCenter\")))",
+    "identity_evidence": "inferred from observed flag objective format",
+    "construct": "HomeBase"
+  },
+  {
+    "location_id": 1078970009,
+    "location_name": "Quest: Create a Mound",
+    "scope": "personal",
+    "quest": "Seed",
+    "objective": "Flag.(GameplayTags=((TagName=\"Flag.Player.CreateMound\")))",
+    "identity_evidence": "inferred from observed flag objective format"
+  },
+  {
+    "location_id": 1078970010,
+    "location_name": "Quest: Plant a Seed",
+    "scope": "personal",
+    "quest": "Seed",
+    "objective": "__completed_quest_only__:Seed.Plant",
+    "identity_evidence": "runtime objective ID unknown; recovered only from completed quest"
+  },
+  {
+    "location_id": 1078970011,
+    "location_name": "Quest: Water a Mound",
+    "scope": "personal",
+    "quest": "Seed",
+    "objective": "Flag.(GameplayTags=((TagName=\"Flag.Player.WaterMound\")))",
+    "identity_evidence": "inferred from observed flag objective format"
+  }
+]
