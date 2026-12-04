@@ -120,6 +120,6 @@ async def main():
     write_optional_config(recipe_output,recipe_config)
     if bootstrap_chip:
         print('Fresh-world upgrade gate will use',bootstrap_chip,'as an unshuffled replacement chip; its blueprint unlocks on the first intercepted vanilla chip unlock.')
-    print('Prepared gate for',len(ids),'constructs at',output,'; launch the game after enabling the test mod.')
+    print('Prepared',len(ids),'building gates:',output)
 
 if __name__=='__main__':asyncio.run(main())

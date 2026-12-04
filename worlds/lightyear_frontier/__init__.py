@@ -46,7 +46,7 @@ class ItemDiscoveryChecks(Choice):
 
 class ArtifactChecks(Choice):
     """Artifact locations: off, 40 IDs checked against a save, or 112 position-based candidates."""
-    display_name = "Artifact Checks (Test)"
+    display_name = "Artifact Checks"
     option_off = 0
     option_observed = 1
     option_all_candidates = 2
@@ -62,19 +62,19 @@ class ResearchDeliveryChecks(Toggle):
 
 class CropDiscoveryChecks(Toggle):
     """Add first discoveries of 12 crop item types; acquisition source is not distinguished."""
-    display_name = "Crop Discovery Checks (Test)"
+    display_name = "Crop Discovery Checks"
 
 class MutatedCropDiscoveryChecks(Toggle):
     """Add first discoveries of 12 mutated crops. Five IDs have not been observed in saves."""
     display_name = "Mutated Crop Discovery Checks (Experimental)"
 
 class DeliveryChecks(DefaultOnToggle):
-    """Include the selected delivery check pool in this transport test."""
-    display_name = "Delivery Checks (Test)"
+    """Add checks for deliveries in the selected pool."""
+    display_name = "Delivery Checks"
 
 class DeliveryPool(Choice):
     """Observed Wheat deliveries, standard colony deliveries, or all candidates including Earth and Orbital Cannon."""
-    display_name = "Delivery Pool (Test)"
+    display_name = "Delivery Pool"
     option_observed = 0
     option_candidates = 1
     option_standard = 2
@@ -82,25 +82,25 @@ class DeliveryPool(Choice):
 
 class MilestoneChecks(DefaultOnToggle):
     """Include the selected delivery milestone checks."""
-    display_name = "Delivery Milestone Checks (Test)"
+    display_name = "Delivery Milestone Checks"
 
 class MilestonePool(Choice):
     """Two observed milestones or all 13 delivery-based table candidates."""
-    display_name = "Milestone Pool (Test)"
+    display_name = "Milestone Pool"
     option_observed = 0
     option_candidates = 1
     default = 0
 
 class ConstructRewardScope(Choice):
     """Experimental only: two tested blueprints, or all milestone construct candidates."""
-    display_name = "Construct Reward Scope (Test)"
+    display_name = "Building Blueprint Pool"
     option_tested = 0
     option_milestone_candidates = 1
     default = 0
 
 class MechUpgradeShuffle(Toggle):
     """Experimental: include milestone chip and mech-module candidates; unverified in game."""
-    display_name = "Mech Upgrade Shuffle (Test)"
+    display_name = "Mech Upgrade Shuffle"
 
 class RecipeShuffle(Toggle):
     """Experimental milestone recipes; polling gate has an initial unlock window."""
@@ -108,11 +108,11 @@ class RecipeShuffle(Toggle):
 
 class QuestObjectiveChecks(Toggle):
     """Experimental sample objectives; full quest recovery remains unverified."""
-    display_name = "Quest Objective Checks (Test)"
+    display_name = "Quest Objective Checks"
 
 class ObservedQuestEvents(Toggle):
     """Add twelve opening/tutorial objectives, including inferred callback IDs."""
-    display_name = "Additional Tutorial Quest Checks (Test)"
+    display_name = "Tutorial Quest Checks"
 
 class CompletedQuestChecks(Toggle):
     """Candidate mandatory objectives, mostly checked when quests are saved complete; logic unverified."""
@@ -128,7 +128,7 @@ class UnverifiedCheckProgression(Toggle):
 
 class ProgressionPacing(Choice):
     """Experimental: guided keeps early tools local; balanced requests one early; chaos adds no early preference."""
-    display_name = "Progression Pacing (Test)"
+    display_name = "Progression Pacing"
     option_guided = 0
     option_balanced = 1
     option_chaos = 2
@@ -136,7 +136,7 @@ class ProgressionPacing(Choice):
 
 class DeliveryGoal(Choice):
     """Complete a delivery milestone or the experimental full Save Earth story goal."""
-    display_name = "Delivery Goal (Test)"
+    display_name = "Delivery Goal"
     option_milestone_2 = 2
     option_milestone_4 = 4
     option_milestone_8 = 8

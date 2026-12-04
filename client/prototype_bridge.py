@@ -156,7 +156,7 @@ async def run_once(args):
                         while True:
                             packets,status=await call(engine.tick)
                             for packet in packets:await send(packet)
-                            if packets:print('Sent saved checks:',packets[-1]['locations'],flush=True)
+                            if packets:print('Sent',len(packets[-1]['locations']),'checks to Archipelago.',flush=True)
                             should_save=autosave.should_request(status)
                             if status=='requested':
                                 if not getattr(args,'auto_save',False):print('Unlock requested; save the game to confirm.',flush=True)
@@ -176,7 +176,7 @@ async def run_once(args):
                                 goal=goal_packet(slot_data,await call(read_state,args.save),live)
                                 if goal:
                                     await send(goal);goal_sent=True
-                                    print('Delivery milestone goal reported to Archipelago.',flush=True)
+                                    print('Goal reported to Archipelago.',flush=True)
                             await asyncio.sleep(POLL_INTERVAL)
                     except Exception:
                         await ws.close(code=1011,reason='prototype bridge error')
@@ -247,7 +247,7 @@ async def run_once(args):
                                     adapter=CorrelatedAdapter(challenge=lambda:query_world(args.identity_dir),read_saved_state=snapshot_source,transport_dir=args.correlated_dir,request=transport)
                                     registry=blueprints
                                 task=asyncio.create_task(pump(BridgeEngine(state,adapter,registry,noop_items={TEST_TOKEN}),slot_data))
-                                print('Connected to disposable prototype slot.',flush=True)
+                                print('Connected to Archipelago.',flush=True)
                             elif command=='ReceivedItems':
                                 for reply in await call(state.receive_items,packet):await send(reply)
                 finally:

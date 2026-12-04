@@ -1,40 +1,79 @@
 # Lightyear Frontier Archipelago
 
-Experimental Archipelago integration for Lightyear Frontier 1.0 on Linux/Proton.
-This is not yet a verified full-run release: late-game progression and some
-checks remain unverified, and recipe shuffle has a known unlock timing gap.
+Connect Lightyear Frontier to an Archipelago multiworld. Complete deliveries,
+quests, and other checks to send items to your friends; receive building
+blueprints in return.
 
-The host needs the APWorld, while the player needs this project, Python,
-`websockets`, UE4SS installed in the game, and a fresh world. The player should
-back up their saves. The repository contains no game assets, saves, downloaded
-tools, generated seed, or session logs. The small JSON catalogs contain runtime
-IDs and logic derived from the game's data.
+> **Experimental:** The full story and some progression rules have not been
+> verified in a real run. A seed may need manual fixes. Leave recipe shuffle
+> off: its unlock gate has a known timing issue.
 
-1. Install dependencies with `python3 -m venv .venv` and
-   `.venv/bin/python -m pip install -r requirements.txt`.
-2. Run `.venv/bin/python scripts/package_world.py`. Give the host the resulting
-   `dist/lightyear_frontier.apworld` and use the same version for generation.
-3. Generate and host the seed. Create a new game, save before any deliveries,
-   and close the game. Find the resulting `World_N.sav` in the Proton prefix.
-4. Prepare the bridges (use your server, slot and save path):
+## What you need
+
+- Lightyear Frontier 1.0 on Linux with Proton, with UE4SS installed.
+- Python 3, `venv`, and `pip`.
+- A new world and a hosted Archipelago seed.
+- The same APWorld version as your seed's host.
+
+Back up your saves before starting. The default Steam save folder is:
+
+```text
+~/.steam/steam/steamapps/compatdata/1677110/pfx/drive_c/users/steamuser/AppData/Local/FarMech/Saved/SaveGames/
+```
+
+## Build the APWorld
+
+From this repository:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/package_world.py
+```
+
+Give `dist/lightyear_frontier.apworld` to the person generating the multiworld,
+or upload it to your tracker. The game is listed as **Lightyear Frontier
+Prototype**. Use the matching YAML when generating the seed.
+
+## Connect your game
+
+1. Create a new world, save before making any deliveries, and close the game.
+   Find its `World_N.sav` in the save folder above.
+2. With the Archipelago server running, prepare the bridge. Replace the server,
+   slot, and save path with yours:
 
    ```sh
-   .venv/bin/python scripts/prepare_playtest.py --server ws://HOST:38281 --slot SLOT --save /path/to/World_N.sav
+   .venv/bin/python scripts/prepare_playtest.py \
+     --server ws://HOST:38281 --slot SLOT --save /path/to/World_N.sav
    ```
 
-   If a password is needed, set `AP_PASSWORD` in the environment. The command
-   prints an undo manifest; preserve it to uninstall the bridge later.
-5. Launch the same world with UE4SS enabled, then keep this client running:
+   If the server has a password, set `AP_PASSWORD` in your environment first.
+   Keep the undo manifest path printed by the command.
+3. Launch Lightyear Frontier with UE4SS enabled and load the same world. Then
+   start the client, using the same server, slot, and save path:
 
    ```sh
-   .venv/bin/python client/run_experimental.py --server ws://HOST:38281 --slot SLOT --save /path/to/World_N.sav
+   .venv/bin/python client/run_experimental.py \
+     --server ws://HOST:38281 --slot SLOT --save /path/to/World_N.sav
    ```
 
-   Checks based on saved state are sent after automatic saves, normally every
-   30 seconds. `--checkpoint-seconds 0` disables periodic saves;
-   `--manual-save` disables all client-requested saves.
-6. To uninstall, close the game and run `.venv/bin/python
-   scripts/install_experimental_bridge.py --undo /path/to/manifest.json`.
+Keep the client running while you play. It requests a save after receiving an
+unlock and every 30 seconds to send checks that rely on saved state. Set
+`--checkpoint-seconds 0` to turn off periodic saves, or use `--manual-save` to
+turn off all client-requested saves.
 
-The current filler item, Test Token, has no in-game effect. Keep recipe shuffle
-off for now; milestone blueprint, check and goal logic are still experimental.
+## Remove the bridge
+
+Close the game, then use the manifest path printed during setup:
+
+```sh
+.venv/bin/python scripts/install_experimental_bridge.py --undo /path/to/manifest.json
+```
+
+## Current limitations
+
+- Late-game logic, some checks, and the full-story goal still need live testing.
+- Recipe shuffle can briefly expose a vanilla unlock before it is gated.
+- **Test Token** is a filler item and has no in-game effect.
+- The repository includes game-derived IDs and logic needed at runtime. It does
+  not include game assets, saves, downloaded tools, seeds, or session logs.
