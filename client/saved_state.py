@@ -6,6 +6,7 @@ it cannot say whether a just-requested unlock has been saved yet.
 import importlib.util,os,pathlib,struct,zlib
 from dataclasses import dataclass,field
 from quest_state import active_quests
+from resource_receipts import complete_receipts
 
 class SaveSnapshotError(RuntimeError): pass
 
@@ -23,6 +24,7 @@ class SaveState:
     completed_quests: dict = field(default_factory=dict)
     artifacts: frozenset = frozenset()
     healthy_regions: frozenset = frozenset()
+    resource_receipts: frozenset = frozenset()
 
 def _healthy_regions(data,reader):
     marker=reader.wstr('WorldRegionTrashCleared')+reader.wstr('MapProperty')
@@ -87,6 +89,22 @@ def _optional_name_array(data, reader, name):
     if not offsets:return frozenset()
     if len(offsets)!=1:raise ValueError('ambiguous '+name)
     return frozenset(reader.name_array(data,name)['names'])
+
+def _resource_receipts(data, reader):
+    names=[]
+    for offset in reader.find_arrays(data,'ShownOneTimeTooltips'):
+        _,after=reader.rstr(data,offset)
+        kind,size_offset,payload,extra=reader.prop_head(data,after)
+        size=struct.unpack_from('<q',data,size_offset)[0];end=payload+size
+        if kind!='ArrayProperty' or extra!='NameProperty' or size<4 or end>len(data):raise ValueError('invalid tooltip array')
+        count=struct.unpack_from('<i',data,payload)[0];pos=payload+4
+        if count<0 or count>100000:raise ValueError('invalid tooltip count')
+        for _ in range(count):
+            name,pos=reader.rstr(data,pos)
+            if pos>end:raise ValueError('invalid tooltip name')
+            names.append(name)
+        if pos!=end:raise ValueError('invalid tooltip array size')
+    return complete_receipts(names)
 
 def _completed_quests(data,reader):
     result={}
@@ -168,6 +186,6 @@ def read_state(path, *, reader_path=None):
                          frozenset(reader.name_array(data,'DiscoveredItems')['names']),
                          _optional_name_array(data,reader,'UnlockedMilestones'),_delivery_tiers(data,reader),active_quests(data,reader),
                          _optional_name_array(data,reader,'UnlockedChips'),_optional_name_array(data,reader,'UnlockedModules'),
-                         _optional_name_array(data,reader,'AcquiredRecipes'),_completed_quests(data,reader),_artifact_ids(data,reader),_healthy_regions(data,reader))
+                         _optional_name_array(data,reader,'AcquiredRecipes'),_completed_quests(data,reader),_artifact_ids(data,reader),_healthy_regions(data,reader),_resource_receipts(data,reader))
     except (AssertionError,IndexError,KeyError,ValueError,struct.error,zlib.error) as exc:
         raise SaveSnapshotError('could not safely parse save snapshot') from exc

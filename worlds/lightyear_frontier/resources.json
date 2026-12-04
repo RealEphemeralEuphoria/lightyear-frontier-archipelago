@@ -1,0 +1,11 @@
+[
+  {"item_id": 1079020000, "item_name": "Wood Bundle", "game_id": "Wood", "amount": 10},
+  {"item_id": 1079020001, "item_name": "Stone Bundle", "game_id": "Stone", "amount": 10},
+  {"item_id": 1079020002, "item_name": "Copper Ore Bundle", "game_id": "CopperOre", "amount": 5},
+  {"item_id": 1079020003, "item_name": "Tin Ore Bundle", "game_id": "TinOre", "amount": 5},
+  {"item_id": 1079020004, "item_name": "Clay Bundle", "game_id": "Clay", "amount": 5},
+  {"item_id": 1079020005, "item_name": "Plant Fiber Bundle", "game_id": "PlantFiber", "amount": 10},
+  {"item_id": 1079020006, "item_name": "Wheat Bundle", "game_id": "Wheat", "amount": 5},
+  {"item_id": 1079020007, "item_name": "Plant Oil Bundle", "game_id": "PlantOil", "amount": 5},
+  {"item_id": 1079020008, "item_name": "Copper Wire Bundle", "game_id": "CopperWire", "amount": 3}
+]

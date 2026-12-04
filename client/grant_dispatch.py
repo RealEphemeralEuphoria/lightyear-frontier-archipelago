@@ -10,7 +10,7 @@ class WorldMismatch(GrantError): pass
 class UnexpectedUnlock(GrantError): pass
 class UnknownItem(GrantError): pass
 
-def process_one(journal, *, runtime_world_id, saved_world_id, saved_unlocks, registry, request, awaiting_save=frozenset(), noop_items=frozenset()):
+def process_one(journal, *, runtime_world_id, saved_world_id, saved_unlocks, registry, request, awaiting_save=frozenset(), noop_items=frozenset(), saved_key=lambda index, unlock: unlock):
     """Return idle/requested/awaiting_save/confirmed; confirm only after save.
 
     `registry` maps AP item IDs to exact game unlock IDs. `request(index, name)`
@@ -30,6 +30,7 @@ def process_one(journal, *, runtime_world_id, saved_world_id, saved_unlocks, reg
     for candidate in pending:
         candidate_index,candidate_item,_,_=candidate
         candidate_unlock=registry.get(candidate_item)
+        if isinstance(candidate_unlock,str):candidate_unlock=saved_key(candidate_index,candidate_unlock)
         if candidate_index not in awaiting_save or (isinstance(candidate_unlock,str) and candidate_unlock.casefold() in saved_keys and journal.has_receipt(candidate_index)):
             selected=candidate;break
     if selected is None:return 'awaiting_save'
@@ -40,7 +41,7 @@ def process_one(journal, *, runtime_world_id, saved_world_id, saved_unlocks, reg
     if item not in registry: raise UnknownItem(f'unsupported item ID {item}')
     unlock=registry[item]
     if not isinstance(unlock,str) or not unlock: raise UnknownItem(f'invalid unlock for item {item}')
-    if unlock.casefold() in saved_keys:
+    if saved_key(index,unlock).casefold() in saved_keys:
         if not journal.has_intent(index):
             raise UnexpectedUnlock('unlock exists before this AP grant was requested')
         if journal.has_receipt(index):

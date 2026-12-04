@@ -60,7 +60,8 @@ class BridgeEngine:
                 runtime_world_id=snapshot.live_world_id,saved_world_id=snapshot.saved_world_id,
                 saved_unlocks=snapshot.saved_unlocks,registry=self.registry,
                 request=lambda index,name:self.adapter.request_grant(expected,index,name),
-                awaiting_save=snapshot.grant_receipts,noop_items=self.noop_items)
+                awaiting_save=snapshot.grant_receipts,noop_items=self.noop_items,
+                saved_key=getattr(self.adapter,'saved_key',lambda index,unlock:unlock))
             if status in ('confirmed','confirmed_noop'):last_confirmed=status
             else:
                 if status=='idle' and last_confirmed is not None:status=last_confirmed

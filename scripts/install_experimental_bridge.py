@@ -11,6 +11,7 @@ DEFAULT_GAME=pathlib.Path.home()/'.local/share/Steam/steamapps/common/Lightyear 
 ORIGINAL_LUA_ROOT=r'Z:\\home\\ellise\\workspace\\lightyear-archipelago'
 BASE=('LightyearAPIdentity','LightyearAPConstructBridge')
 OPTIONAL={'upgrades':'LightyearAPUpgradeBridge','recipes':'LightyearAPRecipeBridge',
+          'resources':'LightyearAPResourceBridge',
           'auto_save':'LightyearAPSaveTest','quest_events':'LightyearAPQuestObserver',
           'research_events':'LightyearAPResearchObserver'}
 
@@ -54,6 +55,7 @@ def infer_options(project_root, *, manual_save=False, no_quest_events=False, no_
     runtime=project_root/'data/runtime'
     return {'upgrades':(runtime/'upgrade-bridge/gate.tsv').is_file(),
             'recipes':(runtime/'recipe-bridge/gate.tsv').is_file(),
+            'resources':(runtime/'resource-bridge/gate.tsv').is_file(),
             'auto_save':not manual_save,'quest_events':not no_quest_events,
             'research_events':not no_research_events}
 
@@ -67,6 +69,7 @@ def install(game_root,project_root,options):
     required=[('construct-bridge','gate.tsv')]
     if options.get('upgrades'):required.append(('upgrade-bridge','gate.tsv'))
     if options.get('recipes'):required.append(('recipe-bridge','gate.tsv'))
+    if options.get('resources'):required.append(('resource-bridge','gate.tsv'))
     for directory,name in required:
         if not (project_root/'data/runtime'/directory/name).is_file():raise ValueError('Missing prepared gate: '+directory+'/'+name)
     worlds=[]
@@ -76,7 +79,7 @@ def install(game_root,project_root,options):
         if len(ids)!=1 or not ids[0] or '\t' in ids[0]:raise ValueError('Gate needs a save-scoped world ID; rerun setup_gate.py: '+directory)
         worlds.append(ids[0])
     if len(set(worlds))!=1:raise ValueError('Prepared gates belong to different saves; rerun setup_gate.py')
-    for directory,name in [('construct-bridge','grant.request'),('upgrade-bridge','grant.request'),('recipe-bridge','grant.request'),('save-test','request.tsv')]:
+    for directory,name in [('construct-bridge','grant.request'),('upgrade-bridge','grant.request'),('recipe-bridge','grant.request'),('resource-bridge','grant.request'),('resource-bridge','grant.blocked'),('save-test','request.tsv')]:
         if (project_root/'data/runtime'/directory/name).exists():raise ValueError('Pending request must be resolved first: '+directory+'/'+name)
     original=cfg.read_text(encoding='utf8');updated=original;entries={};files=[]
     enabled_tests=re.findall(r'^[ \t]*(LightyearAP[A-Za-z0-9_]*Test)[ \t]*:[ \t]*1[ \t]*$',original,re.MULTILINE)

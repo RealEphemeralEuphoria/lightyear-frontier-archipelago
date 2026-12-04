@@ -28,6 +28,8 @@ from prototype_quests import quest_maps,event_checks,completed_quest_rules,obser
 from world_handshake import query_world,IdentityError
 from grant_dispatch import WorldMismatch
 from research_events import event_checks as research_event_checks
+from resource_receipts import ResourceRecoveryError,session_tag
+from resource_transport import request_resource
 
 GAME='Lightyear Frontier Prototype'
 BASE=1078900000
@@ -40,6 +42,7 @@ MILESTONES={f'Milestone{n}':(BASE+3+n if n<=2 else 1078960000+n) for n in range(
 BLUEPRINTS={row['item_id']:row['game_id'] for row in json.loads((WORLD_DATA/'constructs.json').read_text(encoding='utf8'))}
 UPGRADES={row['item_id']:(row['kind'],row['game_id']) for row in json.loads((WORLD_DATA/'upgrades.json').read_text(encoding='utf8'))}
 RECIPES={row['item_id']:row['game_id'] for row in json.loads((WORLD_DATA/'recipes.json').read_text(encoding='utf8'))}
+RESOURCES={row['item_id']:(row['game_id'],row['amount']) for row in json.loads((WORLD_DATA/'resources.json').read_text(encoding='utf8'))}
 ARTIFACTS={row['value']:row['location_id'] for row in json.loads((WORLD_DATA/'artifacts.json').read_text(encoding='utf8'))}
 REGIONS={row['game_id']:row['location_id'] for row in json.loads((WORLD_DATA/'regions.json').read_text(encoding='utf8'))}
 RESEARCH_ROWS=json.loads((WORLD_DATA/'research.json').read_text(encoding='utf8'))
@@ -115,6 +118,15 @@ def configured_recipes(slot_data,recipe_dir,world):
     worlds=[v for k,v in fields if k=='world'];sinks=[v for k,v in fields if k=='sink'];gated=[v for k,v in fields if k=='unlock']
     if len(fields)!=len(worlds)+len(sinks)+len(gated) or worlds!=[world] or len(sinks)!=1 or sinks[0] in ids or len(gated)!=len(set(gated)) or set(gated)!=set(ids):raise ValueError('Recipe gate config must match this AP slot and world')
     return {item:name for item,name in RECIPES.items() if name in ids}
+
+def configured_resources(slot_data,resource_dir,world):
+    ids=slot_data.get('resource_ids',[])
+    if not isinstance(ids,list) or any(type(x) is not int for x in ids) or len(ids)!=len(set(ids)) or not set(ids)<=set(RESOURCES):
+        raise ValueError('Invalid resource registry')
+    if not ids:return {}
+    if (pathlib.Path(resource_dir)/'gate.tsv').read_text(encoding='utf8').splitlines()!=['world\t'+world]:
+        raise ValueError('Resource gate must match the selected world')
+    return {item:RESOURCES[item] for item in ids}
 
 
 def slot_maps(valid):
@@ -198,6 +210,16 @@ async def run_once(args):
                                 blueprints=configured_blueprints(slot_data,args.correlated_dir,live)
                                 upgrades=configured_upgrades(slot_data,args.upgrade_dir,live)
                                 recipes=configured_recipes(slot_data,getattr(args,'recipe_dir',WORLD_DATA.parent.parent/'data/runtime/recipe-bridge'),live)
+                                resource_dir=getattr(args,'resource_dir',WORLD_DATA.parent.parent/'data/runtime/resource-bridge')
+                                resources=configured_resources(slot_data,resource_dir,live)
+                                resource_tag=None
+                                if resources:
+                                    resource_tag=session_tag(*(await call(state.journal.binding)))
+                                    saved=await call(read_state,args.save)
+                                    applied=await call(state.journal.applied_items)
+                                    missing=[index for index,item in applied
+                                             if item in resources and f'resource:{resource_tag}:{index}:{resources[item][1]}' not in saved.resource_receipts]
+                                    if missing:raise ResourceRecoveryError('Saved resource receipts are missing; the world may have been restored from an older backup. Inspect the save before continuing.')
                                 discoveries,deliveries,milestones=slot_maps(state.valid_locations)
                                 quest_checks,successors=quest_maps(state.valid_locations)
                                 additional_quest_checks=observed_event_maps(state.valid_locations)
@@ -233,16 +255,19 @@ async def run_once(args):
                                     personal_live=personal_events(saved) if optional_personal else set()
                                     return SavedState(snap.world_id,snap.unlocks,snap.observed_checks|extra|personal_live|event_checks(args.quest_events,snap.world_id,live_quest_checks)|research_event_checks(research_event_path,snap.world_id,research_events))
                                 transport=functools.partial(request_grant,allowed_unlocks=set(blueprints.values()))
-                                if upgrades or recipes:
+                                if upgrades or recipes or resources:
                                     allowed={kind:{name for entry_kind,name in upgrades.values() if entry_kind==kind} for kind in ('chip','module')}
                                     adapter=MultiUnlockAdapter(challenge=lambda:query_world(args.identity_dir),read_state=lambda:read_state(args.save),
                                         observed_checks=lambda saved:saved_checks(saved,discovery_checks=discoveries,delivery_checks=deliveries,milestone_checks=milestones,objective_checks=saved_quest_checks,objective_successors=successors,objective_completed_quests=completed_rules,artifact_checks=artifact_checks,region_checks=region_checks,research_checks=research_checks)|personal_progress(saved)|personal_events(saved)|event_checks(args.quest_events,saved.world_id,live_quest_checks)|research_event_checks(research_event_path,saved.world_id,research_events),
                                         request_construct=functools.partial(transport,args.correlated_dir),
                                         request_upgrade=functools.partial(request_upgrade,args.upgrade_dir,allowed=allowed),
-                                        request_recipe=functools.partial(request_grant,getattr(args,'recipe_dir',WORLD_DATA.parent.parent/'data/runtime/recipe-bridge'),allowed_unlocks=set(recipes.values())))
+                                        request_recipe=functools.partial(request_grant,getattr(args,'recipe_dir',WORLD_DATA.parent.parent/'data/runtime/recipe-bridge'),allowed_unlocks=set(recipes.values())),
+                                        request_resource=functools.partial(request_resource,resource_dir,allowed={name:amount for name,amount in resources.values()}),
+                                        resource_tag=resource_tag)
                                     registry={item:'construct:'+name for item,name in blueprints.items()}
                                     registry.update({item:kind+':'+name for item,(kind,name) in upgrades.items()})
                                     registry.update({item:'recipe:'+name for item,name in recipes.items()})
+                                    registry.update({item:f'resource:{name}:{amount}' for item,(name,amount) in resources.items()})
                                 else:
                                     adapter=CorrelatedAdapter(challenge=lambda:query_world(args.identity_dir),read_saved_state=snapshot_source,transport_dir=args.correlated_dir,request=transport)
                                     registry=blueprints

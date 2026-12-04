@@ -17,7 +17,7 @@ def main():
     parser.add_argument('--manual-save',action='store_true')
     args=parser.parse_args()
     if _game_running(args.game_root):parser.error('Close Lightyear Frontier before preparing the playtest')
-    for directory,name in [('construct-bridge','grant.request'),('upgrade-bridge','grant.request'),('recipe-bridge','grant.request'),('save-test','request.tsv')]:
+    for directory,name in [('construct-bridge','grant.request'),('upgrade-bridge','grant.request'),('recipe-bridge','grant.request'),('resource-bridge','grant.request'),('resource-bridge','grant.blocked'),('save-test','request.tsv')]:
         if (ROOT/'data/runtime'/directory/name).exists():parser.error('Resolve the pending request first: '+directory+'/'+name)
     command=[sys.executable,str(ROOT/'client/setup_gate.py'),'--server',args.server,'--slot',args.slot,'--save',str(args.save)]
     subprocess.run(command,cwd=ROOT,check=True)

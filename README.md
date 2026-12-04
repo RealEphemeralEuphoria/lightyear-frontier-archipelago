@@ -87,6 +87,11 @@ it does not uninstall UE4SS.
 - **Recipe shuffle:** Leave this off for now. It puts crafting recipes in the
   item pool, but the game can briefly unlock one before its Archipelago item
   arrives, allowing it to be used early.
-- **Test Token:** A filler item with no in-game effect.
+- Filler items are resource bundles delivered to your shared inventory.
+  Older prototype seeds may still contain Test Tokens, which have no effect.
+  Wood, Stone, and Plant Fiber bundles contain 10 each; Copper Ore, Tin Ore,
+  Clay, Wheat, and Plant Oil contain 5 each; Copper Wire contains 3.
+- Resource delivery has been tested in a solo Lightyear world. Multiple players
+  sharing the same Lightyear world have not yet been tested.
 - The larger discovery pools contain some checks whose access rules are not
   yet established; full-accessibility generation can warn about them.

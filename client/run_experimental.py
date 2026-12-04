@@ -7,6 +7,8 @@ incomplete. Run setup_gate.py and install_experimental_bridge.py first.
 import argparse,asyncio,hashlib,pathlib,sys,types
 from saved_state import SaveSnapshotError, read_state
 from prototype_bridge import run
+from correlated_bridge import BridgeProtocolError
+from resource_receipts import ResourceRecoveryError
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 
@@ -24,6 +26,7 @@ def make_args(*,server,slot,save,manual_save=False,journal=None,checkpoint_secon
     return types.SimpleNamespace(server=server,slot=slot,save=str(save),journal=str(journal),
         identity_dir=str(runtime/'identity'),correlated_dir=str(runtime/'construct-bridge'),
         upgrade_dir=str(runtime/'upgrade-bridge'),recipe_dir=str(runtime/'recipe-bridge'),
+        resource_dir=str(runtime/'resource-bridge'),
         quest_events=str(runtime/'quest-completions.tsv'),research_events=str(runtime/'research-events.tsv'),
         save_bridge_dir=str(runtime/'save-test'),auto_save=not manual_save,checkpoint_seconds=checkpoint_seconds)
 
@@ -38,6 +41,6 @@ def main():
         client=make_args(server=args.server,slot=args.slot,save=args.save,manual_save=args.manual_save,journal=args.journal,checkpoint_seconds=args.checkpoint_seconds)
         print('Starting experimental client; journal:',client.journal,flush=True)
         asyncio.run(run(client))
-    except (OSError,ValueError,SaveSnapshotError) as exc:p.exit(1,str(exc)+'\n')
+    except (OSError,ValueError,SaveSnapshotError,BridgeProtocolError,ResourceRecoveryError) as exc:p.exit(1,str(exc)+'\n')
     except KeyboardInterrupt:pass
 if __name__=='__main__':main()

@@ -19,6 +19,7 @@ CONSTRUCTS = json.loads(pkgutil.get_data(__name__, 'constructs.json').decode('ut
 DELIVERIES = json.loads(pkgutil.get_data(__name__, 'deliveries.json').decode('utf8'))
 UPGRADES = json.loads(pkgutil.get_data(__name__, 'upgrades.json').decode('utf8'))
 RECIPES = json.loads(pkgutil.get_data(__name__, 'recipes.json').decode('utf8'))
+RESOURCES = json.loads(pkgutil.get_data(__name__, 'resources.json').decode('utf8'))
 REGIONS = json.loads(pkgutil.get_data(__name__, 'regions.json').decode('utf8'))
 COMPLETED_QUESTS = json.loads(pkgutil.get_data(__name__, 'completed_quest_checks.json').decode('utf8'))
 RESEARCH = json.loads(pkgutil.get_data(__name__, 'research.json').decode('utf8'))
@@ -203,7 +204,7 @@ class LightyearPrototypeWorld(World):
     game = GAME
     options_dataclass = LightyearOptions
     options: LightyearOptions
-    item_name_to_id = {"Test Token": ITEM_ID, **{row['item_name']: row['item_id'] for row in CONSTRUCTS + UPGRADES + RECIPES}}
+    item_name_to_id = {row['item_name']: row['item_id'] for row in CONSTRUCTS + UPGRADES + RECIPES + RESOURCES}
     location_name_to_id = {"Wheat_1": CHECK_ID, "Discover Green Tree Sprout": CHECK_ID + 1,
                            "Wheat_2": CHECK_ID + 2, "Wheat_3": CHECK_ID + 3,
                            "Delivery Milestone 1": CHECK_ID + 4, "Delivery Milestone 2": CHECK_ID + 5,
@@ -347,13 +348,16 @@ class LightyearPrototypeWorld(World):
         count += 4 if self.options.quest_objective_checks else 0
         count += len(QUEST_EVENTS) if self.options.observed_quest_events else 0
         count += len(self.selected_completed_quests())
-        self.multiworld.itempool.extend(self.create_item("Test Token") for _ in range(count-len(selected)))
+        self.multiworld.itempool.extend(self.create_filler() for _ in range(count-len(selected)))
+
+    def get_filler_item_name(self):
+        return self.random.choice(RESOURCES)['item_name']
 
     def create_item(self, name):
         # Until each candidate has a verified role, conservatively let AP
         # treat every shuffled unlock as progression rather than placing a
         # potentially necessary item as ordinary filler.
-        classification = ItemClassification.filler if name == "Test Token" else ItemClassification.progression
+        classification = ItemClassification.filler if name in {row['item_name'] for row in RESOURCES} else ItemClassification.progression
         return LightyearItem(name, classification, self.item_name_to_id[name], self.player)
 
     def set_rules(self):
@@ -436,9 +440,7 @@ class LightyearPrototypeWorld(World):
             self.multiworld.get_location(f'Delivery Milestone {n}',self.player).access_rule = lambda state, milestone=n: milestone_reachable(state,milestone)
         self.multiworld.completion_condition[self.player] = lambda state: state.has('Delivery Goal Completed',self.player)
 
-    def get_filler_item_name(self):
-        return "Test Token"
-
     def fill_slot_data(self):
         return {'goal': 'save_earth' if self.options.delivery_goal.value==DeliveryGoal.option_save_earth else 'milestone_'+str(self.options.delivery_goal.value), 'construct_ids': [row['game_id'] for row in self.selected_constructs()], 'recipe_ids':[row['game_id'] for row in self.selected_recipes()],
-                'upgrade_ids': [{'kind':row['kind'],'game_id':row['game_id']} for row in self.selected_upgrades()]}
+                'upgrade_ids': [{'kind':row['kind'],'game_id':row['game_id']} for row in self.selected_upgrades()],
+                'resource_ids': [row['item_id'] for row in RESOURCES]}

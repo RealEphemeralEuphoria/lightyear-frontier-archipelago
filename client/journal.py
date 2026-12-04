@@ -53,6 +53,8 @@ class Journal:
                 if previous is None: self.db.execute('INSERT INTO items(idx,item,location,sender) VALUES (?,?,?,?)',(pos,*value))
     def pending(self):
         return list(self.db.execute('SELECT idx,item,location,sender FROM items WHERE applied=0 ORDER BY idx'))
+    def applied_items(self):
+        return list(self.db.execute('SELECT idx,item FROM items WHERE applied=1 ORDER BY idx'))
     def binding(self):
         return self.db.execute('SELECT seed,slot,save_id FROM binding WHERE id=1').fetchone()
     def has_intent(self,index):

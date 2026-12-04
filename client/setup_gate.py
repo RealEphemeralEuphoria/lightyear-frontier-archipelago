@@ -76,6 +76,7 @@ async def main():
     parser.add_argument('--output',type=pathlib.Path,default=ROOT/'data/runtime/construct-bridge/gate.tsv')
     parser.add_argument('--upgrade-output',type=pathlib.Path,default=ROOT/'data/runtime/upgrade-bridge/gate.tsv')
     parser.add_argument('--recipe-output',type=pathlib.Path,default=ROOT/'data/runtime/recipe-bridge/gate.tsv')
+    parser.add_argument('--resource-output',type=pathlib.Path,default=ROOT/'data/runtime/resource-bridge/gate.tsv')
     parser.add_argument('--recipe-sink',default='CopperWire')
     parser.add_argument('--chip-sink');parser.add_argument('--module-sink')
     parser.add_argument('--experimental-locked-chip-sink',action='store_true',
@@ -86,13 +87,19 @@ async def main():
     if not upgrade_output.is_relative_to(ROOT):parser.error('Upgrade output must be inside the project')
     recipe_output=args.recipe_output.resolve()
     if not recipe_output.is_relative_to(ROOT):parser.error('Recipe output must be inside the project')
-    if len({output,upgrade_output,recipe_output})!=3:parser.error('Gate output paths must be distinct')
+    resource_output=args.resource_output.resolve()
+    if not resource_output.is_relative_to(ROOT):parser.error('Resource output must be inside the project')
+    if len({output,upgrade_output,recipe_output,resource_output})!=4:parser.error('Gate output paths must be distinct')
     if args.experimental_locked_chip_sink and not args.chip_sink:parser.error('The experimental locked chip replacement needs --chip-sink')
     if args.experimental_locked_chip_sink:
         validate_bootstrap_chip(args.chip_sink,json.loads((ROOT/'worlds/lightyear_frontier/research.json').read_text()))
     data=await fetch_slot_data(args.server,args.slot);ids=data['construct_ids']
     known=json.loads((ROOT/'data/ap-candidates/DT_Constructs.json').read_text())
     saved=read_state(args.save)
+    resource_ids=data.get('resource_ids',[])
+    catalog=json.loads((ROOT/'worlds/lightyear_frontier/resources.json').read_text())
+    if not isinstance(resource_ids,list) or any(type(value) is not int for value in resource_ids) or len(resource_ids)!=len(set(resource_ids)) or not set(resource_ids)<={row['item_id'] for row in catalog}:
+        raise ValueError('Unknown or invalid resource item IDs from the server')
     sink=args.sink or fresh_world_construct_sink(saved.constructs,ids)
     if not sink:raise ValueError('No suitable starting blueprint found; use --sink with an unlocked, unshuffled blueprint')
     config=scope_config(saved.world_id,make_config(sink=sink,unlocks=ids,known=known,saved_unlocks=saved.constructs))
@@ -118,6 +125,7 @@ async def main():
     write_optional_config(output,config)
     write_optional_config(upgrade_output,scope_config(saved.world_id,upgrade_config) if upgrade_config else None)
     write_optional_config(recipe_output,recipe_config)
+    write_optional_config(resource_output,scope_config(saved.world_id,'') if resource_ids else None)
     if bootstrap_chip:
         print('Fresh-world upgrade gate will use',bootstrap_chip,'as an unshuffled replacement chip; its blueprint unlocks on the first intercepted vanilla chip unlock.')
     print('Prepared',len(ids),'building gates:',output)
