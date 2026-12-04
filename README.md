@@ -5,8 +5,7 @@ quests, and other checks to send items to your friends; receive building
 blueprints in return.
 
 > **Experimental:** The full story and some progression rules have not been
-> verified in a real run. A seed may need manual fixes. Leave recipe shuffle
-> off: the game can briefly unlock a shuffled recipe before the bridge removes it.
+> verified in a real run, so a seed may need manual fixes.
 
 ## What you need
 
@@ -37,8 +36,8 @@ Prototype**. Use the matching YAML when generating the seed.
 
 1. Create a new world, save before making any deliveries, and close the game.
    Find its `World_N.sav` in the save folder above.
-2. With the Archipelago server running, prepare the bridge. Replace the server,
-   slot, and save path with yours:
+2. With the Archipelago server running, install the scripts that connect the
+   game to Archipelago. Replace the server, slot, and save path with yours:
 
    ```sh
    ./lightyear setup \
@@ -64,19 +63,19 @@ The first `setup` or `connect` run creates a local Python environment and
 downloads the client dependency. If your system cannot create the environment,
 install your distribution's Python venv package and try again.
 
-## Remove the bridge
+## Uninstall
 
-Close the game, then use the manifest path printed during setup:
+To remove this integration, close the game and use the manifest path printed
+during setup. This restores the scripts and mod settings that setup changed;
+it does not uninstall UE4SS.
 
 ```sh
 ./lightyear uninstall --undo /path/to/manifest.json
 ```
 
-## Current limitations
+## Options and items
 
-- Late-game logic, some checks, and the full-story goal still need live testing.
-- Recipe shuffle can briefly expose a vanilla unlock before it is gated. A
-  player could use that recipe before receiving it from Archipelago.
-- **Test Token** is a filler item and has no in-game effect.
-- The repository includes game-derived IDs and logic needed at runtime. It does
-  not include game assets, saves, downloaded tools, seeds, or session logs.
+- **Recipe shuffle:** Leave this off for now. It puts crafting recipes in the
+  item pool, but the game can briefly unlock one before its Archipelago item
+  arrives, allowing it to be used early.
+- **Test Token:** A filler item with no in-game effect.
