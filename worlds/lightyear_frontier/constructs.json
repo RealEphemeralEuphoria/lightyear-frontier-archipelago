@@ -1,7 +1,7 @@
 [
   {
     "game_id": "AnimalDresser",
-    "item_name": "Animal Accessory Studio [AnimalDresser] (Candidate)",
+    "item_name": "Animal Accessory Studio [AnimalDresser]",
     "item_id": 1078920000,
     "milestones": [
       "Milestone7"
@@ -9,7 +9,7 @@
   },
   {
     "game_id": "AutoWaterPump",
-    "item_name": "Automated Water Pump [AutoWaterPump] (Candidate)",
+    "item_name": "Automated Water Pump [AutoWaterPump]",
     "item_id": 1078920001,
     "milestones": [
       "Milestone12"
@@ -17,7 +17,7 @@
   },
   {
     "game_id": "Barrel",
-    "item_name": "Barrel [Barrel] (Candidate)",
+    "item_name": "Barrel [Barrel]",
     "item_id": 1078920002,
     "milestones": [
       "Milestone3"
@@ -25,7 +25,7 @@
   },
   {
     "game_id": "ColorMixer",
-    "item_name": "Color Mixer  [ColorMixer] (Candidate)",
+    "item_name": "Color Mixer  [ColorMixer]",
     "item_id": 1078920003,
     "milestones": [
       "Milestone8"
@@ -33,7 +33,7 @@
   },
   {
     "game_id": "ColorRefiner",
-    "item_name": "Flower Press [ColorRefiner] (Candidate)",
+    "item_name": "Flower Press [ColorRefiner]",
     "item_id": 1078920004,
     "milestones": [
       "Milestone5"
@@ -41,7 +41,7 @@
   },
   {
     "game_id": "CompostBox",
-    "item_name": "Fertilizer Infuser [CompostBox] (Candidate)",
+    "item_name": "Fertilizer Infuser [CompostBox]",
     "item_id": 1078920005,
     "milestones": [
       "Milestone6"
@@ -49,7 +49,7 @@
   },
   {
     "game_id": "CompostBox2",
-    "item_name": "Fertilizer Infuser II [CompostBox2] (Candidate)",
+    "item_name": "Fertilizer Infuser II [CompostBox2]",
     "item_id": 1078920006,
     "milestones": [
       "Milestone11"
@@ -57,7 +57,7 @@
   },
   {
     "game_id": "DieselGenerator",
-    "item_name": "Combustion Generator [DieselGenerator] (Candidate)",
+    "item_name": "Combustion Generator [DieselGenerator]",
     "item_id": 1078920007,
     "milestones": [
       "Milestone5"
@@ -65,7 +65,7 @@
   },
   {
     "game_id": "DieselGenerator2",
-    "item_name": "Combustion Generator II [DieselGenerator2] (Candidate)",
+    "item_name": "Combustion Generator II [DieselGenerator2]",
     "item_id": 1078920008,
     "milestones": [
       "Milestone8"
@@ -73,7 +73,7 @@
   },
   {
     "game_id": "DieselGenerator3",
-    "item_name": "Combustion Generator III [DieselGenerator3] (Candidate)",
+    "item_name": "Combustion Generator III [DieselGenerator3]",
     "item_id": 1078920009,
     "milestones": [
       "Milestone10"
@@ -81,7 +81,7 @@
   },
   {
     "game_id": "DroneStation",
-    "item_name": "Watering Drone Station [DroneStation] (Candidate)",
+    "item_name": "Watering Drone Station [DroneStation]",
     "item_id": 1078920010,
     "milestones": [
       "Milestone8"
@@ -89,7 +89,7 @@
   },
   {
     "game_id": "DroneStation2",
-    "item_name": "Watering Drone Station II [DroneStation2] (Candidate)",
+    "item_name": "Watering Drone Station II [DroneStation2]",
     "item_id": 1078920011,
     "milestones": [
       "Milestone11"
@@ -97,7 +97,7 @@
   },
   {
     "game_id": "DroneStation3",
-    "item_name": "Watering Drone Station III [DroneStation3] (Candidate)",
+    "item_name": "Watering Drone Station III [DroneStation3]",
     "item_id": 1078920012,
     "milestones": [
       "Milestone14"
@@ -105,7 +105,7 @@
   },
   {
     "game_id": "FoodProcessor",
-    "item_name": "Dehydrator Oven [FoodProcessor] (Candidate)",
+    "item_name": "Dehydrator Oven [FoodProcessor]",
     "item_id": 1078920013,
     "milestones": [
       "Milestone5"
@@ -113,7 +113,7 @@
   },
   {
     "game_id": "FreeGenerator",
-    "item_name": "Solar Generator [FreeGenerator] (Candidate)",
+    "item_name": "Solar Generator [FreeGenerator]",
     "item_id": 1078920014,
     "milestones": [
       "Milestone13"
@@ -121,7 +121,7 @@
   },
   {
     "game_id": "FuelMaker",
-    "item_name": "Oil Mixer [FuelMaker] (Candidate)",
+    "item_name": "Oil Mixer [FuelMaker]",
     "item_id": 1078920015,
     "milestones": [
       "Milestone10"
@@ -129,7 +129,7 @@
   },
   {
     "game_id": "FuelMaker2",
-    "item_name": "Oil Mixer II [FuelMaker2] (Candidate)",
+    "item_name": "Oil Mixer II [FuelMaker2]",
     "item_id": 1078920016,
     "milestones": [
       "Milestone12"
@@ -137,7 +137,7 @@
   },
   {
     "game_id": "FuelMaker3",
-    "item_name": "Oil Mixer III [FuelMaker3] (Candidate)",
+    "item_name": "Oil Mixer III [FuelMaker3]",
     "item_id": 1078920017,
     "milestones": [
       "Milestone14"
@@ -145,7 +145,7 @@
   },
   {
     "game_id": "Furnace",
-    "item_name": "Furnace [Furnace] (Candidate)",
+    "item_name": "Furnace [Furnace]",
     "item_id": 1078920018,
     "milestones": [
       "Milestone4"
@@ -153,7 +153,7 @@
   },
   {
     "game_id": "Furnace3",
-    "item_name": "Furnace III [Furnace3] (Candidate)",
+    "item_name": "Furnace III [Furnace3]",
     "item_id": 1078920019,
     "milestones": [
       "Milestone14"
@@ -161,7 +161,7 @@
   },
   {
     "game_id": "FurnaceTwo",
-    "item_name": "Furnace II [FurnaceTwo] (Candidate)",
+    "item_name": "Furnace II [FurnaceTwo]",
     "item_id": 1078920020,
     "milestones": [
       "Milestone9"
@@ -169,7 +169,7 @@
   },
   {
     "game_id": "Grinder",
-    "item_name": "Grinder [Grinder] (Candidate)",
+    "item_name": "Grinder [Grinder]",
     "item_id": 1078920021,
     "milestones": [
       "Milestone3"
@@ -177,7 +177,7 @@
   },
   {
     "game_id": "Grinder2",
-    "item_name": "Grinder II [Grinder2] (Candidate)",
+    "item_name": "Grinder II [Grinder2]",
     "item_id": 1078920022,
     "milestones": [
       "Milestone7"
@@ -185,7 +185,7 @@
   },
   {
     "game_id": "Grinder3",
-    "item_name": "Grinder III [Grinder3] (Candidate)",
+    "item_name": "Grinder III [Grinder3]",
     "item_id": 1078920023,
     "milestones": [
       "Milestone14"
@@ -193,7 +193,7 @@
   },
   {
     "game_id": "HeavyUtilityCrafter",
-    "item_name": "Fabricator [HeavyUtilityCrafter] (Candidate)",
+    "item_name": "Fabricator [HeavyUtilityCrafter]",
     "item_id": 1078920024,
     "milestones": [
       "Milestone3"
@@ -201,7 +201,7 @@
   },
   {
     "game_id": "LandingPad",
-    "item_name": "Merchant Landing [LandingPad] (Candidate)",
+    "item_name": "Merchant Landing [LandingPad]",
     "item_id": 1078920025,
     "milestones": [
       "Milestone4"
@@ -217,7 +217,7 @@
   },
   {
     "game_id": "LargeResourceShredder2",
-    "item_name": "Sawmill II [LargeResourceShredder2] (Candidate)",
+    "item_name": "Sawmill II [LargeResourceShredder2]",
     "item_id": 1078920027,
     "milestones": [
       "Milestone6"
@@ -225,7 +225,7 @@
   },
   {
     "game_id": "LargeResourceStorage",
-    "item_name": "Large Object Pallet [LargeResourceStorage] (Candidate)",
+    "item_name": "Large Object Pallet [LargeResourceStorage]",
     "item_id": 1078920028,
     "milestones": [
       "Milestone2"
@@ -241,7 +241,7 @@
   },
   {
     "game_id": "LargeRockCutter2",
-    "item_name": "Mineral Crusher II [LargeRockCutter2] (Candidate)",
+    "item_name": "Mineral Crusher II [LargeRockCutter2]",
     "item_id": 1078920030,
     "milestones": [
       "Milestone6"
@@ -249,7 +249,7 @@
   },
   {
     "game_id": "Loom",
-    "item_name": "Loom [Loom] (Candidate)",
+    "item_name": "Loom [Loom]",
     "item_id": 1078920031,
     "milestones": [
       "Milestone7"
@@ -257,7 +257,7 @@
   },
   {
     "game_id": "MechDock",
-    "item_name": "Mech Depot [MechDock] (Candidate)",
+    "item_name": "Mech Depot [MechDock]",
     "item_id": 1078920032,
     "milestones": [
       "Milestone1"
@@ -265,7 +265,7 @@
   },
   {
     "game_id": "NpcHomeHolder",
-    "item_name": "Outpost [NpcHomeHolder] (Candidate)",
+    "item_name": "Outpost [NpcHomeHolder]",
     "item_id": 1078920033,
     "milestones": [
       "Milestone5"
@@ -273,7 +273,7 @@
   },
   {
     "game_id": "OilPresser",
-    "item_name": "Oil Presser [OilPresser] (Candidate)",
+    "item_name": "Oil Presser [OilPresser]",
     "item_id": 1078920034,
     "milestones": [
       "Milestone1"
@@ -281,7 +281,7 @@
   },
   {
     "game_id": "OilPresser2",
-    "item_name": "Oil Presser II [OilPresser2] (Candidate)",
+    "item_name": "Oil Presser II [OilPresser2]",
     "item_id": 1078920035,
     "milestones": [
       "Milestone6"
@@ -289,7 +289,7 @@
   },
   {
     "game_id": "OilPresser3",
-    "item_name": "Oil Presser III [OilPresser3] (Candidate)",
+    "item_name": "Oil Presser III [OilPresser3]",
     "item_id": 1078920036,
     "milestones": [
       "Milestone14"
@@ -297,7 +297,7 @@
   },
   {
     "game_id": "Pipe",
-    "item_name": "Automation Pipe [Pipe] (Candidate)",
+    "item_name": "Automation Pipe [Pipe]",
     "item_id": 1078920037,
     "milestones": [
       "Milestone4"
@@ -305,7 +305,7 @@
   },
   {
     "game_id": "PipeMerger3Way",
-    "item_name": "Pipe Merger [PipeMerger3Way] (Candidate)",
+    "item_name": "Pipe Merger [PipeMerger3Way]",
     "item_id": 1078920038,
     "milestones": [
       "Milestone4"
@@ -313,7 +313,7 @@
   },
   {
     "game_id": "PipeSplitter3Way",
-    "item_name": "Pipe Splitter [PipeSplitter3Way] (Candidate)",
+    "item_name": "Pipe Splitter [PipeSplitter3Way]",
     "item_id": 1078920039,
     "milestones": [
       "Milestone4"
@@ -321,7 +321,7 @@
   },
   {
     "game_id": "ResourceBooster",
-    "item_name": "Mineral Extractor [ResourceBooster] (Candidate)",
+    "item_name": "Mineral Extractor [ResourceBooster]",
     "item_id": 1078920040,
     "milestones": [
       "Milestone9"
@@ -329,7 +329,7 @@
   },
   {
     "game_id": "SeedMaker3",
-    "item_name": "Seed Extractor III [SeedMaker3] (Candidate)",
+    "item_name": "Seed Extractor III [SeedMaker3]",
     "item_id": 1078920041,
     "milestones": [
       "Milestone10"
@@ -337,7 +337,7 @@
   },
   {
     "game_id": "SeedMaker4",
-    "item_name": "Seed Extractor IV [SeedMaker4] (Candidate)",
+    "item_name": "Seed Extractor IV [SeedMaker4]",
     "item_id": 1078920042,
     "milestones": [
       "Milestone14"
@@ -345,7 +345,7 @@
   },
   {
     "game_id": "Seedmaker2",
-    "item_name": "Seed Extractor II [Seedmaker2] (Candidate)",
+    "item_name": "Seed Extractor II [Seedmaker2]",
     "item_id": 1078920043,
     "milestones": [
       "Milestone5"
@@ -353,7 +353,7 @@
   },
   {
     "game_id": "Silo",
-    "item_name": "Silo [Silo] (Candidate)",
+    "item_name": "Silo [Silo]",
     "item_id": 1078920044,
     "milestones": [
       "Milestone7"
@@ -361,7 +361,7 @@
   },
   {
     "game_id": "Silo2",
-    "item_name": "Silo II [Silo2] (Candidate)",
+    "item_name": "Silo II [Silo2]",
     "item_id": 1078920045,
     "milestones": [
       "Milestone11"
@@ -369,7 +369,7 @@
   },
   {
     "game_id": "Silo3",
-    "item_name": "Silo III [Silo3] (Candidate)",
+    "item_name": "Silo III [Silo3]",
     "item_id": 1078920046,
     "milestones": [
       "Milestone14"
@@ -377,7 +377,7 @@
   },
   {
     "game_id": "SmallShed",
-    "item_name": "Small Shed [SmallShed] (Candidate)",
+    "item_name": "Small Shed [SmallShed]",
     "item_id": 1078920047,
     "milestones": [
       "Milestone8"
@@ -385,7 +385,7 @@
   },
   {
     "game_id": "SolarDehydrator",
-    "item_name": "Dehydrator Oven II [SolarDehydrator] (Candidate)",
+    "item_name": "Dehydrator Oven II [SolarDehydrator]",
     "item_id": 1078920048,
     "milestones": [
       "Milestone13"
@@ -393,7 +393,7 @@
   },
   {
     "game_id": "SplineHighway",
-    "item_name": "Road [SplineHighway] (Candidate)",
+    "item_name": "Road [SplineHighway]",
     "item_id": 1078920049,
     "milestones": [
       "Milestone8"
@@ -401,7 +401,7 @@
   },
   {
     "game_id": "SplineHighwayEnd",
-    "item_name": "Road End [SplineHighwayEnd] (Candidate)",
+    "item_name": "Road End [SplineHighwayEnd]",
     "item_id": 1078920050,
     "milestones": [
       "Milestone8"
@@ -409,7 +409,7 @@
   },
   {
     "game_id": "SplineHighwayRailing",
-    "item_name": "Road (with railing) [SplineHighwayRailing] (Candidate)",
+    "item_name": "Road (with railing) [SplineHighwayRailing]",
     "item_id": 1078920051,
     "milestones": [
       "Milestone8"
@@ -417,7 +417,7 @@
   },
   {
     "game_id": "StorageBox2",
-    "item_name": "Storage Box II [StorageBox2] (Candidate)",
+    "item_name": "Storage Box II [StorageBox2]",
     "item_id": 1078920052,
     "milestones": [
       "Milestone4"
@@ -425,7 +425,7 @@
   },
   {
     "game_id": "StorageShed",
-    "item_name": "Storage Shed [StorageShed] (Candidate)",
+    "item_name": "Storage Shed [StorageShed]",
     "item_id": 1078920053,
     "milestones": [
       "Milestone10"
@@ -433,7 +433,7 @@
   },
   {
     "game_id": "StorageShed2",
-    "item_name": "Storage Shed II [StorageShed2] (Candidate)",
+    "item_name": "Storage Shed II [StorageShed2]",
     "item_id": 1078920054,
     "milestones": [
       "Milestone13"
@@ -441,7 +441,7 @@
   },
   {
     "game_id": "TrashCan",
-    "item_name": "Trash Compactor [TrashCan] (Candidate)",
+    "item_name": "Trash Compactor [TrashCan]",
     "item_id": 1078920055,
     "milestones": [
       "Milestone3"
@@ -449,7 +449,7 @@
   },
   {
     "game_id": "WaterReservoir",
-    "item_name": "Water Reservoir [WaterReservoir] (Candidate)",
+    "item_name": "Water Reservoir [WaterReservoir]",
     "item_id": 1078920056,
     "milestones": [
       "Milestone8"
@@ -457,7 +457,7 @@
   },
   {
     "game_id": "WeatherForecaster",
-    "item_name": "Weather Station [WeatherForecaster] (Candidate)",
+    "item_name": "Weather Station [WeatherForecaster]",
     "item_id": 1078920057,
     "milestones": [
       "Milestone6"

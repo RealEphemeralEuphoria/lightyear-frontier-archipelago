@@ -1,11 +1,12 @@
 """Staged typed construct/chip/module adapter, not tested against a live game."""
 from bridge_engine import Snapshot
 from grant_dispatch import WorldMismatch
+from grant_retry import GrantReceipts
 
 class MultiUnlockAdapter:
     def __init__(self, *, challenge, read_state, observed_checks, request_construct, request_upgrade, request_recipe=None, request_resource=None, resource_tag=None):
         self.challenge=challenge;self.read_state=read_state;self.observed_checks=observed_checks
-        self.request_construct=request_construct;self.request_upgrade=request_upgrade;self.request_recipe=request_recipe;self.request_resource=request_resource;self.resource_tag=resource_tag;self.receipts=set()
+        self.request_construct=request_construct;self.request_upgrade=request_upgrade;self.request_recipe=request_recipe;self.request_resource=request_resource;self.resource_tag=resource_tag;self.receipts=GrantReceipts()
 
     def saved_key(self,index,unlock):
         if unlock.startswith('resource:'):
@@ -20,7 +21,7 @@ class MultiUnlockAdapter:
                  {f'module:{name}' for name in saved.modules} |
                  {f'recipe:{name}' for name in saved.recipes} |
                  set(getattr(saved,'resource_receipts',())))
-        return Snapshot(world,saved.world_id,frozenset(unlocks),frozenset(self.observed_checks(saved)),frozenset(self.receipts))
+        return Snapshot(world,saved.world_id,frozenset(unlocks),frozenset(self.observed_checks(saved)),self.receipts.awaiting_save())
 
     def request_grant(self,expected_world,index,unlock):
         if self.challenge()!=expected_world:raise WorldMismatch('world changed before request')

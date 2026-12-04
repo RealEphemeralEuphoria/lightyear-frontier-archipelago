@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from bridge_engine import Snapshot
 from correlated_bridge import request_grant
 from grant_dispatch import WorldMismatch
+from grant_retry import GrantReceipts
 
 @dataclass(frozen=True)
 class SavedState:
@@ -18,11 +19,11 @@ class SavedState:
 class CorrelatedAdapter:
     def __init__(self, *, challenge, read_saved_state, transport_dir, request=request_grant):
         self.challenge=challenge;self.read_saved_state=read_saved_state
-        self.transport_dir=transport_dir;self.request=request;self.receipts=set()
+        self.transport_dir=transport_dir;self.request=request;self.receipts=GrantReceipts()
     def snapshot(self):
         live=self.challenge()
         saved=self.read_saved_state()
-        return Snapshot(live,saved.world_id,saved.unlocks,saved.observed_checks,frozenset(self.receipts))
+        return Snapshot(live,saved.world_id,saved.unlocks,saved.observed_checks,self.receipts.awaiting_save())
     def request_grant(self,expected_world,index,name):
         # Early client-side check is useful but insufficient; the game adapter
         # must repeat this comparison immediately before making the actual call.

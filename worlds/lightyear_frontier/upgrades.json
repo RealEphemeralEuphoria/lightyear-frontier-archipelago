@@ -2,7 +2,7 @@
   {
     "kind": "chip",
     "game_id": "AllDefense0",
-    "item_name": "All Armor Up Lv. 1 [chip:AllDefense0] (Candidate)",
+    "item_name": "All Armor Up Lv. 1 [chip:AllDefense0]",
     "item_id": 1078940000,
     "milestones": [
       "Milestone8"
@@ -11,7 +11,7 @@
   {
     "kind": "chip",
     "game_id": "AllDefense1",
-    "item_name": "All Armor Up Lv. 2 [chip:AllDefense1] (Candidate)",
+    "item_name": "All Armor Up Lv. 2 [chip:AllDefense1]",
     "item_id": 1078940001,
     "milestones": [
       "Milestone11"
@@ -20,7 +20,7 @@
   {
     "kind": "chip",
     "game_id": "AllDefense2",
-    "item_name": "All Armor Up Lv. 3 [chip:AllDefense2] (Candidate)",
+    "item_name": "All Armor Up Lv. 3 [chip:AllDefense2]",
     "item_id": 1078940002,
     "milestones": [
       "Milestone14"
@@ -29,7 +29,7 @@
   {
     "kind": "chip",
     "game_id": "AllToolRange0",
-    "item_name": "All Tool Range Lv. 1 [chip:AllToolRange0] (Candidate)",
+    "item_name": "All Tool Range Lv. 1 [chip:AllToolRange0]",
     "item_id": 1078940003,
     "milestones": [
       "Milestone5"
@@ -38,7 +38,7 @@
   {
     "kind": "chip",
     "game_id": "AllToolRange1",
-    "item_name": "All Tool Range Lv. 2 [chip:AllToolRange1] (Candidate)",
+    "item_name": "All Tool Range Lv. 2 [chip:AllToolRange1]",
     "item_id": 1078940004,
     "milestones": [
       "Milestone9"
@@ -47,7 +47,7 @@
   {
     "kind": "chip",
     "game_id": "AllToolRange2",
-    "item_name": "All Tool Range Lv. 3 [chip:AllToolRange2] (Candidate)",
+    "item_name": "All Tool Range Lv. 3 [chip:AllToolRange2]",
     "item_id": 1078940005,
     "milestones": [
       "Milestone13"
@@ -56,7 +56,7 @@
   {
     "kind": "chip",
     "game_id": "AllToolSpeed0",
-    "item_name": "All Tool Speed Lv. 1 [chip:AllToolSpeed0] (Candidate)",
+    "item_name": "All Tool Speed Lv. 1 [chip:AllToolSpeed0]",
     "item_id": 1078940006,
     "milestones": [
       "Milestone5"
@@ -65,7 +65,7 @@
   {
     "kind": "chip",
     "game_id": "AllToolSpeed1",
-    "item_name": "All Tool Speed Lv. 2 [chip:AllToolSpeed1] (Candidate)",
+    "item_name": "All Tool Speed Lv. 2 [chip:AllToolSpeed1]",
     "item_id": 1078940007,
     "milestones": [
       "Milestone9"
@@ -74,7 +74,7 @@
   {
     "kind": "chip",
     "game_id": "AllToolSpeed2",
-    "item_name": "All Tool Speed Lv. 3 [chip:AllToolSpeed2] (Candidate)",
+    "item_name": "All Tool Speed Lv. 3 [chip:AllToolSpeed2]",
     "item_id": 1078940008,
     "milestones": [
       "Milestone13"
@@ -83,7 +83,7 @@
   {
     "kind": "chip",
     "game_id": "AllTransformMoveSpeed0",
-    "item_name": "All Transform Mode Movement Speed Lv. 1 [chip:AllTransformMoveSpeed0] (Candidate)",
+    "item_name": "All Transform Mode Movement Speed Lv. 1 [chip:AllTransformMoveSpeed0]",
     "item_id": 1078940009,
     "milestones": [
       "Milestone8"
@@ -92,7 +92,7 @@
   {
     "kind": "chip",
     "game_id": "AllTransformMoveSpeed1",
-    "item_name": "All Transform Mode Movement Speed Lv. 2 [chip:AllTransformMoveSpeed1] (Candidate)",
+    "item_name": "All Transform Mode Movement Speed Lv. 2 [chip:AllTransformMoveSpeed1]",
     "item_id": 1078940010,
     "milestones": [
       "Milestone12"
@@ -101,7 +101,7 @@
   {
     "kind": "chip",
     "game_id": "AllTransformMoveSpeed2",
-    "item_name": "All Transform Mode Movement Speed Lv. 3 [chip:AllTransformMoveSpeed2] (Candidate)",
+    "item_name": "All Transform Mode Movement Speed Lv. 3 [chip:AllTransformMoveSpeed2]",
     "item_id": 1078940011,
     "milestones": [
       "Milestone14"
@@ -110,7 +110,7 @@
   {
     "kind": "chip",
     "game_id": "Defense0",
-    "item_name": "Armor Up Lv. 1 [chip:Defense0] (Candidate)",
+    "item_name": "Armor Up Lv. 1 [chip:Defense0]",
     "item_id": 1078940012,
     "milestones": [
       "Milestone3"
@@ -119,7 +119,7 @@
   {
     "kind": "chip",
     "game_id": "Defense1",
-    "item_name": "Armor Up Lv. 2 [chip:Defense1] (Candidate)",
+    "item_name": "Armor Up Lv. 2 [chip:Defense1]",
     "item_id": 1078940013,
     "milestones": [
       "Milestone7"
@@ -128,7 +128,7 @@
   {
     "kind": "chip",
     "game_id": "Defense2",
-    "item_name": "Armor Up Lv. 3 [chip:Defense2] (Candidate)",
+    "item_name": "Armor Up Lv. 3 [chip:Defense2]",
     "item_id": 1078940014,
     "milestones": [
       "Milestone11"
@@ -137,7 +137,7 @@
   {
     "kind": "chip",
     "game_id": "FlightThrustRecharge0",
-    "item_name": "Skyblazer Thruster Recharge Rate [chip:FlightThrustRecharge0] (Candidate)",
+    "item_name": "Skyblazer Thruster Recharge Rate [chip:FlightThrustRecharge0]",
     "item_id": 1078940015,
     "milestones": [
       "Milestone14"
@@ -146,7 +146,7 @@
   {
     "kind": "chip",
     "game_id": "FlightThrustStrength0",
-    "item_name": "Skyblazer Thruster Strength [chip:FlightThrustStrength0] (Candidate)",
+    "item_name": "Skyblazer Thruster Strength [chip:FlightThrustStrength0]",
     "item_id": 1078940016,
     "milestones": [
       "Milestone14"
@@ -155,7 +155,7 @@
   {
     "kind": "chip",
     "game_id": "FuelEfficiency0",
-    "item_name": "Fuel Efficiency Lv. 1 [chip:FuelEfficiency0] (Candidate)",
+    "item_name": "Fuel Efficiency Lv. 1 [chip:FuelEfficiency0]",
     "item_id": 1078940017,
     "milestones": [
       "Milestone5"
@@ -164,7 +164,7 @@
   {
     "kind": "chip",
     "game_id": "FuelEfficiency1",
-    "item_name": "Fuel Efficiency Lv. 2 [chip:FuelEfficiency1] (Candidate)",
+    "item_name": "Fuel Efficiency Lv. 2 [chip:FuelEfficiency1]",
     "item_id": 1078940018,
     "milestones": [
       "Milestone9"
@@ -173,7 +173,7 @@
   {
     "kind": "chip",
     "game_id": "FuelEfficiency2",
-    "item_name": "Fuel Efficiency Lv. 3 [chip:FuelEfficiency2] (Candidate)",
+    "item_name": "Fuel Efficiency Lv. 3 [chip:FuelEfficiency2]",
     "item_id": 1078940019,
     "milestones": [
       "Milestone13"
@@ -182,7 +182,7 @@
   {
     "kind": "chip",
     "game_id": "HaulingCapacity0",
-    "item_name": "Hauling Capacity Lv. 1 [chip:HaulingCapacity0] (Candidate)",
+    "item_name": "Hauling Capacity Lv. 1 [chip:HaulingCapacity0]",
     "item_id": 1078940020,
     "milestones": [
       "Milestone2"
@@ -191,7 +191,7 @@
   {
     "kind": "chip",
     "game_id": "HaulingCapacity1",
-    "item_name": "Hauling Capacity Lv. 2 [chip:HaulingCapacity1] (Candidate)",
+    "item_name": "Hauling Capacity Lv. 2 [chip:HaulingCapacity1]",
     "item_id": 1078940021,
     "milestones": [
       "Milestone6"
@@ -200,7 +200,7 @@
   {
     "kind": "chip",
     "game_id": "HaulingCapacity2",
-    "item_name": "Hauling Capacity Lv. 3 [chip:HaulingCapacity2] (Candidate)",
+    "item_name": "Hauling Capacity Lv. 3 [chip:HaulingCapacity2]",
     "item_id": 1078940022,
     "milestones": [
       "Milestone10"
@@ -209,7 +209,7 @@
   {
     "kind": "chip",
     "game_id": "Hover0",
-    "item_name": "Hover Thrusters [chip:Hover0] (Candidate)",
+    "item_name": "Hover Thrusters [chip:Hover0]",
     "item_id": 1078940023,
     "milestones": [
       "Milestone6"
@@ -218,7 +218,7 @@
   {
     "kind": "chip",
     "game_id": "InventoryCapacity0",
-    "item_name": "Inventory Capacity Lv. 1 [chip:InventoryCapacity0] (Candidate)",
+    "item_name": "Inventory Capacity Lv. 1 [chip:InventoryCapacity0]",
     "item_id": 1078940024,
     "milestones": [
       "Milestone2"
@@ -227,7 +227,7 @@
   {
     "kind": "chip",
     "game_id": "InventoryCapacity1",
-    "item_name": "Inventory Capacity Lv. 2 [chip:InventoryCapacity1] (Candidate)",
+    "item_name": "Inventory Capacity Lv. 2 [chip:InventoryCapacity1]",
     "item_id": 1078940025,
     "milestones": [
       "Milestone6"
@@ -236,7 +236,7 @@
   {
     "kind": "chip",
     "game_id": "InventoryCapacity2",
-    "item_name": "Inventory Capacity Lv. 3 [chip:InventoryCapacity2] (Candidate)",
+    "item_name": "Inventory Capacity Lv. 3 [chip:InventoryCapacity2]",
     "item_id": 1078940026,
     "milestones": [
       "Milestone10"
@@ -245,7 +245,7 @@
   {
     "kind": "chip",
     "game_id": "LockOnTargets0",
-    "item_name": "Lock-on Targets Lv. 1 [chip:LockOnTargets0] (Candidate)",
+    "item_name": "Lock-on Targets Lv. 1 [chip:LockOnTargets0]",
     "item_id": 1078940027,
     "milestones": [
       "Milestone5"
@@ -254,7 +254,7 @@
   {
     "kind": "chip",
     "game_id": "LockOnTargets1",
-    "item_name": "Lock-on Targets Lv. 2 [chip:LockOnTargets1] (Candidate)",
+    "item_name": "Lock-on Targets Lv. 2 [chip:LockOnTargets1]",
     "item_id": 1078940028,
     "milestones": [
       "Milestone8"
@@ -263,7 +263,7 @@
   {
     "kind": "chip",
     "game_id": "LockOnTargets2",
-    "item_name": "Lock-on Targets Lv. 3 [chip:LockOnTargets2] (Candidate)",
+    "item_name": "Lock-on Targets Lv. 3 [chip:LockOnTargets2]",
     "item_id": 1078940029,
     "milestones": [
       "Milestone11"
@@ -272,7 +272,7 @@
   {
     "kind": "chip",
     "game_id": "SeedShooterMinigun0",
-    "item_name": "Seed Shooter Minigun Override [chip:SeedShooterMinigun0] (Candidate)",
+    "item_name": "Seed Shooter Minigun Override [chip:SeedShooterMinigun0]",
     "item_id": 1078940030,
     "milestones": [
       "Milestone7"
@@ -281,7 +281,7 @@
   {
     "kind": "chip",
     "game_id": "SeedShooterMinigunRadius0",
-    "item_name": "Seed Shooter Minigun Target Radius Lv. 1 [chip:SeedShooterMinigunRadius0] (Candidate)",
+    "item_name": "Seed Shooter Minigun Target Radius Lv. 1 [chip:SeedShooterMinigunRadius0]",
     "item_id": 1078940031,
     "milestones": [
       "Milestone8"
@@ -290,7 +290,7 @@
   {
     "kind": "chip",
     "game_id": "SeedShooterMinigunRadius1",
-    "item_name": "Seed Shooter Minigun Target Radius Lv. 2 [chip:SeedShooterMinigunRadius1] (Candidate)",
+    "item_name": "Seed Shooter Minigun Target Radius Lv. 2 [chip:SeedShooterMinigunRadius1]",
     "item_id": 1078940032,
     "milestones": [
       "Milestone11"
@@ -299,7 +299,7 @@
   {
     "kind": "chip",
     "game_id": "SeedShooterMinigunRadius2",
-    "item_name": "Seed Shooter Minigun Target Radius Lv. 3 [chip:SeedShooterMinigunRadius2] (Candidate)",
+    "item_name": "Seed Shooter Minigun Target Radius Lv. 3 [chip:SeedShooterMinigunRadius2]",
     "item_id": 1078940033,
     "milestones": [
       "Milestone14"
@@ -308,7 +308,7 @@
   {
     "kind": "chip",
     "game_id": "SpikeSawStrikeDamage0",
-    "item_name": "Spike Saw Punch Damage Lv. 1 [chip:SpikeSawStrikeDamage0] (Candidate)",
+    "item_name": "Spike Saw Punch Damage Lv. 1 [chip:SpikeSawStrikeDamage0]",
     "item_id": 1078940034,
     "milestones": [
       "Milestone2"
@@ -317,7 +317,7 @@
   {
     "kind": "chip",
     "game_id": "SpikeSawStrikeDamage1",
-    "item_name": "Spike Saw Punch Damage Lv. 2 [chip:SpikeSawStrikeDamage1] (Candidate)",
+    "item_name": "Spike Saw Punch Damage Lv. 2 [chip:SpikeSawStrikeDamage1]",
     "item_id": 1078940035,
     "milestones": [
       "Milestone6"
@@ -326,7 +326,7 @@
   {
     "kind": "chip",
     "game_id": "SpikeSawStrikeDamage2",
-    "item_name": "Spike Saw Punch Damage Lv. 3 [chip:SpikeSawStrikeDamage2] (Candidate)",
+    "item_name": "Spike Saw Punch Damage Lv. 3 [chip:SpikeSawStrikeDamage2]",
     "item_id": 1078940036,
     "milestones": [
       "Milestone10"
@@ -335,7 +335,7 @@
   {
     "kind": "chip",
     "game_id": "SpikeSawSwingDamage0",
-    "item_name": "Spike Saw Sweeping Strike Damage Lv. 1 [chip:SpikeSawSwingDamage0] (Candidate)",
+    "item_name": "Spike Saw Sweeping Strike Damage Lv. 1 [chip:SpikeSawSwingDamage0]",
     "item_id": 1078940037,
     "milestones": [
       "Milestone4"
@@ -344,7 +344,7 @@
   {
     "kind": "chip",
     "game_id": "SpikeSawSwingDamage1",
-    "item_name": "Spike Saw Sweeping Strike Damage Lv. 2 [chip:SpikeSawSwingDamage1] (Candidate)",
+    "item_name": "Spike Saw Sweeping Strike Damage Lv. 2 [chip:SpikeSawSwingDamage1]",
     "item_id": 1078940038,
     "milestones": [
       "Milestone8"
@@ -353,7 +353,7 @@
   {
     "kind": "chip",
     "game_id": "SpikeSawSwingDamage2",
-    "item_name": "Spike Saw Sweeping Strike Damage Lv. 3 [chip:SpikeSawSwingDamage2] (Candidate)",
+    "item_name": "Spike Saw Sweeping Strike Damage Lv. 3 [chip:SpikeSawSwingDamage2]",
     "item_id": 1078940039,
     "milestones": [
       "Milestone12"
@@ -362,7 +362,7 @@
   {
     "kind": "chip",
     "game_id": "Sprint0",
-    "item_name": "Sprint Speed Lv. 1 [chip:Sprint0] (Candidate)",
+    "item_name": "Sprint Speed Lv. 1 [chip:Sprint0]",
     "item_id": 1078940040,
     "milestones": [
       "Milestone2"
@@ -371,7 +371,7 @@
   {
     "kind": "chip",
     "game_id": "Sprint1",
-    "item_name": "Sprint Speed Lv. 2 [chip:Sprint1] (Candidate)",
+    "item_name": "Sprint Speed Lv. 2 [chip:Sprint1]",
     "item_id": 1078940041,
     "milestones": [
       "Milestone6"
@@ -380,7 +380,7 @@
   {
     "kind": "chip",
     "game_id": "Sprint2",
-    "item_name": "Sprint Speed Lv. 3 [chip:Sprint2] (Candidate)",
+    "item_name": "Sprint Speed Lv. 3 [chip:Sprint2]",
     "item_id": 1078940042,
     "milestones": [
       "Milestone10"
@@ -389,7 +389,7 @@
   {
     "kind": "chip",
     "game_id": "ThrowStrength0",
-    "item_name": "Throwing Strength Lv. 1 [chip:ThrowStrength0] (Candidate)",
+    "item_name": "Throwing Strength Lv. 1 [chip:ThrowStrength0]",
     "item_id": 1078940043,
     "milestones": [
       "Milestone3"
@@ -398,7 +398,7 @@
   {
     "kind": "chip",
     "game_id": "ThrowStrength1",
-    "item_name": "Throwing Strength Lv. 2 [chip:ThrowStrength1] (Candidate)",
+    "item_name": "Throwing Strength Lv. 2 [chip:ThrowStrength1]",
     "item_id": 1078940044,
     "milestones": [
       "Milestone7"
@@ -407,7 +407,7 @@
   {
     "kind": "chip",
     "game_id": "ThrusterBoost0",
-    "item_name": "Thruster Boost Duration Lv. 1 [chip:ThrusterBoost0] (Candidate)",
+    "item_name": "Thruster Boost Duration Lv. 1 [chip:ThrusterBoost0]",
     "item_id": 1078940045,
     "milestones": [
       "Milestone3"
@@ -416,7 +416,7 @@
   {
     "kind": "chip",
     "game_id": "ThrusterBoost1",
-    "item_name": "Thruster Boost Duration Lv. 2 [chip:ThrusterBoost1] (Candidate)",
+    "item_name": "Thruster Boost Duration Lv. 2 [chip:ThrusterBoost1]",
     "item_id": 1078940046,
     "milestones": [
       "Milestone7"
@@ -425,7 +425,7 @@
   {
     "kind": "chip",
     "game_id": "ThrusterBoost2",
-    "item_name": "Thruster Boost Duration Lv. 3 [chip:ThrusterBoost2] (Candidate)",
+    "item_name": "Thruster Boost Duration Lv. 3 [chip:ThrusterBoost2]",
     "item_id": 1078940047,
     "milestones": [
       "Milestone11"
@@ -434,7 +434,7 @@
   {
     "kind": "chip",
     "game_id": "ThrusterStrength0",
-    "item_name": "Thruster Strength Lv. 1 [chip:ThrusterStrength0] (Candidate)",
+    "item_name": "Thruster Strength Lv. 1 [chip:ThrusterStrength0]",
     "item_id": 1078940048,
     "milestones": [
       "Milestone5"
@@ -443,7 +443,7 @@
   {
     "kind": "chip",
     "game_id": "ThrusterStrength1",
-    "item_name": "Thruster Strength Lv. 2 [chip:ThrusterStrength1] (Candidate)",
+    "item_name": "Thruster Strength Lv. 2 [chip:ThrusterStrength1]",
     "item_id": 1078940049,
     "milestones": [
       "Milestone9"
@@ -452,7 +452,7 @@
   {
     "kind": "chip",
     "game_id": "ThrusterStrength2",
-    "item_name": "Thruster Strength Lv. 3 [chip:ThrusterStrength2] (Candidate)",
+    "item_name": "Thruster Strength Lv. 3 [chip:ThrusterStrength2]",
     "item_id": 1078940050,
     "milestones": [
       "Milestone11",
@@ -462,7 +462,7 @@
   {
     "kind": "chip",
     "game_id": "ToolRange0",
-    "item_name": "Tool Range Lv. 1 [chip:ToolRange0] (Candidate)",
+    "item_name": "Tool Range Lv. 1 [chip:ToolRange0]",
     "item_id": 1078940051,
     "milestones": [
       "Milestone3"
@@ -471,7 +471,7 @@
   {
     "kind": "chip",
     "game_id": "ToolRange1",
-    "item_name": "Tool Range Lv. 2 [chip:ToolRange1] (Candidate)",
+    "item_name": "Tool Range Lv. 2 [chip:ToolRange1]",
     "item_id": 1078940052,
     "milestones": [
       "Milestone7"
@@ -480,7 +480,7 @@
   {
     "kind": "chip",
     "game_id": "ToolRange2",
-    "item_name": "Tool Range Lv. 3 [chip:ToolRange2] (Candidate)",
+    "item_name": "Tool Range Lv. 3 [chip:ToolRange2]",
     "item_id": 1078940053,
     "milestones": [
       "Milestone11"
@@ -489,7 +489,7 @@
   {
     "kind": "chip",
     "game_id": "ToolSpeed0",
-    "item_name": "Tool Speed Lv. 1 [chip:ToolSpeed0] (Candidate)",
+    "item_name": "Tool Speed Lv. 1 [chip:ToolSpeed0]",
     "item_id": 1078940054,
     "milestones": [
       "Milestone3"
@@ -498,7 +498,7 @@
   {
     "kind": "chip",
     "game_id": "ToolSpeed1",
-    "item_name": "Tool Speed Lv. 2 [chip:ToolSpeed1] (Candidate)",
+    "item_name": "Tool Speed Lv. 2 [chip:ToolSpeed1]",
     "item_id": 1078940055,
     "milestones": [
       "Milestone7"
@@ -507,7 +507,7 @@
   {
     "kind": "chip",
     "game_id": "ToolSpeed2",
-    "item_name": "Tool Speed Lv. 3 [chip:ToolSpeed2] (Candidate)",
+    "item_name": "Tool Speed Lv. 3 [chip:ToolSpeed2]",
     "item_id": 1078940056,
     "milestones": [
       "Milestone11"
@@ -516,7 +516,7 @@
   {
     "kind": "chip",
     "game_id": "TrailblazerBoostDuration0",
-    "item_name": "Trailblazer Boost Duration Lv. 1 [chip:TrailblazerBoostDuration0] (Candidate)",
+    "item_name": "Trailblazer Boost Duration Lv. 1 [chip:TrailblazerBoostDuration0]",
     "item_id": 1078940057,
     "milestones": [
       "Milestone8"
@@ -525,7 +525,7 @@
   {
     "kind": "chip",
     "game_id": "TrailblazerBoostDuration1",
-    "item_name": "Trailblazer Boost Duration Lv. 2 [chip:TrailblazerBoostDuration1] (Candidate)",
+    "item_name": "Trailblazer Boost Duration Lv. 2 [chip:TrailblazerBoostDuration1]",
     "item_id": 1078940058,
     "milestones": [
       "Milestone12"
@@ -534,7 +534,7 @@
   {
     "kind": "chip",
     "game_id": "TrailblazerBoostDuration2",
-    "item_name": "Trailblazer Boost Duration Lv. 3 [chip:TrailblazerBoostDuration2] (Candidate)",
+    "item_name": "Trailblazer Boost Duration Lv. 3 [chip:TrailblazerBoostDuration2]",
     "item_id": 1078940059,
     "milestones": [
       "Milestone14"
@@ -543,7 +543,7 @@
   {
     "kind": "chip",
     "game_id": "TrailblazerBoostRecharge0",
-    "item_name": "Trailblazer Boost Recharge Rate Lv. 1 [chip:TrailblazerBoostRecharge0] (Candidate)",
+    "item_name": "Trailblazer Boost Recharge Rate Lv. 1 [chip:TrailblazerBoostRecharge0]",
     "item_id": 1078940060,
     "milestones": [
       "Milestone8"
@@ -552,7 +552,7 @@
   {
     "kind": "chip",
     "game_id": "TrailblazerBoostRecharge1",
-    "item_name": "Trailblazer Boost Recharge Rate Lv. 2 [chip:TrailblazerBoostRecharge1] (Candidate)",
+    "item_name": "Trailblazer Boost Recharge Rate Lv. 2 [chip:TrailblazerBoostRecharge1]",
     "item_id": 1078940061,
     "milestones": [
       "Milestone12"
@@ -561,7 +561,7 @@
   {
     "kind": "chip",
     "game_id": "TrailblazerBoostRecharge2",
-    "item_name": "Trailblazer Boost Recharge Rate Lv. 3 [chip:TrailblazerBoostRecharge2] (Candidate)",
+    "item_name": "Trailblazer Boost Recharge Rate Lv. 3 [chip:TrailblazerBoostRecharge2]",
     "item_id": 1078940062,
     "milestones": [
       "Milestone14"
@@ -570,7 +570,7 @@
   {
     "kind": "chip",
     "game_id": "TransformActiveSpeed0",
-    "item_name": "Transform Mode Active Speed Lv. 1 [chip:TransformActiveSpeed0] (Candidate)",
+    "item_name": "Transform Mode Active Speed Lv. 1 [chip:TransformActiveSpeed0]",
     "item_id": 1078940063,
     "milestones": [
       "Milestone7"
@@ -579,7 +579,7 @@
   {
     "kind": "chip",
     "game_id": "TransformActiveSpeed1",
-    "item_name": "Transform Mode Active Speed Lv. 2 [chip:TransformActiveSpeed1] (Candidate)",
+    "item_name": "Transform Mode Active Speed Lv. 2 [chip:TransformActiveSpeed1]",
     "item_id": 1078940064,
     "milestones": [
       "Milestone10"
@@ -588,7 +588,7 @@
   {
     "kind": "chip",
     "game_id": "TransformActiveSpeed2",
-    "item_name": "Transform Mode Active Speed Lv. 3 [chip:TransformActiveSpeed2] (Candidate)",
+    "item_name": "Transform Mode Active Speed Lv. 3 [chip:TransformActiveSpeed2]",
     "item_id": 1078940065,
     "milestones": [
       "Milestone13"
@@ -597,7 +597,7 @@
   {
     "kind": "chip",
     "game_id": "TransformMoveSpeed0",
-    "item_name": "Tractor Movement Speed Lv. 1 [chip:TransformMoveSpeed0] (Candidate)",
+    "item_name": "Tractor Movement Speed Lv. 1 [chip:TransformMoveSpeed0]",
     "item_id": 1078940066,
     "milestones": [
       "Milestone7"
@@ -606,7 +606,7 @@
   {
     "kind": "chip",
     "game_id": "TransformMoveSpeed1",
-    "item_name": "Tractor Movement Speed Lv. 2 [chip:TransformMoveSpeed1] (Candidate)",
+    "item_name": "Tractor Movement Speed Lv. 2 [chip:TransformMoveSpeed1]",
     "item_id": 1078940067,
     "milestones": [
       "Milestone10"
@@ -615,7 +615,7 @@
   {
     "kind": "chip",
     "game_id": "TransformMoveSpeed2",
-    "item_name": "Tractor Movement Speed Lv. 3 [chip:TransformMoveSpeed2] (Candidate)",
+    "item_name": "Tractor Movement Speed Lv. 3 [chip:TransformMoveSpeed2]",
     "item_id": 1078940068,
     "milestones": [
       "Milestone13"
@@ -624,7 +624,7 @@
   {
     "kind": "chip",
     "game_id": "TransformWidth0",
-    "item_name": "Transform Mode Width Lv. 1 [chip:TransformWidth0] (Candidate)",
+    "item_name": "Transform Mode Width Lv. 1 [chip:TransformWidth0]",
     "item_id": 1078940069,
     "milestones": [
       "Milestone4"
@@ -633,7 +633,7 @@
   {
     "kind": "chip",
     "game_id": "TransformWidth1",
-    "item_name": "Transform Mode Width Lv. 2 [chip:TransformWidth1] (Candidate)",
+    "item_name": "Transform Mode Width Lv. 2 [chip:TransformWidth1]",
     "item_id": 1078940070,
     "milestones": [
       "Milestone10"
@@ -642,7 +642,7 @@
   {
     "kind": "chip",
     "game_id": "TransformWidth2",
-    "item_name": "Transform Mode Width Lv. 3 [chip:TransformWidth2] (Candidate)",
+    "item_name": "Transform Mode Width Lv. 3 [chip:TransformWidth2]",
     "item_id": 1078940071,
     "milestones": [
       "Milestone14"
@@ -651,7 +651,7 @@
   {
     "kind": "chip",
     "game_id": "WaterEfficiency0",
-    "item_name": "Water Efficiency Lv. 1 [chip:WaterEfficiency0] (Candidate)",
+    "item_name": "Water Efficiency Lv. 1 [chip:WaterEfficiency0]",
     "item_id": 1078940072,
     "milestones": [
       "Milestone5"
@@ -660,7 +660,7 @@
   {
     "kind": "chip",
     "game_id": "WaterEfficiency1",
-    "item_name": "Water Efficiency Lv. 2 [chip:WaterEfficiency1] (Candidate)",
+    "item_name": "Water Efficiency Lv. 2 [chip:WaterEfficiency1]",
     "item_id": 1078940073,
     "milestones": [
       "Milestone9"
@@ -669,7 +669,7 @@
   {
     "kind": "chip",
     "game_id": "WaterEfficiency2",
-    "item_name": "Water Efficiency Lv. 3 [chip:WaterEfficiency2] (Candidate)",
+    "item_name": "Water Efficiency Lv. 3 [chip:WaterEfficiency2]",
     "item_id": 1078940074,
     "milestones": [
       "Milestone12"
@@ -678,7 +678,7 @@
   {
     "kind": "chip",
     "game_id": "WaterSurf0",
-    "item_name": "Water Surfing Lv. 1 [chip:WaterSurf0] (Candidate)",
+    "item_name": "Water Surfing Lv. 1 [chip:WaterSurf0]",
     "item_id": 1078940075,
     "milestones": [
       "Milestone9"
@@ -687,7 +687,7 @@
   {
     "kind": "chip",
     "game_id": "WaterSurf1",
-    "item_name": "Water Surfing Lv. 2 [chip:WaterSurf1] (Candidate)",
+    "item_name": "Water Surfing Lv. 2 [chip:WaterSurf1]",
     "item_id": 1078940076,
     "milestones": [
       "Milestone13"
@@ -696,7 +696,7 @@
   {
     "kind": "chip",
     "game_id": "WaterTank0",
-    "item_name": "Water Tank Capacity Lv. 1 [chip:WaterTank0] (Candidate)",
+    "item_name": "Water Tank Capacity Lv. 1 [chip:WaterTank0]",
     "item_id": 1078940077,
     "milestones": [
       "Milestone4"
@@ -705,7 +705,7 @@
   {
     "kind": "chip",
     "game_id": "WaterTank1",
-    "item_name": "Water Tank Capacity Lv. 2 [chip:WaterTank1] (Candidate)",
+    "item_name": "Water Tank Capacity Lv. 2 [chip:WaterTank1]",
     "item_id": 1078940078,
     "milestones": [
       "Milestone7"
@@ -714,7 +714,7 @@
   {
     "kind": "chip",
     "game_id": "WaterTank2",
-    "item_name": "Water Tank Capacity Lv. 3 [chip:WaterTank2] (Candidate)",
+    "item_name": "Water Tank Capacity Lv. 3 [chip:WaterTank2]",
     "item_id": 1078940079,
     "milestones": [
       "Milestone10"
@@ -723,7 +723,7 @@
   {
     "kind": "module",
     "game_id": "Car0",
-    "item_name": "Trailblazer Mk. 1 [module:Car0] (Candidate)",
+    "item_name": "Trailblazer Mk. 1 [module:Car0]",
     "item_id": 1078940080,
     "milestones": [
       "Milestone6"
@@ -732,7 +732,7 @@
   {
     "kind": "module",
     "game_id": "Car1",
-    "item_name": "Trailblazer Mk. 2 [module:Car1] (Candidate)",
+    "item_name": "Trailblazer Mk. 2 [module:Car1]",
     "item_id": 1078940081,
     "milestones": [
       "Milestone10"
@@ -741,7 +741,7 @@
   {
     "kind": "module",
     "game_id": "Car2",
-    "item_name": "Trailblazer Mk. 3 [module:Car2] (Candidate)",
+    "item_name": "Trailblazer Mk. 3 [module:Car2]",
     "item_id": 1078940082,
     "milestones": [
       "Milestone14"
@@ -750,7 +750,7 @@
   {
     "kind": "module",
     "game_id": "FM04Engine",
-    "item_name": "FM-04 Engine [module:FM04Engine] (Candidate)",
+    "item_name": "FM-04 Engine [module:FM04Engine]",
     "item_id": 1078940083,
     "milestones": [
       "Milestone9"
@@ -759,7 +759,7 @@
   {
     "kind": "module",
     "game_id": "FM04RightArm",
-    "item_name": "FM-04 Arm (L) [module:FM04RightArm] (Candidate)",
+    "item_name": "FM-04 Arm (L) [module:FM04RightArm]",
     "item_id": 1078940084,
     "milestones": [
       "Milestone9"
@@ -768,7 +768,7 @@
   {
     "kind": "module",
     "game_id": "FM04RightLeg",
-    "item_name": "FM-04 Leg (L) [module:FM04RightLeg] (Candidate)",
+    "item_name": "FM-04 Leg (L) [module:FM04RightLeg]",
     "item_id": 1078940085,
     "milestones": [
       "Milestone9"
@@ -777,7 +777,7 @@
   {
     "kind": "module",
     "game_id": "FertilizerSpreader0",
-    "item_name": "Fertilizer Spreader Mk. 1 [module:FertilizerSpreader0] (Candidate)",
+    "item_name": "Fertilizer Spreader Mk. 1 [module:FertilizerSpreader0]",
     "item_id": 1078940086,
     "milestones": [
       "Milestone6"
@@ -786,7 +786,7 @@
   {
     "kind": "module",
     "game_id": "FertilizerSpreader1",
-    "item_name": "Fertilizer Spreader Mk. 2 [module:FertilizerSpreader1] (Candidate)",
+    "item_name": "Fertilizer Spreader Mk. 2 [module:FertilizerSpreader1]",
     "item_id": 1078940087,
     "milestones": [
       "Milestone11"
@@ -795,7 +795,7 @@
   {
     "kind": "module",
     "game_id": "FertilizerSpreader2",
-    "item_name": "Fertilizer Spreader Mk. 3 [module:FertilizerSpreader2] (Candidate)",
+    "item_name": "Fertilizer Spreader Mk. 3 [module:FertilizerSpreader2]",
     "item_id": 1078940088,
     "milestones": [
       "Milestone14"
@@ -804,7 +804,7 @@
   {
     "kind": "module",
     "game_id": "Flight0",
-    "item_name": "Skyblazer [module:Flight0] (Candidate)",
+    "item_name": "Skyblazer [module:Flight0]",
     "item_id": 1078940089,
     "milestones": [
       "Milestone13"
@@ -813,7 +813,7 @@
   {
     "kind": "module",
     "game_id": "Harvester0",
-    "item_name": "Field Harvester Mk. 1 [module:Harvester0] (Candidate)",
+    "item_name": "Field Harvester Mk. 1 [module:Harvester0]",
     "item_id": 1078940090,
     "milestones": [
       "Milestone3"
@@ -822,7 +822,7 @@
   {
     "kind": "module",
     "game_id": "Harvester1",
-    "item_name": "Field Harvester Mk. 2 [module:Harvester1] (Candidate)",
+    "item_name": "Field Harvester Mk. 2 [module:Harvester1]",
     "item_id": 1078940091,
     "milestones": [
       "Milestone7"
@@ -831,7 +831,7 @@
   {
     "kind": "module",
     "game_id": "Harvester2",
-    "item_name": "Field Harvester Mk. 3 [module:Harvester2] (Candidate)",
+    "item_name": "Field Harvester Mk. 3 [module:Harvester2]",
     "item_id": 1078940092,
     "milestones": [
       "Milestone11"
@@ -840,7 +840,7 @@
   {
     "kind": "module",
     "game_id": "HaulerEngine",
-    "item_name": "Lightyear Hauler Engine [module:HaulerEngine] (Candidate)",
+    "item_name": "Lightyear Hauler Engine [module:HaulerEngine]",
     "item_id": 1078940093,
     "milestones": [
       "Milestone13"
@@ -849,7 +849,7 @@
   {
     "kind": "module",
     "game_id": "HaulerRightArm",
-    "item_name": "Lightyear Hauler Arm (L) [module:HaulerRightArm] (Candidate)",
+    "item_name": "Lightyear Hauler Arm (L) [module:HaulerRightArm]",
     "item_id": 1078940094,
     "milestones": [
       "Milestone13"
@@ -858,7 +858,7 @@
   {
     "kind": "module",
     "game_id": "HaulerRightLeg",
-    "item_name": "Lightyear Hauler Leg (L) [module:HaulerRightLeg] (Candidate)",
+    "item_name": "Lightyear Hauler Leg (L) [module:HaulerRightLeg]",
     "item_id": 1078940095,
     "milestones": [
       "Milestone13"
@@ -867,7 +867,7 @@
   {
     "kind": "module",
     "game_id": "HermesEngine",
-    "item_name": "Vintage Engine [module:HermesEngine] (Candidate)",
+    "item_name": "Vintage Engine [module:HermesEngine]",
     "item_id": 1078940096,
     "milestones": [
       "Milestone7"
@@ -876,7 +876,7 @@
   {
     "kind": "module",
     "game_id": "HermesRightArm",
-    "item_name": "Vintage Arm (L) [module:HermesRightArm] (Candidate)",
+    "item_name": "Vintage Arm (L) [module:HermesRightArm]",
     "item_id": 1078940097,
     "milestones": [
       "Milestone7"
@@ -885,7 +885,7 @@
   {
     "kind": "module",
     "game_id": "HermesRightLeg",
-    "item_name": "Vintage Leg (L) [module:HermesRightLeg] (Candidate)",
+    "item_name": "Vintage Leg (L) [module:HermesRightLeg]",
     "item_id": 1078940098,
     "milestones": [
       "Milestone7"
@@ -894,7 +894,7 @@
   {
     "kind": "module",
     "game_id": "Hose0",
-    "item_name": "Irrigation Hose Mk. 1 [module:Hose0] (Candidate)",
+    "item_name": "Irrigation Hose Mk. 1 [module:Hose0]",
     "item_id": 1078940099,
     "milestones": [
       "Milestone1"
@@ -903,7 +903,7 @@
   {
     "kind": "module",
     "game_id": "Hose1",
-    "item_name": "Irrigation Hose Mk. 2 [module:Hose1] (Candidate)",
+    "item_name": "Irrigation Hose Mk. 2 [module:Hose1]",
     "item_id": 1078940100,
     "milestones": [
       "Milestone4"
@@ -912,7 +912,7 @@
   {
     "kind": "module",
     "game_id": "Hose2",
-    "item_name": "Irrigation Hose Mk. 3 [module:Hose2] (Candidate)",
+    "item_name": "Irrigation Hose Mk. 3 [module:Hose2]",
     "item_id": 1078940101,
     "milestones": [
       "Milestone6"
@@ -921,7 +921,7 @@
   {
     "kind": "module",
     "game_id": "Hose3",
-    "item_name": "Irrigation Hose Mk. 4 [module:Hose3] (Candidate)",
+    "item_name": "Irrigation Hose Mk. 4 [module:Hose3]",
     "item_id": 1078940102,
     "milestones": [
       "Milestone8"
@@ -930,7 +930,7 @@
   {
     "kind": "module",
     "game_id": "Hose4",
-    "item_name": "Irrigation Hose Mk. 5 [module:Hose4] (Candidate)",
+    "item_name": "Irrigation Hose Mk. 5 [module:Hose4]",
     "item_id": 1078940103,
     "milestones": [
       "Milestone10"
@@ -939,7 +939,7 @@
   {
     "kind": "module",
     "game_id": "Hose5",
-    "item_name": "Irrigation Hose Mk. 6 [module:Hose5] (Candidate)",
+    "item_name": "Irrigation Hose Mk. 6 [module:Hose5]",
     "item_id": 1078940104,
     "milestones": [
       "Milestone12"
@@ -948,7 +948,7 @@
   {
     "kind": "module",
     "game_id": "Hose6",
-    "item_name": "Irrigation Hose Mk. ⎒ [module:Hose6] (Candidate)",
+    "item_name": "Irrigation Hose Mk. ⎒ [module:Hose6]",
     "item_id": 1078940105,
     "milestones": [
       "Milestone14"
@@ -957,7 +957,7 @@
   {
     "kind": "module",
     "game_id": "HotRodEngine",
-    "item_name": "Hot Rod Engine [module:HotRodEngine] (Candidate)",
+    "item_name": "Hot Rod Engine [module:HotRodEngine]",
     "item_id": 1078940106,
     "milestones": [
       "Milestone5"
@@ -966,7 +966,7 @@
   {
     "kind": "module",
     "game_id": "HotRodRightArm",
-    "item_name": "Hot Rod Arm (L) [module:HotRodRightArm] (Candidate)",
+    "item_name": "Hot Rod Arm (L) [module:HotRodRightArm]",
     "item_id": 1078940107,
     "milestones": [
       "Milestone5"
@@ -975,7 +975,7 @@
   {
     "kind": "module",
     "game_id": "HotRodRightLeg",
-    "item_name": "Hot Rod Leg (L) [module:HotRodRightLeg] (Candidate)",
+    "item_name": "Hot Rod Leg (L) [module:HotRodRightLeg]",
     "item_id": 1078940108,
     "milestones": [
       "Milestone5"
@@ -984,7 +984,7 @@
   {
     "kind": "module",
     "game_id": "Jackhammer1",
-    "item_name": "Spike Saw Mk. 1 [module:Jackhammer1] (Candidate)",
+    "item_name": "Spike Saw Mk. 1 [module:Jackhammer1]",
     "item_id": 1078940109,
     "milestones": [
       "Milestone1"
@@ -993,7 +993,7 @@
   {
     "kind": "module",
     "game_id": "Jackhammer2",
-    "item_name": "Spike Saw Mk. 2 [module:Jackhammer2] (Candidate)",
+    "item_name": "Spike Saw Mk. 2 [module:Jackhammer2]",
     "item_id": 1078940110,
     "milestones": [
       "Milestone4"
@@ -1002,7 +1002,7 @@
   {
     "kind": "module",
     "game_id": "Jackhammer3",
-    "item_name": "Spike Saw Mk. 3 [module:Jackhammer3] (Candidate)",
+    "item_name": "Spike Saw Mk. 3 [module:Jackhammer3]",
     "item_id": 1078940111,
     "milestones": [
       "Milestone6"
@@ -1011,7 +1011,7 @@
   {
     "kind": "module",
     "game_id": "Jackhammer4",
-    "item_name": "Spike Saw Mk. 4 [module:Jackhammer4] (Candidate)",
+    "item_name": "Spike Saw Mk. 4 [module:Jackhammer4]",
     "item_id": 1078940112,
     "milestones": [
       "Milestone8"
@@ -1020,7 +1020,7 @@
   {
     "kind": "module",
     "game_id": "Jackhammer5",
-    "item_name": "Spike Saw Mk. 5 [module:Jackhammer5] (Candidate)",
+    "item_name": "Spike Saw Mk. 5 [module:Jackhammer5]",
     "item_id": 1078940113,
     "milestones": [
       "Milestone10"
@@ -1029,7 +1029,7 @@
   {
     "kind": "module",
     "game_id": "Jackhammer6",
-    "item_name": "Spike Saw Mk. 6 [module:Jackhammer6] (Candidate)",
+    "item_name": "Spike Saw Mk. 6 [module:Jackhammer6]",
     "item_id": 1078940114,
     "milestones": [
       "Milestone12"
@@ -1038,7 +1038,7 @@
   {
     "kind": "module",
     "game_id": "NakedEngine",
-    "item_name": "Underframe Engine [module:NakedEngine] (Candidate)",
+    "item_name": "Underframe Engine [module:NakedEngine]",
     "item_id": 1078940115,
     "milestones": [
       "Milestone3"
@@ -1047,7 +1047,7 @@
   {
     "kind": "module",
     "game_id": "NakedRightArm",
-    "item_name": "Underframe Arm (L) [module:NakedRightArm] (Candidate)",
+    "item_name": "Underframe Arm (L) [module:NakedRightArm]",
     "item_id": 1078940116,
     "milestones": [
       "Milestone3"
@@ -1056,7 +1056,7 @@
   {
     "kind": "module",
     "game_id": "NakedRightLeg",
-    "item_name": "Underframe Leg (L) [module:NakedRightLeg] (Candidate)",
+    "item_name": "Underframe Leg (L) [module:NakedRightLeg]",
     "item_id": 1078940117,
     "milestones": [
       "Milestone3"
@@ -1065,7 +1065,7 @@
   {
     "kind": "module",
     "game_id": "Pathmaker0",
-    "item_name": "Landscaper [module:Pathmaker0] (Candidate)",
+    "item_name": "Landscaper [module:Pathmaker0]",
     "item_id": 1078940118,
     "milestones": [
       "Milestone3"
@@ -1074,7 +1074,7 @@
   {
     "kind": "module",
     "game_id": "Plow0",
-    "item_name": "Field Plow Mk. 1 [module:Plow0] (Candidate)",
+    "item_name": "Field Plow Mk. 1 [module:Plow0]",
     "item_id": 1078940119,
     "milestones": [
       "Milestone2"
@@ -1083,7 +1083,7 @@
   {
     "kind": "module",
     "game_id": "Plow1",
-    "item_name": "Field Plow Mk. 2 [module:Plow1] (Candidate)",
+    "item_name": "Field Plow Mk. 2 [module:Plow1]",
     "item_id": 1078940120,
     "milestones": [
       "Milestone6"
@@ -1092,7 +1092,7 @@
   {
     "kind": "module",
     "game_id": "Plow2",
-    "item_name": "Field Plow Mk. 3 [module:Plow2] (Candidate)",
+    "item_name": "Field Plow Mk. 3 [module:Plow2]",
     "item_id": 1078940121,
     "milestones": [
       "Milestone10"
@@ -1101,7 +1101,7 @@
   {
     "kind": "module",
     "game_id": "PowerArmorEngine",
-    "item_name": "Power Armor Engine [module:PowerArmorEngine] (Candidate)",
+    "item_name": "Power Armor Engine [module:PowerArmorEngine]",
     "item_id": 1078940122,
     "milestones": [
       "Milestone11"
@@ -1110,7 +1110,7 @@
   {
     "kind": "module",
     "game_id": "PowerArmorRightArm",
-    "item_name": "Power Armor Arm (L) [module:PowerArmorRightArm] (Candidate)",
+    "item_name": "Power Armor Arm (L) [module:PowerArmorRightArm]",
     "item_id": 1078940123,
     "milestones": [
       "Milestone11"
@@ -1119,7 +1119,7 @@
   {
     "kind": "module",
     "game_id": "PowerArmorRightLeg",
-    "item_name": "Power Armor Leg (L) [module:PowerArmorRightLeg] (Candidate)",
+    "item_name": "Power Armor Leg (L) [module:PowerArmorRightLeg]",
     "item_id": 1078940124,
     "milestones": [
       "Milestone11"
@@ -1128,7 +1128,7 @@
   {
     "kind": "module",
     "game_id": "SeedCannon0",
-    "item_name": "Sprout Cannon Mk. 1 [module:SeedCannon0] (Candidate)",
+    "item_name": "Sprout Cannon Mk. 1 [module:SeedCannon0]",
     "item_id": 1078940125,
     "milestones": [
       "Milestone1"
@@ -1137,7 +1137,7 @@
   {
     "kind": "module",
     "game_id": "SeedCannon1",
-    "item_name": "Sprout Cannon Mk. 2 [module:SeedCannon1] (Candidate)",
+    "item_name": "Sprout Cannon Mk. 2 [module:SeedCannon1]",
     "item_id": 1078940126,
     "milestones": [
       "Milestone4"
@@ -1146,7 +1146,7 @@
   {
     "kind": "module",
     "game_id": "SeedCannon2",
-    "item_name": "Sprout Cannon Mk. 3 [module:SeedCannon2] (Candidate)",
+    "item_name": "Sprout Cannon Mk. 3 [module:SeedCannon2]",
     "item_id": 1078940127,
     "milestones": [
       "Milestone6"
@@ -1155,7 +1155,7 @@
   {
     "kind": "module",
     "game_id": "SeedCannon3",
-    "item_name": "Sprout Cannon Mk. 4 [module:SeedCannon3] (Candidate)",
+    "item_name": "Sprout Cannon Mk. 4 [module:SeedCannon3]",
     "item_id": 1078940128,
     "milestones": [
       "Milestone8"
@@ -1164,7 +1164,7 @@
   {
     "kind": "module",
     "game_id": "SeedCannon4",
-    "item_name": "Sprout Cannon Mk. 5 [module:SeedCannon4] (Candidate)",
+    "item_name": "Sprout Cannon Mk. 5 [module:SeedCannon4]",
     "item_id": 1078940129,
     "milestones": [
       "Milestone10"
@@ -1173,7 +1173,7 @@
   {
     "kind": "module",
     "game_id": "SeedCannon5",
-    "item_name": "Sprout Cannon Mk. 6 [module:SeedCannon5] (Candidate)",
+    "item_name": "Sprout Cannon Mk. 6 [module:SeedCannon5]",
     "item_id": 1078940130,
     "milestones": [
       "Milestone12"
@@ -1182,7 +1182,7 @@
   {
     "kind": "module",
     "game_id": "SeedCannon6",
-    "item_name": "Sprout Cannon Mk. ⎒ [module:SeedCannon6] (Candidate)",
+    "item_name": "Sprout Cannon Mk. ⎒ [module:SeedCannon6]",
     "item_id": 1078940131,
     "milestones": [
       "Milestone14"
@@ -1191,7 +1191,7 @@
   {
     "kind": "module",
     "game_id": "SeedShooter0",
-    "item_name": "Seed Shooter Mk. 1 [module:SeedShooter0] (Candidate)",
+    "item_name": "Seed Shooter Mk. 1 [module:SeedShooter0]",
     "item_id": 1078940132,
     "milestones": [
       "Milestone1"
@@ -1200,7 +1200,7 @@
   {
     "kind": "module",
     "game_id": "SeedShooter1",
-    "item_name": "Seed Shooter Mk. 2 [module:SeedShooter1] (Candidate)",
+    "item_name": "Seed Shooter Mk. 2 [module:SeedShooter1]",
     "item_id": 1078940133,
     "milestones": [
       "Milestone4"
@@ -1209,7 +1209,7 @@
   {
     "kind": "module",
     "game_id": "SeedShooter2",
-    "item_name": "Seed Shooter Mk. 3 [module:SeedShooter2] (Candidate)",
+    "item_name": "Seed Shooter Mk. 3 [module:SeedShooter2]",
     "item_id": 1078940134,
     "milestones": [
       "Milestone6"
@@ -1218,7 +1218,7 @@
   {
     "kind": "module",
     "game_id": "SeedShooter3",
-    "item_name": "Seed Shooter Mk. 4 [module:SeedShooter3] (Candidate)",
+    "item_name": "Seed Shooter Mk. 4 [module:SeedShooter3]",
     "item_id": 1078940135,
     "milestones": [
       "Milestone8"
@@ -1227,7 +1227,7 @@
   {
     "kind": "module",
     "game_id": "SeedShooter4",
-    "item_name": "Seed Shooter Mk. 5 [module:SeedShooter4] (Candidate)",
+    "item_name": "Seed Shooter Mk. 5 [module:SeedShooter4]",
     "item_id": 1078940136,
     "milestones": [
       "Milestone10"
@@ -1236,7 +1236,7 @@
   {
     "kind": "module",
     "game_id": "SeedShooter5",
-    "item_name": "Seed Shooter Mk. 6 [module:SeedShooter5] (Candidate)",
+    "item_name": "Seed Shooter Mk. 6 [module:SeedShooter5]",
     "item_id": 1078940137,
     "milestones": [
       "Milestone12"
@@ -1245,7 +1245,7 @@
   {
     "kind": "module",
     "game_id": "SeedShooter6",
-    "item_name": "Seed Shooter Mk. ⎒ [module:SeedShooter6] (Candidate)",
+    "item_name": "Seed Shooter Mk. ⎒ [module:SeedShooter6]",
     "item_id": 1078940138,
     "milestones": [
       "Milestone14"
@@ -1254,7 +1254,7 @@
   {
     "kind": "module",
     "game_id": "Vacuum0",
-    "item_name": "Resource Vacuum Mk. 1 [module:Vacuum0] (Candidate)",
+    "item_name": "Resource Vacuum Mk. 1 [module:Vacuum0]",
     "item_id": 1078940139,
     "milestones": [
       "Milestone1"
@@ -1263,7 +1263,7 @@
   {
     "kind": "module",
     "game_id": "Vacuum1",
-    "item_name": "Resource Vacuum Mk. 2 [module:Vacuum1] (Candidate)",
+    "item_name": "Resource Vacuum Mk. 2 [module:Vacuum1]",
     "item_id": 1078940140,
     "milestones": [
       "Milestone4"
@@ -1272,7 +1272,7 @@
   {
     "kind": "module",
     "game_id": "Vacuum2",
-    "item_name": "Resource Vacuum Mk. 3 [module:Vacuum2] (Candidate)",
+    "item_name": "Resource Vacuum Mk. 3 [module:Vacuum2]",
     "item_id": 1078940141,
     "milestones": [
       "Milestone6"
@@ -1281,7 +1281,7 @@
   {
     "kind": "module",
     "game_id": "Vacuum3",
-    "item_name": "Resource Vacuum Mk. 4 [module:Vacuum3] (Candidate)",
+    "item_name": "Resource Vacuum Mk. 4 [module:Vacuum3]",
     "item_id": 1078940142,
     "milestones": [
       "Milestone8"
@@ -1290,7 +1290,7 @@
   {
     "kind": "module",
     "game_id": "Vacuum4",
-    "item_name": "Resource Vacuum Mk. 5 [module:Vacuum4] (Candidate)",
+    "item_name": "Resource Vacuum Mk. 5 [module:Vacuum4]",
     "item_id": 1078940143,
     "milestones": [
       "Milestone10"
@@ -1299,7 +1299,7 @@
   {
     "kind": "module",
     "game_id": "Vacuum5",
-    "item_name": "Resource Vacuum Mk. 6 [module:Vacuum5] (Candidate)",
+    "item_name": "Resource Vacuum Mk. 6 [module:Vacuum5]",
     "item_id": 1078940144,
     "milestones": [
       "Milestone12"
@@ -1308,7 +1308,7 @@
   {
     "kind": "module",
     "game_id": "Vacuum6",
-    "item_name": "Resource Vacuum Mk. ⎒ [module:Vacuum6] (Candidate)",
+    "item_name": "Resource Vacuum Mk. ⎒ [module:Vacuum6]",
     "item_id": 1078940145,
     "milestones": [
       "Milestone14"

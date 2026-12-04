@@ -2,7 +2,7 @@
   {
     "game_id": "AdvancedFuel1",
     "item_id": 1078980000,
-    "item_name": "Recipe: AdvancedFuel1 [AdvancedFuel1] (Candidate)",
+    "item_name": "Recipe: AdvancedFuel1 [AdvancedFuel1]",
     "milestones": [
       "Milestone10"
     ]
@@ -10,7 +10,7 @@
   {
     "game_id": "AdvancedFuel2",
     "item_id": 1078980001,
-    "item_name": "Recipe: AdvancedFuel2 [AdvancedFuel2] (Candidate)",
+    "item_name": "Recipe: AdvancedFuel2 [AdvancedFuel2]",
     "milestones": [
       "Milestone11"
     ]
@@ -18,7 +18,7 @@
   {
     "game_id": "AdvancedFuel3",
     "item_id": 1078980002,
-    "item_name": "Recipe: AdvancedFuel3 [AdvancedFuel3] (Candidate)",
+    "item_name": "Recipe: AdvancedFuel3 [AdvancedFuel3]",
     "milestones": [
       "Milestone12"
     ]
@@ -26,7 +26,7 @@
   {
     "game_id": "AdvancedFuel4",
     "item_id": 1078980003,
-    "item_name": "Recipe: AdvancedFuel4 [AdvancedFuel4] (Candidate)",
+    "item_name": "Recipe: AdvancedFuel4 [AdvancedFuel4]",
     "milestones": [
       "Milestone13"
     ]
@@ -34,7 +34,7 @@
   {
     "game_id": "AdvancedFuel5",
     "item_id": 1078980004,
-    "item_name": "Recipe: AdvancedFuel5 [AdvancedFuel5] (Candidate)",
+    "item_name": "Recipe: AdvancedFuel5 [AdvancedFuel5]",
     "milestones": [
       "Milestone14"
     ]
@@ -42,7 +42,7 @@
   {
     "game_id": "BlackDye",
     "item_id": 1078980005,
-    "item_name": "Recipe: BlackDye [BlackDye] (Candidate)",
+    "item_name": "Recipe: BlackDye [BlackDye]",
     "milestones": [
       "Milestone5"
     ]
@@ -50,7 +50,7 @@
   {
     "game_id": "BlueDye",
     "item_id": 1078980006,
-    "item_name": "Recipe: BlueDye [BlueDye] (Candidate)",
+    "item_name": "Recipe: BlueDye [BlueDye]",
     "milestones": [
       "Milestone5"
     ]
@@ -58,7 +58,7 @@
   {
     "game_id": "BronzeBar1",
     "item_id": 1078980007,
-    "item_name": "Recipe: BronzeBar1 [BronzeBar1] (Candidate)",
+    "item_name": "Recipe: BronzeBar1 [BronzeBar1]",
     "milestones": [
       "Milestone4"
     ]
@@ -66,7 +66,7 @@
   {
     "game_id": "BronzeElectronics",
     "item_id": 1078980008,
-    "item_name": "Recipe: BronzeElectronics [BronzeElectronics] (Candidate)",
+    "item_name": "Recipe: BronzeElectronics [BronzeElectronics]",
     "milestones": [
       "Milestone4"
     ]
@@ -74,7 +74,7 @@
   {
     "game_id": "BronzeFrame",
     "item_id": 1078980009,
-    "item_name": "Recipe: BronzeFrame [BronzeFrame] (Candidate)",
+    "item_name": "Recipe: BronzeFrame [BronzeFrame]",
     "milestones": [
       "Milestone4"
     ]
@@ -82,7 +82,7 @@
   {
     "game_id": "BronzeParts",
     "item_id": 1078980010,
-    "item_name": "Recipe: BronzeParts [BronzeParts] (Candidate)",
+    "item_name": "Recipe: BronzeParts [BronzeParts]",
     "milestones": [
       "Milestone4"
     ]
@@ -90,7 +90,7 @@
   {
     "game_id": "Clay",
     "item_id": 1078980011,
-    "item_name": "Recipe: Clay [Clay] (Candidate)",
+    "item_name": "Recipe: Clay [Clay]",
     "milestones": [
       "Milestone3"
     ]
@@ -98,7 +98,7 @@
   {
     "game_id": "ClearGlass1",
     "item_id": 1078980012,
-    "item_name": "Recipe: ClearGlass1 [ClearGlass1] (Candidate)",
+    "item_name": "Recipe: ClearGlass1 [ClearGlass1]",
     "milestones": [
       "Milestone4"
     ]
@@ -106,7 +106,7 @@
   {
     "game_id": "Cloth",
     "item_id": 1078980013,
-    "item_name": "Recipe: Cloth [Cloth] (Candidate)",
+    "item_name": "Recipe: Cloth [Cloth]",
     "milestones": [
       "Milestone7"
     ]
@@ -114,7 +114,7 @@
   {
     "game_id": "Concrete",
     "item_id": 1078980014,
-    "item_name": "Recipe: Concrete [Concrete] (Candidate)",
+    "item_name": "Recipe: Concrete [Concrete]",
     "milestones": [
       "Milestone8"
     ]
@@ -122,7 +122,7 @@
   {
     "game_id": "CritterFood11",
     "item_id": 1078980015,
-    "item_name": "Recipe: CritterFood11 [CritterFood11] (Candidate)",
+    "item_name": "Recipe: CritterFood11 [CritterFood11]",
     "milestones": [
       "Milestone5"
     ]
@@ -130,7 +130,7 @@
   {
     "game_id": "CritterFood21",
     "item_id": 1078980016,
-    "item_name": "Recipe: CritterFood21 [CritterFood21] (Candidate)",
+    "item_name": "Recipe: CritterFood21 [CritterFood21]",
     "milestones": [
       "Milestone5"
     ]
@@ -138,7 +138,7 @@
   {
     "game_id": "CritterFood31",
     "item_id": 1078980017,
-    "item_name": "Recipe: CritterFood31 [CritterFood31] (Candidate)",
+    "item_name": "Recipe: CritterFood31 [CritterFood31]",
     "milestones": [
       "Milestone5"
     ]
@@ -146,7 +146,7 @@
   {
     "game_id": "CrystalMatrix",
     "item_id": 1078980018,
-    "item_name": "Recipe: CrystalMatrix [CrystalMatrix] (Candidate)",
+    "item_name": "Recipe: CrystalMatrix [CrystalMatrix]",
     "milestones": [
       "Milestone13"
     ]
@@ -154,7 +154,7 @@
   {
     "game_id": "CubeMetalElectronics",
     "item_id": 1078980019,
-    "item_name": "Recipe: CubeMetalElectronics [CubeMetalElectronics] (Candidate)",
+    "item_name": "Recipe: CubeMetalElectronics [CubeMetalElectronics]",
     "milestones": [
       "Milestone12"
     ]
@@ -162,7 +162,7 @@
   {
     "game_id": "CubeMetalFrame",
     "item_id": 1078980020,
-    "item_name": "Recipe: CubeMetalFrame [CubeMetalFrame] (Candidate)",
+    "item_name": "Recipe: CubeMetalFrame [CubeMetalFrame]",
     "milestones": [
       "Milestone12"
     ]
@@ -170,7 +170,7 @@
   {
     "game_id": "CubeMetalParts",
     "item_id": 1078980021,
-    "item_name": "Recipe: CubeMetalParts [CubeMetalParts] (Candidate)",
+    "item_name": "Recipe: CubeMetalParts [CubeMetalParts]",
     "milestones": [
       "Milestone12"
     ]
@@ -178,7 +178,7 @@
   {
     "game_id": "CubeMetalRefined1",
     "item_id": 1078980022,
-    "item_name": "Recipe: CubeMetalRefined1 [CubeMetalRefined1] (Candidate)",
+    "item_name": "Recipe: CubeMetalRefined1 [CubeMetalRefined1]",
     "milestones": [
       "Milestone12"
     ]
@@ -186,7 +186,7 @@
   {
     "game_id": "FertilizerX2",
     "item_id": 1078980023,
-    "item_name": "Recipe: FertilizerX2 [FertilizerX2] (Candidate)",
+    "item_name": "Recipe: FertilizerX2 [FertilizerX2]",
     "milestones": [
       "Milestone11"
     ]
@@ -194,7 +194,7 @@
   {
     "game_id": "FertilizerX4",
     "item_id": 1078980024,
-    "item_name": "Recipe: FertilizerX4 [FertilizerX4] (Candidate)",
+    "item_name": "Recipe: FertilizerX4 [FertilizerX4]",
     "milestones": [
       "Milestone14"
     ]
@@ -202,7 +202,7 @@
   {
     "game_id": "GloFruitDried1",
     "item_id": 1078980025,
-    "item_name": "Recipe: GloFruitDried1 [GloFruitDried1] (Candidate)",
+    "item_name": "Recipe: GloFruitDried1 [GloFruitDried1]",
     "milestones": [
       "Milestone12"
     ]
@@ -210,7 +210,7 @@
   {
     "game_id": "GrayDye",
     "item_id": 1078980026,
-    "item_name": "Recipe: GrayDye [GrayDye] (Candidate)",
+    "item_name": "Recipe: GrayDye [GrayDye]",
     "milestones": [
       "Milestone8"
     ]
@@ -218,7 +218,7 @@
   {
     "game_id": "GreenDye",
     "item_id": 1078980027,
-    "item_name": "Recipe: GreenDye [GreenDye] (Candidate)",
+    "item_name": "Recipe: GreenDye [GreenDye]",
     "milestones": [
       "Milestone8"
     ]
@@ -226,7 +226,7 @@
   {
     "game_id": "IronBar1",
     "item_id": 1078980028,
-    "item_name": "Recipe: IronBar1 [IronBar1] (Candidate)",
+    "item_name": "Recipe: IronBar1 [IronBar1]",
     "milestones": [
       "Milestone7"
     ]
@@ -234,7 +234,7 @@
   {
     "game_id": "IronElectronics",
     "item_id": 1078980029,
-    "item_name": "Recipe: IronElectronics [IronElectronics] (Candidate)",
+    "item_name": "Recipe: IronElectronics [IronElectronics]",
     "milestones": [
       "Milestone7"
     ]
@@ -242,7 +242,7 @@
   {
     "game_id": "IronFrame",
     "item_id": 1078980030,
-    "item_name": "Recipe: IronFrame [IronFrame] (Candidate)",
+    "item_name": "Recipe: IronFrame [IronFrame]",
     "milestones": [
       "Milestone7"
     ]
@@ -250,7 +250,7 @@
   {
     "game_id": "IronMechanicalParts",
     "item_id": 1078980031,
-    "item_name": "Recipe: IronMechanicalParts [IronMechanicalParts] (Candidate)",
+    "item_name": "Recipe: IronMechanicalParts [IronMechanicalParts]",
     "milestones": [
       "Milestone7"
     ]
@@ -258,7 +258,7 @@
   {
     "game_id": "LargeItemTrailer",
     "item_id": 1078980032,
-    "item_name": "Recipe: LargeItemTrailer [LargeItemTrailer] (Candidate)",
+    "item_name": "Recipe: LargeItemTrailer [LargeItemTrailer]",
     "milestones": [
       "Milestone8"
     ]
@@ -266,7 +266,7 @@
   {
     "game_id": "LargeItemTrailer3",
     "item_id": 1078980033,
-    "item_name": "Recipe: LargeItemTrailer3 [LargeItemTrailer3] (Candidate)",
+    "item_name": "Recipe: LargeItemTrailer3 [LargeItemTrailer3]",
     "milestones": [
       "Milestone11"
     ]
@@ -274,7 +274,7 @@
   {
     "game_id": "LargeItemTrailerMini",
     "item_id": 1078980034,
-    "item_name": "Recipe: LargeItemTrailerMini [LargeItemTrailerMini] (Candidate)",
+    "item_name": "Recipe: LargeItemTrailerMini [LargeItemTrailerMini]",
     "milestones": [
       "Milestone3"
     ]
@@ -282,7 +282,7 @@
   {
     "game_id": "NitrogenicFertilizer",
     "item_id": 1078980035,
-    "item_name": "Recipe: NitrogenicFertilizer [NitrogenicFertilizer] (Candidate)",
+    "item_name": "Recipe: NitrogenicFertilizer [NitrogenicFertilizer]",
     "milestones": [
       "Milestone6"
     ]
@@ -290,7 +290,7 @@
   {
     "game_id": "NitrogenicPowder10",
     "item_id": 1078980036,
-    "item_name": "Recipe: NitrogenicPowder10 [NitrogenicPowder10] (Candidate)",
+    "item_name": "Recipe: NitrogenicPowder10 [NitrogenicPowder10]",
     "milestones": [
       "Milestone6"
     ]
@@ -298,7 +298,7 @@
   {
     "game_id": "NoxiousSpore100",
     "item_id": 1078980037,
-    "item_name": "Recipe: NoxiousSpore100 [NoxiousSpore100] (Candidate)",
+    "item_name": "Recipe: NoxiousSpore100 [NoxiousSpore100]",
     "milestones": [
       "Milestone14"
     ]
@@ -306,7 +306,7 @@
   {
     "game_id": "NoxiousSpore20",
     "item_id": 1078980038,
-    "item_name": "Recipe: NoxiousSpore20 [NoxiousSpore20] (Candidate)",
+    "item_name": "Recipe: NoxiousSpore20 [NoxiousSpore20]",
     "milestones": [
       "Milestone14"
     ]
@@ -314,7 +314,7 @@
   {
     "game_id": "OrangeDye",
     "item_id": 1078980039,
-    "item_name": "Recipe: OrangeDye [OrangeDye] (Candidate)",
+    "item_name": "Recipe: OrangeDye [OrangeDye]",
     "milestones": [
       "Milestone8"
     ]
@@ -322,7 +322,7 @@
   {
     "game_id": "PhosphoricFertilizer",
     "item_id": 1078980040,
-    "item_name": "Recipe: PhosphoricFertilizer [PhosphoricFertilizer] (Candidate)",
+    "item_name": "Recipe: PhosphoricFertilizer [PhosphoricFertilizer]",
     "milestones": [
       "Milestone6"
     ]
@@ -330,7 +330,7 @@
   {
     "game_id": "PhosphoricPowder10",
     "item_id": 1078980041,
-    "item_name": "Recipe: PhosphoricPowder10 [PhosphoricPowder10] (Candidate)",
+    "item_name": "Recipe: PhosphoricPowder10 [PhosphoricPowder10]",
     "milestones": [
       "Milestone6"
     ]
@@ -338,7 +338,7 @@
   {
     "game_id": "Pillow",
     "item_id": 1078980042,
-    "item_name": "Recipe: Pillow [Pillow] (Candidate)",
+    "item_name": "Recipe: Pillow [Pillow]",
     "milestones": [
       "Milestone7"
     ]
@@ -346,7 +346,7 @@
   {
     "game_id": "Polymer",
     "item_id": 1078980043,
-    "item_name": "Recipe: Polymer [Polymer] (Candidate)",
+    "item_name": "Recipe: Polymer [Polymer]",
     "milestones": [
       "Milestone3"
     ]
@@ -354,7 +354,7 @@
   {
     "game_id": "PotassicFertilizer",
     "item_id": 1078980044,
-    "item_name": "Recipe: PotassicFertilizer [PotassicFertilizer] (Candidate)",
+    "item_name": "Recipe: PotassicFertilizer [PotassicFertilizer]",
     "milestones": [
       "Milestone6"
     ]
@@ -362,7 +362,7 @@
   {
     "game_id": "PotassicPowder10",
     "item_id": 1078980045,
-    "item_name": "Recipe: PotassicPowder10 [PotassicPowder10] (Candidate)",
+    "item_name": "Recipe: PotassicPowder10 [PotassicPowder10]",
     "milestones": [
       "Milestone6"
     ]
@@ -370,7 +370,7 @@
   {
     "game_id": "PurpleDye",
     "item_id": 1078980046,
-    "item_name": "Recipe: PurpleDye [PurpleDye] (Candidate)",
+    "item_name": "Recipe: PurpleDye [PurpleDye]",
     "milestones": [
       "Milestone8"
     ]
@@ -378,7 +378,7 @@
   {
     "game_id": "RedDye",
     "item_id": 1078980047,
-    "item_name": "Recipe: RedDye [RedDye] (Candidate)",
+    "item_name": "Recipe: RedDye [RedDye]",
     "milestones": [
       "Milestone5"
     ]
@@ -386,7 +386,7 @@
   {
     "game_id": "ReinforcedTallTech",
     "item_id": 1078980048,
-    "item_name": "Recipe: ReinforcedTallTech [ReinforcedTallTech] (Candidate)",
+    "item_name": "Recipe: ReinforcedTallTech [ReinforcedTallTech]",
     "milestones": [
       "Milestone14"
     ]
@@ -394,7 +394,7 @@
   {
     "game_id": "Rope",
     "item_id": 1078980049,
-    "item_name": "Recipe: Rope [Rope] (Candidate)",
+    "item_name": "Recipe: Rope [Rope]",
     "milestones": [
       "Milestone7"
     ]
@@ -402,7 +402,7 @@
   {
     "game_id": "Sand2",
     "item_id": 1078980050,
-    "item_name": "Recipe: Sand2 [Sand2] (Candidate)",
+    "item_name": "Recipe: Sand2 [Sand2]",
     "milestones": [
       "Milestone3"
     ]
@@ -410,7 +410,7 @@
   {
     "game_id": "Spring3",
     "item_id": 1078980051,
-    "item_name": "Recipe: Spring3 [Spring3] (Candidate)",
+    "item_name": "Recipe: Spring3 [Spring3]",
     "milestones": [
       "Milestone12"
     ]
@@ -418,7 +418,7 @@
   {
     "game_id": "SteelBar1",
     "item_id": 1078980052,
-    "item_name": "Recipe: SteelBar1 [SteelBar1] (Candidate)",
+    "item_name": "Recipe: SteelBar1 [SteelBar1]",
     "milestones": [
       "Milestone10"
     ]
@@ -426,7 +426,7 @@
   {
     "game_id": "SteelElectronics",
     "item_id": 1078980053,
-    "item_name": "Recipe: SteelElectronics [SteelElectronics] (Candidate)",
+    "item_name": "Recipe: SteelElectronics [SteelElectronics]",
     "milestones": [
       "Milestone10"
     ]
@@ -434,7 +434,7 @@
   {
     "game_id": "SteelFrame",
     "item_id": 1078980054,
-    "item_name": "Recipe: SteelFrame [SteelFrame] (Candidate)",
+    "item_name": "Recipe: SteelFrame [SteelFrame]",
     "milestones": [
       "Milestone10"
     ]
@@ -442,7 +442,7 @@
   {
     "game_id": "SteelMechanicalParts",
     "item_id": 1078980055,
-    "item_name": "Recipe: SteelMechanicalParts [SteelMechanicalParts] (Candidate)",
+    "item_name": "Recipe: SteelMechanicalParts [SteelMechanicalParts]",
     "milestones": [
       "Milestone10"
     ]
@@ -450,7 +450,7 @@
   {
     "game_id": "StorageTrailer",
     "item_id": 1078980056,
-    "item_name": "Recipe: StorageTrailer [StorageTrailer] (Candidate)",
+    "item_name": "Recipe: StorageTrailer [StorageTrailer]",
     "milestones": [
       "Milestone8"
     ]
@@ -458,7 +458,7 @@
   {
     "game_id": "StorageTrailer3",
     "item_id": 1078980057,
-    "item_name": "Recipe: StorageTrailer3 [StorageTrailer3] (Candidate)",
+    "item_name": "Recipe: StorageTrailer3 [StorageTrailer3]",
     "milestones": [
       "Milestone11"
     ]
@@ -466,7 +466,7 @@
   {
     "game_id": "StorageTrailerMini",
     "item_id": 1078980058,
-    "item_name": "Recipe: StorageTrailerMini [StorageTrailerMini] (Candidate)",
+    "item_name": "Recipe: StorageTrailerMini [StorageTrailerMini]",
     "milestones": [
       "Milestone3"
     ]
@@ -474,7 +474,7 @@
   {
     "game_id": "WhiteDye",
     "item_id": 1078980059,
-    "item_name": "Recipe: WhiteDye [WhiteDye] (Candidate)",
+    "item_name": "Recipe: WhiteDye [WhiteDye]",
     "milestones": [
       "Milestone5"
     ]
@@ -482,7 +482,7 @@
   {
     "game_id": "WiredTallTech",
     "item_id": 1078980060,
-    "item_name": "Recipe: WiredTallTech [WiredTallTech] (Candidate)",
+    "item_name": "Recipe: WiredTallTech [WiredTallTech]",
     "milestones": [
       "Milestone14"
     ]
@@ -490,7 +490,7 @@
   {
     "game_id": "YellowDye",
     "item_id": 1078980061,
-    "item_name": "Recipe: YellowDye [YellowDye] (Candidate)",
+    "item_name": "Recipe: YellowDye [YellowDye]",
     "milestones": [
       "Milestone5"
     ]
