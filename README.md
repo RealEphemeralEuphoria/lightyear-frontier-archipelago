@@ -5,7 +5,7 @@ quests, and other checks to send items to your friends; receive building
 blueprints in return.
 
 > **Experimental:** The full story and some progression rules have not been
-> verified in a real run, so a seed may need manual fixes. This is extremely experimental and vibe coded.
+> verified in a real run, so a seed may need manual fixes. This is extremely experimental and vibe coded. It has only been tested on Linux at this time.
 
 ## What you need
 
