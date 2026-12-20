@@ -17,9 +17,12 @@ class MailboxTests(unittest.TestCase):
             mailbox = UIMailbox(pathlib.Path(tmp) / 'ui')
             mailbox.publish(status_state='connected', status_text='Connected as Kirin', login=False,
                             default_server='ws://localhost:38281', default_slot='Kirin',
+                            default_password='secret', world_id='world-a',
                             messages=['first message', 'second\tmessage\nline'])
             text = mailbox.state_path.read_text(encoding='utf8')
             self.assertIn('status_state\tconnected\n', text)
+            self.assertIn('default_password\tsecret\n', text)
+            self.assertIn('world_id\tworld-a\n', text)
             self.assertIn('message\tsecond message line\n', text)
             mailbox.write_request([['connect', 'ws://localhost:38281', 'Kirin', 'secret'], ['say', 'hello world']])
             requests = mailbox.read_requests()
@@ -37,6 +40,7 @@ class MailboxTests(unittest.TestCase):
         rendered = installer._render(ROOT / 'Mods/LightyearAPOverlay/Scripts/main.lua', ROOT).decode('utf8')
         self.assertIn('lightyear-frontier-archipelago', rendered)
         self.assertIn('requests', rendered)
+        self.assertIn('SetAnchors', rendered)
         self.assertNotIn('lightyear-archipelago\\\\data', rendered)
 
 

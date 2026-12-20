@@ -24,7 +24,8 @@ class UIMailbox:
         self.requests_dir.mkdir(parents=True, exist_ok=True)
 
     def publish(self, *, status_state: str = 'info', status_text: str = '', login: bool = False,
-                default_server: str = '', default_slot: str = '', messages=()) -> None:
+                default_server: str = '', default_slot: str = '', default_password: str = '',
+                world_id: str = '', messages=()) -> None:
         self.ensure()
         lines = [
             'version\t1',
@@ -33,6 +34,8 @@ class UIMailbox:
             'login\t' + ('1' if login else '0'),
             'default_server\t' + _safe(default_server),
             'default_slot\t' + _safe(default_slot),
+            'default_password\t' + _safe(default_password),
+            'world_id\t' + _safe(world_id),
         ]
         for message in messages:
             lines.append('message\t' + _safe(message))

@@ -10,7 +10,7 @@ from ui_ipc import UIMailbox
 
 class UIBridge:
     def __init__(self, controller, mailbox: UIMailbox, *, history: int = 40, poll_interval: float = 0.1,
-                 default_server: str = 'ws://localhost:38281', default_slot: str = ''):
+                 default_server: str = '', default_slot: str = '', default_password: str = ''):
         self.controller = controller
         self.mailbox = mailbox
         self.messages = deque(maxlen=history)
@@ -20,6 +20,7 @@ class UIBridge:
         self.status_text = 'Starting Archipelago...'
         self.default_server = default_server
         self.default_slot = default_slot
+        self.default_password = default_password
         self.last_error = ''
         self.ever_connected = False
         self._unsubscribe = controller.subscribe(self.handle_event)
@@ -34,8 +35,27 @@ class UIBridge:
             login=self.login,
             default_server=self.default_server,
             default_slot=self.default_slot,
+            default_password=self.default_password if self.login else '',
+            world_id=getattr(self.controller, 'world_id', '') or '',
             messages=list(self.messages),
         )
+
+    def load_saved_defaults(self):
+        settings = None
+        world_id = getattr(self.controller, 'world_id', None)
+        if world_id:
+            try:
+                settings = self.controller.settings_store.load(world_id)
+            except ValueError:
+                settings = None
+        if settings is not None:
+            self.default_server = settings.server
+            self.default_slot = settings.slot
+            self.default_password = settings.password or ''
+        else:
+            self.default_server = ''
+            self.default_slot = ''
+            self.default_password = ''
 
     def handle_event(self, event):
         if isinstance(event, ChatEvent):
@@ -54,8 +74,10 @@ class UIBridge:
             self.last_error = text
         elif state == 'needs_connection':
             self.login = True
+            self.load_saved_defaults()
             if self.last_error:
-                self.status_text = self.last_error
+                suffix = ' Check whether the room address changed.' if self.default_server else ''
+                self.status_text = self.last_error + suffix
         elif state == 'connecting' or state == 'info':
             if text.startswith('Connecting to') or text.startswith('Preparing game gates'):
                 self.login = False
@@ -63,6 +85,7 @@ class UIBridge:
             self.ever_connected = True
             self.login = False
             self.last_error = ''
+            self.load_saved_defaults()
         elif state == 'error':
             if self.controller.world_id is None:
                 self.status_state = 'connecting'
@@ -70,6 +93,7 @@ class UIBridge:
                 self.login = False
             else:
                 self.status_state = 'error'
+                self.load_saved_defaults()
                 if not self.ever_connected:
                     self.login = True
                     self.last_error = text
@@ -81,8 +105,6 @@ class UIBridge:
         kind = request[0]
         if kind == 'connect':
             _, server, slot, password = request[:4]
-            self.default_server = server
-            self.default_slot = slot
             self.last_error = ''
             ok = self.controller.request_connection(
                 server, slot, password or None,

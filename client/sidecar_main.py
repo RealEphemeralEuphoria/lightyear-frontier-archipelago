@@ -140,18 +140,7 @@ def main(argv=None) -> int:
         controller = build_controller(runtime, log_path)
         mailbox = UIMailbox(runtime / 'ui')
         mailbox.ensure()
-        profile = {}
-        try:
-            import json
-            profile = json.loads((runtime / 'client-profile.json').read_text(encoding='utf8'))
-        except (OSError, ValueError):
-            profile = {}
-        ui_bridge = UIBridge(
-            controller,
-            mailbox,
-            default_server=profile.get('server') or 'ws://localhost:38281',
-            default_slot=profile.get('slot') or '',
-        )
+        ui_bridge = UIBridge(controller, mailbox)
         runner = SidecarRunner(controller, game_running=game_process_running, log_path=log_path,
                                poll_interval=args.poll_seconds, ui_bridge=ui_bridge)
         return asyncio.run(runner.run())

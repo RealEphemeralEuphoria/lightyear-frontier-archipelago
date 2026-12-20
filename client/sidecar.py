@@ -209,8 +209,11 @@ class _ControllerChat(ChatSession):
 
     def set_status(self, text: str) -> None:
         self.status = text
-        self.controller.connected = _state_for_status(text) == 'connected'
-        self.controller._emit(StatusEvent(str(text), _state_for_status(text)))
+        state = _state_for_status(text)
+        self.controller.connected = state == 'connected'
+        if state == 'connected':
+            self.controller._save_connected_settings()
+        self.controller._emit(StatusEvent(str(text), state))
 
 
 async def _default_prepare_gates(settings: ConnectionSettings, save_path: pathlib.Path, world_id: str):
@@ -332,11 +335,6 @@ class SidecarController:
         if self.world_id is None:
             self._emit(StatusEvent('No loaded world is bound', 'validation_error'))
             return False
-        try:
-            self.settings_store.save(self.world_id, settings)
-        except OSError as exc:
-            self._emit(StatusEvent('Could not save connection settings: ' + str(exc), 'error'))
-            return False
         self.current_settings = settings
         self._pending_settings = settings
         self._pending_announced = True
@@ -355,6 +353,14 @@ class SidecarController:
         self._stop_event.set()
         self._request_event.set()
         self.chat.queue_input.push(None)
+
+    def _save_connected_settings(self) -> None:
+        if not self.world_id or self.current_settings is None:
+            return
+        try:
+            self.settings_store.save(self.world_id, self.current_settings)
+        except (OSError, ValueError) as exc:
+            self._emit(StatusEvent('Could not save last connection settings: ' + str(exc), 'info'))
 
     async def connect(self, server_or_settings, slot=None, password=None, *, checkpoint_seconds=30, manual_save=False) -> bool:
         try:
@@ -379,11 +385,6 @@ class SidecarController:
             except Exception as exc:
                 self._emit(StatusEvent(str(exc), 'error'))
                 return False
-        try:
-            self.settings_store.save(self.world_id, settings)
-        except OSError as exc:
-            self._emit(StatusEvent('Could not save connection settings: ' + str(exc), 'error'))
-            return False
         self.current_settings = settings
         self._emit(StatusEvent(f'Connecting to {settings.server} as {settings.slot}', 'connecting'))
         return await self._execute_connection(settings, already_announced=True)

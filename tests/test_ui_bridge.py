@@ -65,7 +65,7 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
                 await asyncio.sleep(0.01)
         return await asyncio.wait_for(loop(), timeout)
 
-    async def start(self, *, store, root, bridge, default_slot='Kirin'):
+    async def start(self, *, store, root, bridge, default_slot=''):
         controller = SidecarController(
             settings_store=store,
             identity=lambda: 'world-a',
@@ -98,7 +98,10 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             controller, mailbox, ui = await self.start(store=store, root=root, bridge=bridge)
             text = await self.wait_for_file(mailbox.state_path, 'login\t1')
             self.assertIn('needs_connection', text)
-            self.assertIn('default_slot\tKirin', text)
+            self.assertIn('default_server\t\n', text)
+            self.assertIn('default_slot\t\n', text)
+            self.assertIn('default_password\t\n', text)
+            self.assertIn('world_id\tworld-a\n', text)
             mailbox.write_request([['connect', 'example.com:4000', 'Kirin', 'secret']])
             text = await self.wait_for_file(mailbox.state_path, 'status_state\tconnected')
             self.assertIn('login\t0', text)
@@ -122,6 +125,21 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             text = await self.wait_for_file(mailbox.state_path, 'status_state\tconnected')
             self.assertIn('login\t0', text)
 
+    async def test_failed_auto_connect_prefills_last_good_settings_and_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            store = WorldSettingsStore(root / 'world-connections.json')
+            store.save('world-a', ConnectionSettings.from_values('old.example.com:4000', 'Kirin', 'secret'))
+            bridge = HoldBridge(failure=RuntimeError('Connection refused: room not found'))
+            controller, mailbox, ui = await self.start(store=store, root=root, bridge=bridge)
+            text = await self.wait_for_file(mailbox.state_path, 'room address changed')
+            self.assertIn('login\t1', text)
+            self.assertIn('Connection refused: room not found', text)
+            self.assertIn('default_server\tws://old.example.com:4000', text)
+            self.assertIn('default_slot\tKirin', text)
+            self.assertIn('default_password\tsecret', text)
+            self.assertEqual(store.load('world-a').server, 'ws://old.example.com:4000')
+
     async def test_saved_connection_auto_connects_without_form(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
@@ -133,6 +151,25 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('login\t0', text)
             self.assertEqual(len(bridge.calls), 1)
             self.assertEqual(bridge.calls[0].slot, 'Kirin')
+
+    async def test_item_send_announcement_reaches_mailbox_chat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            store = WorldSettingsStore(root / 'world-connections.json')
+            store.save('world-a', ConnectionSettings.from_values('localhost', 'Kirin', 'secret'))
+            packet = {
+                'cmd': 'PrintJSON', 'type': 'ItemSend',
+                'data': [
+                    {'type': 'player_id', 'text': '1'},
+                    {'type': 'text', 'text': ' sent '},
+                    {'type': 'item_name', 'text': 'Wood Bundle', 'flags': 0},
+                    {'type': 'text', 'text': ' to Alice'},
+                ],
+            }
+            bridge = HoldBridge(chat_message=packet)
+            controller, mailbox, ui = await self.start(store=store, root=root, bridge=bridge)
+            text = await self.wait_for_file(mailbox.state_path, 'message\tKirin sent Wood Bundle to Alice')
+            self.assertIn('login\t0', text)
 
     async def test_chat_request_and_server_message_reach_mailbox(self):
         with tempfile.TemporaryDirectory() as tmp:

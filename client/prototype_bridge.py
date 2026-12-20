@@ -51,6 +51,12 @@ RESEARCH={row['game_id']:row['location_id'] for row in RESEARCH_ROWS}
 TEST_TOKEN=BASE
 POLL_INTERVAL=1
 
+def notify(chat, text):
+    if chat is not None:
+        chat.print(text)
+    else:
+        print(text, flush=True)
+
 def goal_packet(slot_data, saved, expected_world):
     """Report a supported goal only from the bound world's persisted save."""
     goal=slot_data.get('goal')
@@ -181,10 +187,10 @@ async def run_once(args, chat=None):
                         while True:
                             packets,status=await call(engine.tick)
                             for packet in packets:await send(packet)
-                            if packets:print('Sent',len(packets[-1]['locations']),'checks to Archipelago.',flush=True)
+                            if packets:notify(chat,'Sent '+str(len(packets[-1]['locations']))+' checks to Archipelago.')
                             should_save=autosave.should_request(status)
                             if status=='requested':
-                                if not getattr(args,'auto_save',False):print('Unlock requested; save the game to confirm.',flush=True)
+                                if not getattr(args,'auto_save',False):notify(chat,'Unlock requested; save the game to confirm.')
                             elif getattr(args,'auto_save',False) and (should_save or (status!='requested' and periodic.due(loop.time()))):
                                 # Drain currently queued grants first, then
                                 # save once for the batch and still confirm
@@ -192,19 +198,19 @@ async def run_once(args, chat=None):
                                 try:
                                     await call(functools.partial(request_save,args.save_bridge_dir,world_id=live))
                                     periodic.reset(loop.time())
-                                    print('Game save requested for pending unlocks.' if should_save else 'Periodic game save requested for checks.',flush=True)
+                                    notify(chat,'Game save requested for pending unlocks.' if should_save else 'Periodic game save requested for checks.')
                                 except Exception as exc:
                                     periodic.reset(loop.time())
-                                    print('Automatic save failed; save the game manually:',exc,flush=True)
-                            elif status=='confirmed':print('Unlock confirmed in saved world.',flush=True)
+                                    notify(chat,'Automatic save failed; save the game manually: '+str(exc))
+                            elif status=='confirmed':notify(chat,'Unlock confirmed in saved world.')
                             if not goal_sent and slot_data.get('goal'):
                                 goal=goal_packet(slot_data,await call(read_state,args.save),live)
                                 if goal:
                                     await send(goal);goal_sent=True
-                                    print('Goal reported to Archipelago.',flush=True)
+                                    notify(chat,'Goal reported to Archipelago.')
                             await asyncio.sleep(POLL_INTERVAL)
                     except Exception as exc:
-                        print('Bridge error:', type(exc).__name__, str(exc), flush=True)
+                        notify(chat,'Bridge error: '+type(exc).__name__+' '+str(exc))
                         await ws.close(code=1011,reason='prototype bridge error')
                         raise
                 task=None

@@ -59,14 +59,18 @@ Keep your existing UE4SS Steam launch option (for example
 change it. Launch Lightyear Frontier normally from Steam. The client starts
 automatically with the game. On first use, the in-game Archipelago panel opens and asks for
 the server, slot, and password. Press Enter to move between fields or connect;
-the connection is saved for that world and later launches connect automatically.
+the connection is saved for that world only after a successful connection, and
+later launches connect automatically with those last known good values. If a
+saved connection fails, the panel reopens with the saved values and reports the
+error so you can check whether the room address changed.
 
-While playing, press `F7` to open or close the chat panel, type a message and
-press Enter to send it, and press `Escape` to hide the panel and return to the
-game. Local commands such as `/help`, `/players`, `/status`, and `/quit` work
+While playing, press `Escape` to pause the game and open the panel, type a
+message, and press Enter to send it. Press `Escape` again to hide the panel and
+resume. Local commands such as `/help`, `/players`, `/status`, and `/quit` work
 in the panel, and server commands start with `!`. The panel shows connection
-status, chat, and item, hint, and goal messages. It uses the Unreal HUD inside
-the game; no terminal or external overlay is needed.
+status and the Archipelago event feed, including chat and item send/receive,
+location, hint, and goal messages. It uses the Unreal HUD inside the game; no
+terminal or external overlay is needed.
 
 The client requests a save after receiving an unlock and periodically to send
 checks that rely on saved state. The client exits when the game closes.

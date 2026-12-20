@@ -4,7 +4,7 @@ local base = "Z:\\home\\ellise\\workspace\\lightyear-archipelago\\data\\runtime\
 local state_path = base .. "state.txt"
 local request_dir = base .. "requests\\"
 
-local state = {status_state = "", status_text = "Starting Archipelago...", login = false, default_server = "", default_slot = "", messages = {}}
+local state = {status_state = "", status_text = "Starting Archipelago...", login = false, default_server = "", default_slot = "", default_password = "", world_id = "", messages = {}}
 local panel_visible = false
 local chat_input = ""
 local active_field = "server"
@@ -12,8 +12,7 @@ local fields = {server = "", slot = "", password = ""}
 local request_counter = 0
 local draw_error_reported = false
 local login_ui_active = false
-local last_default_server = ""
-local last_default_slot = ""
+local last_world_id = nil
 local last_status_key = ""
 local last_panel = {x = 0, y = 0, w = 0, h = 0}
 local status_bar = {x = 20, y = 20, w = 430, h = 30}
@@ -58,7 +57,7 @@ end
 local function refresh_state()
     local f = io.open(state_path, "r")
     if not f then return end
-    local next_state = {status_state = "", status_text = "", login = false, default_server = "", default_slot = "", messages = {}}
+    local next_state = {status_state = "", status_text = "", login = false, default_server = "", default_slot = "", default_password = "", world_id = "", messages = {}}
     local ok = pcall(function()
         for line in f:lines() do
             local key, value = line:match("^([^\t]+)\t(.*)$")
@@ -74,10 +73,12 @@ local function refresh_state()
     f:close()
     if not ok then return end
     state = next_state
-    if fields.server == "" and state.default_server ~= "" then fields.server = state.default_server end
-    if fields.slot == "" and state.default_slot ~= "" then fields.slot = state.default_slot end
-    last_default_server = state.default_server
-    last_default_slot = state.default_slot
+    if state.world_id ~= last_world_id then
+        last_world_id = state.world_id
+        fields.server = state.default_server or ""
+        fields.slot = state.default_slot or ""
+        fields.password = state.default_password or ""
+    end
 end
 
 local function set_game_input_blocked(blocked)
@@ -88,6 +89,25 @@ local function set_game_input_blocked(blocked)
     pcall(function() pc.bShowMouseCursor = blocked end)
 end
 
+local function set_game_paused(paused)
+    local pc = FindFirstOf("FarMechPlayerController")
+    if not pc or not pc:IsValid() then return end
+    local lib = StaticFindObject("/Script/Engine.Default__GameplayStatics")
+    if lib and lib:IsValid() then
+        pcall(function() lib:SetGamePaused(pc, paused) end)
+    end
+end
+
+local function get_viewport_scale(pc)
+    local scale = 1
+    local lib = StaticFindObject("/Script/UMG.Default__WidgetLayoutLibrary")
+    if lib and lib:IsValid() then
+        local ok, value = pcall(function() return lib:GetViewportScale(pc) end)
+        if ok and type(value) == "number" and value > 0 then scale = value end
+    end
+    return scale
+end
+
 local function get_mouse_position()
     local pc = FindFirstOf("FarMechPlayerController")
     if not pc or not pc:IsValid() then return nil, nil end
@@ -95,7 +115,10 @@ local function get_mouse_position()
     local ok = pcall(function() return pc:GetMousePosition(out, out) end)
     if not ok then return nil, nil end
     local x, y = out.LocationX, out.LocationY
-    if type(x) == "number" and type(y) == "number" then return x, y end
+    if type(x) == "number" and type(y) == "number" then
+        local scale = get_viewport_scale(pc)
+        return x / scale, y / scale
+    end
     return nil, nil
 end
 
@@ -122,6 +145,7 @@ end
 local function set_panel(visible)
     panel_visible = visible
     set_game_input_blocked(visible)
+    set_game_paused(visible)
     if visible then
         refresh_state()
         if state.login then active_field = (fields.server == "" and "server") or (fields.slot == "" and "slot") or "server" end
@@ -136,7 +160,6 @@ local function submit_login()
     end
     if write_request("connect", fields.server, fields.slot, fields.password) then
         state.status_text = "Connecting..."
-        fields.password = ""
         active_field = "server"
     else
         state.status_text = "Sidecar mailbox is not ready."
@@ -202,6 +225,10 @@ end
 local function on_escape()
     if panel_visible then
         set_panel(false)
+    else
+        refresh_state()
+        set_panel(true)
+        update_umg()
     end
 end
 
@@ -221,16 +248,20 @@ local function get_viewport_size()
             if ok and type(size) == "table" then
                 local w = size.X or size.x
                 local h = size.Y or size.y
-                if type(w) == "number" and type(h) == "number" and w > 0 and h > 0 then return w, h end
+                if type(w) == "number" and type(h) == "number" and w > 0 and h > 0 then
+                    local scale = get_viewport_scale(pc)
+                    return w / scale, h / scale
+                end
             end
         end
         local out = {}
         local ok = pcall(function() return pc:GetViewportSize(out, out) end)
         if ok and type(out.SizeX) == "number" and type(out.SizeY) == "number" and out.SizeX > 0 then
-            return out.SizeX, out.SizeY
+            local scale = get_viewport_scale(pc)
+            return out.SizeX / scale, out.SizeY / scale
         end
     end
-    return 2560, 1440
+    return 2000, 1126
 end
 
 local function make_widget(class_path, outer)
@@ -288,7 +319,9 @@ local function position_umg()
     for _, element in ipairs(umg.elements) do
         if element.widget and element.widget:IsValid() and element.slot and element.slot:IsValid() then
             pcall(function()
-                element.slot:SetPosition({X = x + element.dx, Y = y + element.dy})
+                element.slot:SetAnchors({Minimum = {X = 1, Y = 0}, Maximum = {X = 1, Y = 0}})
+                element.slot:SetAlignment({X = 0, Y = 0})
+                element.slot:SetPosition({X = element.dx - width - PANEL_MARGIN, Y = y + element.dy})
                 element.slot:SetSize({X = element.w, Y = element.h})
             end)
         end
@@ -350,12 +383,14 @@ local function ensure_umg()
     umg.chat_input_text = register(create_text(outer, "> _"), 26, PANEL_H - 55, PANEL_W - 52, 26, 902, "chat")
     umg.chat_hint = register(create_text(outer, "Enter: send   Esc: hide"), 20, PANEL_H - 24, PANEL_W - 40, 20, 902, "chat")
     umg.compact_bg = register(create_border(outer, {R=0.12, G=0.14, B=0.16, A=0.82}), 0, 0, 420, 32, 900, "compact")
-    umg.compact_text = register(create_text(outer, "[AP] Starting Archipelago...  [F7]"), 12, 6, 400, 24, 902, "compact")
+    umg.compact_text = register(create_text(outer, "[AP] Starting Archipelago...  [Esc]"), 12, 6, 400, 24, 902, "compact")
     position_umg()
     if not umg_created_reported then
         umg_created_reported = true
         local vw, vh = get_viewport_size()
-        debug_log("UMG form created on " .. tostring(canvas:GetFullName()) .. " viewport=" .. tostring(vw) .. "x" .. tostring(vh))
+        local pc = FindFirstOf("FarMechPlayerController")
+        local scale = pc and get_viewport_scale(pc) or 1
+        debug_log("UMG form created on " .. tostring(canvas:GetFullName()) .. " viewport=" .. tostring(vw) .. "x" .. tostring(vh) .. " scale=" .. tostring(scale) .. " elements=" .. tostring(#umg.elements))
     end
     return umg
 end
@@ -382,7 +417,7 @@ update_umg = function()
         set_widget_visible(element.widget, visible)
     end
     if not show_panel then
-        pcall(function() umg.compact_text:SetText(FText("[AP] " .. clean(state.status_text) .. "  [F7]")) end)
+        pcall(function() umg.compact_text:SetText(FText("[AP] " .. clean(state.status_text) .. "  [Esc]")) end)
         return
     end
     pcall(function() umg.status:SetText(FText("Archipelago  Status: " .. compact_status())) end)
@@ -437,9 +472,6 @@ end
 
 local function bind_keys()
     RegisterKeyBind(Key.LEFT_MOUSE_BUTTON, on_click)
-    RegisterKeyBind(Key.F7, function()
-        if state.login and not panel_visible then set_panel(true) else set_panel(not panel_visible) end
-    end)
     RegisterKeyBind(Key.ESCAPE, on_escape)
     RegisterKeyBind(Key.RETURN, on_return)
     RegisterKeyBind(Key.TAB, cycle_field)
@@ -494,7 +526,7 @@ local function draw(hud, sx, sy)
         elseif state.status_state == "connecting" then status_color = warn
         elseif state.status_state == "error" or state.status_state == "validation_error" then status_color = bad end
         hud:DrawRect(bg, status_bar.x, status_bar.y, status_bar.w, status_bar.h)
-        hud:DrawText("[AP] " .. clean(state.status_text) .. "  [F7 / click]", status_color, status_bar.x + 12, status_bar.y + 7, nil, 1.0, false)
+        hud:DrawText("[AP] " .. clean(state.status_text) .. "  [Esc / click]", status_color, status_bar.x + 12, status_bar.y + 7, nil, 1.0, false)
         return
     end
 
