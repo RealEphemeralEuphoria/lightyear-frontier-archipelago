@@ -30,6 +30,7 @@ from grant_dispatch import WorldMismatch
 from research_events import event_checks as research_event_checks
 from resource_receipts import ResourceRecoveryError,session_tag
 from resource_transport import request_resource
+from archipelago_chat import ChatSession
 
 GAME='Lightyear Frontier Prototype'
 BASE=1078900000
@@ -149,7 +150,7 @@ def unambiguous_personal_event_checks(saved,path,checks):
     return event_checks(path,saved.world_id,checks) if unambiguous_personal_state(saved) else set()
 
 
-async def run_once(args):
+async def run_once(args, chat=None):
     loop=asyncio.get_running_loop()
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as worker:
         async def call(fn,*args):return await loop.run_in_executor(worker,fn,*args)
@@ -159,7 +160,19 @@ async def run_once(args):
         state=Session(args.journal,args.slot,live)
         try:
             async with websockets.connect(args.server,open_timeout=10) as ws:
-                async def send(packet):await ws.send(json.dumps([packet]))
+                send_lock=asyncio.Lock()
+                async def send(packet):
+                    async with send_lock:await ws.send(json.dumps([packet]))
+                chat_task=None
+                if chat is not None:
+                    async def chat_send(packet):await send(packet)
+                    async def chat_close():await ws.close()
+                    async def pump_chat():
+                        try:
+                            await chat.send_loop(chat_send,chat_close)
+                        except (ConnectionClosed,OSError):
+                            pass
+                    chat_task=asyncio.create_task(pump_chat())
                 async def pump(engine,slot_data):
                     goal_sent=False
                     autosave=SaveAfterGrants()
@@ -190,7 +203,8 @@ async def run_once(args):
                                     await send(goal);goal_sent=True
                                     print('Goal reported to Archipelago.',flush=True)
                             await asyncio.sleep(POLL_INTERVAL)
-                    except Exception:
+                    except Exception as exc:
+                        print('Bridge error:', type(exc).__name__, str(exc), flush=True)
                         await ws.close(code=1011,reason='prototype bridge error')
                         raise
                 task=None
@@ -200,12 +214,18 @@ async def run_once(args):
                             command=packet.get('cmd')
                             if command=='RoomInfo':
                                 await call(state.room_info,packet)
-                                await send({'cmd':'Connect','game':GAME,'name':args.slot,'password':os.environ.get('AP_PASSWORD'),
+                                if chat is not None:
+                                    games=packet.get('games') or [GAME]
+                                    await send({'cmd':'GetDataPackage','games':list(games)})
+                                await send({'cmd':'Connect','game':GAME,'name':args.slot,'password':getattr(args,'password',None) if getattr(args,'password',None) is not None else os.environ.get('AP_PASSWORD'),
                                             'uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,GAME+':'+args.slot+':'+live)),
                                             'version':{'major':0,'minor':6,'build':8,'class':'Version'},'items_handling':7,'tags':[],'slot_data':True})
-                            elif command=='ConnectionRefused':raise RuntimeError('Connection refused: '+str(packet.get('errors')))
+                            elif command=='ConnectionRefused':
+                                if chat is not None:chat.handle_packet(packet)
+                                raise RuntimeError('Connection refused: '+str(packet.get('errors')))
                             elif command=='Connected':
                                 await send(await call(state.connected_packet,packet))
+                                if chat is not None:chat.handle_packet(packet)
                                 slot_data=packet.get('slot_data') or {}
                                 blueprints=configured_blueprints(slot_data,args.correlated_dir,live)
                                 upgrades=configured_upgrades(slot_data,args.upgrade_dir,live)
@@ -273,9 +293,16 @@ async def run_once(args):
                                     registry=blueprints
                                 task=asyncio.create_task(pump(BridgeEngine(state,adapter,registry,noop_items={TEST_TOKEN}),slot_data))
                                 print('Connected to Archipelago.',flush=True)
+                                if chat is not None:print('Type a message to chat, or /help for local commands.',flush=True)
                             elif command=='ReceivedItems':
                                 for reply in await call(state.receive_items,packet):await send(reply)
+                            elif command in ('PrintJSON','RoomUpdate','DataPackage','InvalidPacket'):
+                                if chat is not None:chat.handle_packet(packet)
                 finally:
+                    if chat_task:
+                        chat_task.cancel()
+                        try:await chat_task
+                        except asyncio.CancelledError:pass
                     if task:
                         task.cancel()
                         try:await task
@@ -283,13 +310,28 @@ async def run_once(args):
         finally:await call(state.close)
 
 
-async def run(args):
-    while True:
-        try:await run_once(args)
-        except (OSError,ConnectionClosed,IdentityError,SaveSnapshotError,WorldMismatch,BridgeTimeout) as exc:
-            print('Waiting to reconnect:',exc,flush=True)
-        print('Reconnecting in 2 seconds',flush=True)
-        await asyncio.sleep(2)
+async def run(args, chat=None):
+    loop=asyncio.get_running_loop()
+    if chat is None and getattr(args,'chat',False):
+        chat=ChatSession()
+    if chat is not None:
+        chat.start(loop)
+        chat.set_status('Starting client...')
+    try:
+        while True:
+            try:
+                await run_once(args,chat=chat)
+                if chat is not None and chat.quit_requested:return
+            except (OSError,ConnectionClosed,IdentityError,SaveSnapshotError,WorldMismatch,BridgeTimeout) as exc:
+                if chat is not None and chat.quit_requested:return
+                print('Waiting to reconnect:',exc,flush=True)
+                if chat is not None:chat.set_status('Waiting for game: '+str(exc))
+            if chat is not None and chat.quit_requested:return
+            print('Reconnecting in 2 seconds',flush=True)
+            if chat is not None:chat.set_status('Reconnecting in 2 seconds...')
+            await asyncio.sleep(2)
+    finally:
+        if chat is not None:chat.close()
 
 
 if __name__=='__main__':
