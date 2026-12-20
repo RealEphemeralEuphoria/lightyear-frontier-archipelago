@@ -20,6 +20,11 @@ local status_bar = {x = 20, y = 20, w = 430, h = 30}
 local umg_owner, umg_canvas, umg_text, umg_slot = nil, nil, nil, nil
 local umg_reported = false
 local umg_created_reported = false
+local umg = nil
+local update_umg = function() end
+
+local PANEL_W, PANEL_H = 440, 296
+local PANEL_MARGIN, PANEL_TOP = 30, 188
 
 local function get_value(param)
     if param == nil then return nil end
@@ -121,6 +126,7 @@ local function set_panel(visible)
         refresh_state()
         if state.login then active_field = (fields.server == "" and "server") or (fields.slot == "" and "slot") or "server" end
     end
+    update_umg()
 end
 
 local function submit_login()
@@ -135,11 +141,13 @@ local function submit_login()
     else
         state.status_text = "Sidecar mailbox is not ready."
     end
+    update_umg()
 end
 
 local function submit_chat()
     if chat_input == "" then return end
     if write_request("say", chat_input) then chat_input = "" end
+    update_umg()
 end
 
 local function append_text(text)
@@ -153,6 +161,7 @@ local function append_text(text)
     else
         if #chat_input < 240 then chat_input = chat_input .. text end
     end
+    update_umg()
 end
 
 local function backspace()
@@ -166,6 +175,7 @@ local function backspace()
     else
         chat_input = trim(chat_input)
     end
+    update_umg()
 end
 
 local function cycle_field()
@@ -173,6 +183,7 @@ local function cycle_field()
     if active_field == "server" then active_field = "slot"
     elseif active_field == "slot" then active_field = "password"
     else active_field = "server" end
+    update_umg()
 end
 
 local function on_return()
@@ -201,11 +212,6 @@ local function bind_char(key, plain, shifted)
     end
 end
 
-local function set_umg_text(value)
-    if not umg_text or not umg_text:IsValid() then return end
-    pcall(function() umg_text:SetText(FText(value)) end)
-end
-
 local function get_viewport_size()
     local pc = FindFirstOf("FarMechPlayerController")
     if pc and pc:IsValid() then
@@ -224,37 +230,74 @@ local function get_viewport_size()
             return out.SizeX, out.SizeY
         end
     end
-    return 2000, 1126
+    return 2560, 1440
+end
+
+local function make_widget(class_path, outer)
+    local cls = StaticFindObject(class_path)
+    if not cls or not cls:IsValid() then return nil end
+    local ok, widget = pcall(function()
+        return StaticConstructObject(cls, outer, 0, 0, 0, nil, false, false, nil)
+    end)
+    if ok then return widget end
+    return nil
+end
+
+local function create_text(outer, text)
+    local widget = make_widget("/Script/UMG.TextBlock", outer)
+    if not widget then return nil end
+    pcall(function() widget:SetText(FText(text)) end)
+    pcall(function() widget:SetShadowColorAndOpacity({R=0, G=0, B=0, A=0.8}) end)
+    pcall(function() widget:SetShadowOffset({X=1, Y=1}) end)
+    return widget
+end
+
+local function create_border(outer, color)
+    local widget = make_widget("/Script/UMG.Border", outer)
+    if not widget then return nil end
+    pcall(function() widget:SetBrushColor(color) end)
+    return widget
+end
+
+local function set_widget_visible(widget, visible)
+    if not widget or not widget:IsValid() then return end
+    local value = visible and 0 or 1
+    local ok = pcall(function() widget:SetVisibility(value) end)
+    if not ok then pcall(function() widget.Visibility = value end) end
+end
+
+local function add_element(widget, dx, dy, width, height, z, group)
+    if not widget or not widget:IsValid() then return nil end
+    local ok, slot = pcall(function() return umg.canvas:AddChildToCanvas(widget) end)
+    if not ok or not slot or not slot:IsValid() then return nil end
+    local element = {widget = widget, slot = slot, dx = dx, dy = dy, w = width, h = height, group = group}
+    umg.elements[#umg.elements + 1] = element
+    element.slot:SetAutoSize(false)
+    element.slot:SetSize({X = width, Y = height})
+    element.slot:SetZOrder(z)
+    return element
 end
 
 local function position_umg()
-    if not umg_slot or not umg_slot:IsValid() then return end
-    local width, height = 460, 340
+    if not umg then return end
     local vw, vh = get_viewport_size()
-    local anchored = pcall(function()
-        umg_slot:SetAnchors({Minimum = {X = 1, Y = 0}, Maximum = {X = 1, Y = 0}})
-        umg_slot:SetAlignment({X = 1, Y = 0})
-        umg_slot:SetPosition({X = -32, Y = 188})
-        umg_slot:SetSize({X = width, Y = height})
-        umg_slot:SetAutoSize(false)
-        umg_slot:SetZOrder(1000)
-    end)
-    local x = math.max(24, vw - width - 32)
-    local y = 188
-    if not anchored then
-        if y + height > vh - 28 then y = math.max(24, vh - height - 28) end
-        pcall(function()
-            umg_slot:SetPosition({X = x, Y = y})
-            umg_slot:SetSize({X = width, Y = height})
-            umg_slot:SetAutoSize(false)
-            umg_slot:SetZOrder(1000)
-        end)
+    local width, height = PANEL_W, PANEL_H
+    local x = math.max(24, vw - width - PANEL_MARGIN)
+    local y = PANEL_TOP
+    if y + height > vh - 24 then y = math.max(24, vh - height - 24) end
+    for _, element in ipairs(umg.elements) do
+        if element.widget and element.widget:IsValid() and element.slot and element.slot:IsValid() then
+            pcall(function()
+                element.slot:SetPosition({X = x + element.dx, Y = y + element.dy})
+                element.slot:SetSize({X = element.w, Y = element.h})
+            end)
+        end
     end
     last_panel.x, last_panel.y, last_panel.w, last_panel.h = x, y, width, height
 end
 
 local function ensure_umg()
-    if umg_text and umg_text:IsValid() then return umg_text end
+    if umg then return umg end
     local widget = FindFirstOf("Widget_HUD_C")
     if not widget or not widget:IsValid() then
         if not umg_reported then umg_reported = true; debug_log("Widget_HUD_C instance not found") end
@@ -270,92 +313,125 @@ local function ensure_umg()
         return nil
     end
     umg_canvas = canvas
-    local text_class = StaticFindObject("/Script/UMG.TextBlock")
-    if not text_class or not text_class:IsValid() then
-        if not umg_reported then umg_reported = true; debug_log("TextBlock class not found") end
-        return nil
-    end
     local outer = widget.WidgetTree or widget
-    local ok, created = pcall(function()
-        return StaticConstructObject(text_class, outer, 0, 0, 0, nil, false, false, nil)
-    end)
-    if not ok or not created or not created:IsValid() then
-        if not umg_reported then umg_reported = true; debug_log("TextBlock creation failed: " .. tostring(created)) end
+    local panel_bg = create_border(outer, {R=0.16, G=0.18, B=0.20, A=0.95})
+    if not panel_bg then
+        if not umg_reported then umg_reported = true; debug_log("Border widget creation failed") end
         return nil
     end
-    umg_text = created
-    pcall(function() created:SetText(FText("[AP] Starting Archipelago...")) end)
-    pcall(function() created:SetShadowColorAndOpacity({R=0, G=0, B=0, A=1}) end)
-    pcall(function() created:SetShadowOffset({X=1.5, Y=1.5}) end)
-    pcall(function() created:SetAutoWrapText(true) end)
-    pcall(function()
-        local slot = canvas:AddChildToCanvas(created)
-        if slot and slot:IsValid() then
-            umg_slot = slot
-            position_umg()
-        end
-    end)
+    umg = {canvas = canvas, elements = {}}
+    local function register(widget, dx, dy, w, h, z, group)
+        local element = add_element(widget, dx, dy, w, h, z, group)
+        if not element then debug_log("failed to add UMG widget group=" .. tostring(group)) end
+        return widget
+    end
+    umg.panel_bg = register(panel_bg, 0, 0, PANEL_W, PANEL_H, 900, "panel")
+    umg.status = register(create_text(outer, "Archipelago  Status: Not Connected"), 18, 14, PANEL_W - 36, 46, 902, "panel")
+    pcall(function() umg.status:SetAutoWrapText(true) end)
+    local rows = {
+        {id = "server", label = "Host:", y = 62},
+        {id = "slot", label = "PlayerName:", y = 102},
+        {id = "password", label = "Password:", y = 142},
+    }
+    umg.labels = {}
+    umg.field_bgs = {}
+    umg.field_texts = {}
+    for _, row in ipairs(rows) do
+        umg.labels[row.id] = register(create_text(outer, row.label), 20, row.y + 4, 128, 26, 902, "login")
+        umg.field_bgs[row.id] = register(create_border(outer, {R=0.30, G=0.33, B=0.36, A=1}), 150, row.y, PANEL_W - 170, 32, 901, "login")
+        umg.field_texts[row.id] = register(create_text(outer, ""), 160, row.y + 5, PANEL_W - 190, 24, 902, "login")
+    end
+    umg.button_bg = register(create_border(outer, {R=0.40, G=0.43, B=0.46, A=1}), 20, 190, 110, 34, 901, "login")
+    umg.button_text = register(create_text(outer, "Connect"), 52, 196, 90, 24, 902, "login")
+    umg.login_hint = register(create_text(outer, "Tab/Enter: next or connect   Esc: hide"), 150, 196, PANEL_W - 170, 24, 902, "login")
+    umg.chat_text = register(create_text(outer, ""), 20, 68, PANEL_W - 40, 156, 902, "chat")
+    pcall(function() umg.chat_text:SetAutoWrapText(true) end)
+    umg.chat_input_bg = register(create_border(outer, {R=0.28, G=0.31, B=0.34, A=1}), 16, PANEL_H - 62, PANEL_W - 32, 34, 901, "chat")
+    umg.chat_input_text = register(create_text(outer, "> _"), 26, PANEL_H - 55, PANEL_W - 52, 26, 902, "chat")
+    umg.chat_hint = register(create_text(outer, "Enter: send   Esc: hide"), 20, PANEL_H - 24, PANEL_W - 40, 20, 902, "chat")
+    umg.compact_bg = register(create_border(outer, {R=0.12, G=0.14, B=0.16, A=0.82}), 0, 0, 420, 32, 900, "compact")
+    umg.compact_text = register(create_text(outer, "[AP] Starting Archipelago...  [F7]"), 12, 6, 400, 24, 902, "compact")
+    position_umg()
     if not umg_created_reported then
         umg_created_reported = true
         local vw, vh = get_viewport_size()
-        debug_log("UMG TextBlock created on " .. tostring(canvas:GetFullName()) .. " viewport=" .. tostring(vw) .. "x" .. tostring(vh))
+        debug_log("UMG form created on " .. tostring(canvas:GetFullName()) .. " viewport=" .. tostring(vw) .. "x" .. tostring(vh))
     end
-    return umg_text
+    return umg
 end
 
-local function build_display_text()
-    if not panel_visible then
-        return "[AP] " .. clean(state.status_text) .. "  [F7 / click]"
-    end
-    local lines = {}
-    lines[#lines + 1] = "Lightyear Frontier Archipelago"
-    lines[#lines + 1] = clean(state.status_text)
-    lines[#lines + 1] = ""
-    if state.login then
-        local ids = {"server", "slot", "password"}
-        for _, id in ipairs(ids) do
-            local value = fields[id]
-            if id == "password" then value = string.rep("*", #fields.password) end
-            local prefix = (active_field == id) and "> " or "  "
-            local label = id:sub(1, 1):upper() .. id:sub(2)
-            lines[#lines + 1] = prefix .. label .. ": " .. clean(value)
+local function compact_status()
+    local text = clean(state.status_text)
+    if state.status_state == "needs_connection" then return "Not Connected" end
+    return text
+end
+
+update_umg = function()
+    if not umg then return end
+    local login = state.login
+    local show_panel = panel_visible
+    -- visibility
+    for _, element in ipairs(umg.elements) do
+        local group = element.group
+        local visible = false
+        if group == "panel" then visible = show_panel
+        elseif group == "compact" then visible = not show_panel
+        elseif group == "login" then visible = show_panel and login
+        elseif group == "chat" then visible = show_panel and not login
         end
-        lines[#lines + 1] = ""
-        lines[#lines + 1] = "Click field or use Tab/Enter to connect"
-        lines[#lines + 1] = "Esc: hide panel"
+        set_widget_visible(element.widget, visible)
+    end
+    if not show_panel then
+        pcall(function() umg.compact_text:SetText(FText("[AP] " .. clean(state.status_text) .. "  [F7]")) end)
+        return
+    end
+    pcall(function() umg.status:SetText(FText("Archipelago  Status: " .. compact_status())) end)
+    if login then
+        local values = {
+            server = fields.server,
+            slot = fields.slot,
+            password = string.rep("*", #fields.password),
+        }
+        for _, id in ipairs({"server", "slot", "password"}) do
+            local value = values[id]
+            if active_field == id then value = value .. "_" end
+            pcall(function() umg.field_texts[id]:SetText(FText(clean(value))) end)
+            local color = (active_field == id) and {R=0.36, G=0.43, B=0.50, A=1} or {R=0.28, G=0.31, B=0.34, A=1}
+            pcall(function() umg.field_bgs[id]:SetBrushColor(color) end)
+        end
     else
+        local lines = {}
         local max_lines = 4
         local start_index = math.max(1, #state.messages - max_lines + 1)
-        for index = start_index, #state.messages do
-            lines[#lines + 1] = clean(state.messages[index])
-        end
-        lines[#lines + 1] = ""
-        lines[#lines + 1] = "> " .. clean(chat_input) .. "_"
-        lines[#lines + 1] = ""
-        lines[#lines + 1] = "Click or press Enter to chat   Esc: hide panel"
+        for index = start_index, #state.messages do lines[#lines + 1] = clean(state.messages[index]) end
+        pcall(function() umg.chat_text:SetText(FText(table.concat(lines, "\n"))) end)
+        pcall(function() umg.chat_input_text:SetText(FText("> " .. clean(chat_input) .. "_")) end)
     end
-    return table.concat(lines, "\n")
 end
 
 local function on_click()
     local mx, my = get_mouse_position()
     if not mx then return end
+    local r = last_panel
     if not panel_visible then
-        local r = last_panel
-        if r.w > 0 and mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + 48 then
+        if r.w > 0 and mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + 36 then
             set_panel(true)
         end
         return
     end
-    local r = last_panel
     if mx < r.x or mx > r.x + r.w or my < r.y or my > r.y + r.h then return end
     set_game_input_blocked(true)
     if state.login then
-        local offset = my - (r.y + 72)
-        if offset >= 0 and offset < 26 then active_field = "server"
-        elseif offset >= 26 and offset < 52 then active_field = "slot"
-        elseif offset >= 52 and offset < 78 then active_field = "password"
+        local field_y = my - r.y
+        if mx >= r.x + 150 and mx <= r.x + r.w - 20 then
+            if field_y >= 62 and field_y < 94 then active_field = "server"
+            elseif field_y >= 102 and field_y < 134 then active_field = "slot"
+            elseif field_y >= 142 and field_y < 174 then active_field = "password" end
         end
+        if mx >= r.x + 20 and mx <= r.x + 130 and my >= r.y + 190 and my <= r.y + 224 then
+            submit_login()
+        end
+        update_umg()
     end
 end
 
@@ -464,7 +540,7 @@ local hook_installed = false
 local hook_seen = false
 local ensure_hud_reported = false
 local function render_callback(context, size_x, size_y)
-    if umg_text and umg_text:IsValid() then return end
+    if umg then return end
     if not hook_seen then hook_seen = true; debug_log("HUD draw callback fired") end
     local hud = context and context:get() or context
     if not hud or not hud:IsValid() then return end
@@ -537,8 +613,8 @@ LoopInGameThreadWithDelay(250, function()
     install_hud_hook()
     ensure_hud()
     refresh_state()
-    local text_block = ensure_umg()
-    local ui_ready = (text_block ~= nil) or hook_seen
+    local ui = ensure_umg()
+    local ui_ready = (ui ~= nil) or hook_seen
     if state.login then
         if not login_ui_active and ui_ready then
             set_panel(true)
@@ -549,7 +625,9 @@ LoopInGameThreadWithDelay(250, function()
         if login_ui_active then set_panel(false) end
         login_ui_active = false
     end
-    position_umg()
-    if text_block then set_umg_text(build_display_text()) end
+    if ui then
+        position_umg()
+        update_umg()
+    end
 end)
 print("[LightyearAPOverlay] native HUD panel loaded\n")
