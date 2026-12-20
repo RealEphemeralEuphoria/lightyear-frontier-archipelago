@@ -351,24 +351,41 @@ local function install_hud_hook()
 end
 
 local function ensure_hud()
-    local existing = FindFirstOf("HUD")
-    if existing and existing:IsValid() then
-        if existing.bShowHUD ~= true then pcall(function() existing.bShowHUD = true end) end
-        if not ensure_hud_reported then ensure_hud_reported = true; debug_log("HUD actor present") end
-        return existing
-    end
+    local controllers = FindAllOf("FarMechPlayerController") or {}
     local pc = FindFirstOf("FarMechPlayerController")
+    for _, candidate in ipairs(controllers) do
+        if candidate and candidate:IsValid() then pc = candidate; break end
+    end
     if not pc or not pc:IsValid() then return nil end
-    local hud_class = StaticFindObject("/Script/Engine.HUD")
-    if hud_class and hud_class:IsValid() then
-        local ok, err = pcall(function() pc:ClientSetHUD(hud_class) end)
+    local hud = nil
+    local ok, result = pcall(function() return pc:GetHUD() end)
+    if ok and result and result:IsValid() then hud = result end
+    if not hud then
+        local hud_class = StaticFindObject("/Script/Engine.HUD")
+        if hud_class and hud_class:IsValid() then
+            local set_ok, set_err = pcall(function() pc:ClientSetHUD(hud_class) end)
+            ok, result = pcall(function() return pc:GetHUD() end)
+            if ok and result and result:IsValid() then hud = result end
+            if not ensure_hud_reported then
+                ensure_hud_reported = true
+                debug_log("active HUD missing; ClientSetHUD ok=" .. tostring(set_ok) .. " err=" .. tostring(set_err) .. " spawned=" .. tostring(hud ~= nil))
+            end
+        elseif not ensure_hud_reported then
+            ensure_hud_reported = true
+            debug_log("active HUD missing and HUD class not found")
+        end
+    end
+    if hud then
+        pcall(function() hud.bShowHUD = true end)
         if not ensure_hud_reported then
             ensure_hud_reported = true
-            debug_log("HUD actor missing; ClientSetHUD result=" .. tostring(ok) .. " err=" .. tostring(err))
+            debug_log("active HUD present: " .. tostring(hud:GetFullName()) .. " show=" .. tostring(hud.bShowHUD))
         end
-    elseif not ensure_hud_reported then
+        return hud
+    end
+    if not ensure_hud_reported then
         ensure_hud_reported = true
-        debug_log("HUD actor missing and HUD class not found")
+        debug_log("active player controller has no HUD actor")
     end
     return nil
 end

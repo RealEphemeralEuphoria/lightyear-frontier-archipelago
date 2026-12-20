@@ -54,8 +54,10 @@ On Windows, run `python scripts/install_client.py` instead. The installer
 creates the local Python environment, installs and enables the UE4SS mods and
 the hidden client launcher, and needs no server, slot, or save arguments.
 
-Launch Lightyear Frontier normally from Steam. The client starts automatically
-with the game. On first use, the in-game Archipelago panel opens and asks for
+Keep your existing UE4SS Steam launch option (for example
+`WINEDLLOVERRIDES="dwmapi=n,b" %command% -d3d12`); the installer does not
+change it. Launch Lightyear Frontier normally from Steam. The client starts
+automatically with the game. On first use, the in-game Archipelago panel opens and asks for
 the server, slot, and password. Press Enter to move between fields or connect;
 the connection is saved for that world and later launches connect automatically.
 
