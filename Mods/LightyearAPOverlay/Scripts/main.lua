@@ -40,6 +40,13 @@ local function clean(value)
     return (tostring(value or ""):gsub("[\t\r\n]", " "))
 end
 
+local function debug_log(message)
+    local f = io.open(base .. "hud.log", "a")
+    if not f then return end
+    pcall(function() f:write(clean(message), "\n") end)
+    f:close()
+end
+
 local function refresh_state()
     local f = io.open(state_path, "r")
     if not f then return end
@@ -314,10 +321,11 @@ local function draw(hud, sx, sy)
 end
 
 local hook_installed = false
+local hook_seen = false
 local function install_hud_hook()
     if hook_installed then return end
     local ok, pre, post = pcall(RegisterHook, "/Script/Engine.HUD:ReceiveDrawHUD", function(context, size_x, size_y)
-        if not panel_visible then return end
+        if not hook_seen then hook_seen = true; debug_log("HUD hook fired") end
         local hud = context and context:get() or nil
         if not hud or not hud:IsValid() then return end
         local ok_draw, err = pcall(function()
@@ -328,6 +336,7 @@ local function install_hud_hook()
         end)
         if not ok_draw and not draw_error_reported then
             draw_error_reported = true
+            debug_log("HUD draw error: " .. tostring(err))
             print("[LightyearAPOverlay] HUD draw error: " .. tostring(err) .. "\n")
         end
     end, function() end)

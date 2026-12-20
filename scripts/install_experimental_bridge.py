@@ -99,7 +99,8 @@ def _launch_command(root):
     script=root.resolve()/'client/sidecar_main.py'
     if sys.platform=='win32':
         return f'start "" /B "{python}" "{script}" --from-game'
-    return f'start /unix {_wine_path(python, shorten=True)} {_wine_path(script, shorten=True)} --from-game'
+    launcher=root.resolve()/'scripts/launch_sidecar.sh'
+    return _wine_path(launcher, shorten=True)
 
 def _render(source,root):
     path=str(root.resolve())

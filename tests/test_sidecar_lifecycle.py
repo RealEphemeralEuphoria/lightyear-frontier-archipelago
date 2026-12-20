@@ -96,9 +96,10 @@ class LauncherInstallTests(unittest.TestCase):
             root = pathlib.Path(tmp)
             source = ROOT / 'Mods/LightyearAPLauncher/Scripts/main.lua'
             rendered = installer._render(source, root).decode('utf8')
-            self.assertIn('--from-game', rendered)
-            self.assertIn('sidecar_main.py', rendered)
+            self.assertIn('launch_sidecar.sh', rendered)
             self.assertNotIn('__LAUNCH_COMMAND__', rendered)
+            self.assertIn('--from-game', (ROOT / 'scripts/launch_sidecar.sh').read_text())
+            self.assertIn('sidecar_main.py', (ROOT / 'scripts/launch_sidecar.sh').read_text())
 
     def test_installer_enables_launcher_mod_and_undo_removes_it(self):
         with tempfile.TemporaryDirectory(prefix='launcher-install-', dir=ROOT / 'data/runtime') as tmp:
@@ -123,7 +124,7 @@ class LauncherInstallTests(unittest.TestCase):
             script = mods / 'LightyearAPLauncher/Scripts/main.lua'
             self.assertTrue(script.is_file())
             self.assertIn('LightyearAPLauncher : 1', cfg.read_text())
-            self.assertIn('--from-game', script.read_text())
+            self.assertIn('launch_sidecar.sh', script.read_text())
             installer.undo(manifest, project)
             self.assertFalse(script.exists())
             self.assertNotIn('LightyearAPLauncher', cfg.read_text())
@@ -158,7 +159,7 @@ class LazyInstallTests(unittest.TestCase):
                          'LightyearAPRecipeBridge', 'LightyearAPResourceBridge', 'LightyearAPLauncher',
                          'LightyearAPOverlay'):
                 self.assertIn(name + ' : 1', text)
-            self.assertIn('--from-game', (mods / 'LightyearAPLauncher/Scripts/main.lua').read_text())
+            self.assertIn('launch_sidecar.sh', (mods / 'LightyearAPLauncher/Scripts/main.lua').read_text())
             self.assertIn('requests', (mods / 'LightyearAPOverlay/Scripts/main.lua').read_text())
             installer.undo(manifest, project)
             self.assertNotIn('LightyearAPLauncher', cfg.read_text())
