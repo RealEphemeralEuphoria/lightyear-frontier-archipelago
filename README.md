@@ -61,7 +61,7 @@ automatically with the game. On first use, the in-game Archipelago panel opens a
 the server, slot, and password. Press Enter to move between fields or connect;
 the connection is saved for that world and later launches connect automatically.
 
-While playing, press `F8` to open or close the chat panel, type a message and
+While playing, press `F7` to open or close the chat panel, type a message and
 press Enter to send it, and press `Escape` to hide the panel and return to the
 game. Local commands such as `/help`, `/players`, `/status`, and `/quit` work
 in the panel, and server commands start with `!`. The panel shows connection

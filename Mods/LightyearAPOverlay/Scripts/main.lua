@@ -205,6 +205,44 @@ local function set_umg_text(value)
     pcall(function() umg_text:SetText(FText(value)) end)
 end
 
+local function get_viewport_size()
+    local pc = FindFirstOf("FarMechPlayerController")
+    if pc and pc:IsValid() then
+        local lib = StaticFindObject("/Script/UMG.Default__WidgetLayoutLibrary")
+        if lib and lib:IsValid() then
+            local ok, size = pcall(function() return lib:GetViewportSize(pc) end)
+            if ok and type(size) == "table" then
+                local w = size.X or size.x
+                local h = size.Y or size.y
+                if type(w) == "number" and type(h) == "number" and w > 0 and h > 0 then return w, h end
+            end
+        end
+        local out = {}
+        local ok = pcall(function() return pc:GetViewportSize(out, out) end)
+        if ok and type(out.SizeX) == "number" and type(out.SizeY) == "number" and out.SizeX > 0 then
+            return out.SizeX, out.SizeY
+        end
+    end
+    return 2000, 1126
+end
+
+local function position_umg()
+    if not umg_slot or not umg_slot:IsValid() then return end
+    local vw, vh = get_viewport_size()
+    local width = math.min(460, math.max(320, vw - 80))
+    local height = math.min(340, math.max(220, vh - 220))
+    local x = math.max(24, vw - width - 32)
+    local y = 188
+    if y + height > vh - 28 then y = math.max(24, vh - height - 28) end
+    pcall(function()
+        umg_slot:SetPosition({X = x, Y = y})
+        umg_slot:SetSize({X = width, Y = height})
+        umg_slot:SetAutoSize(false)
+        umg_slot:SetZOrder(1000)
+    end)
+    last_panel.x, last_panel.y, last_panel.w, last_panel.h = x, y, width, height
+end
+
 local function ensure_umg()
     if umg_text and umg_text:IsValid() then return umg_text end
     local widget = FindFirstOf("Widget_HUD_C")
@@ -239,14 +277,12 @@ local function ensure_umg()
     pcall(function() created:SetText(FText("[AP] Starting Archipelago...")) end)
     pcall(function() created:SetShadowColorAndOpacity({R=0, G=0, B=0, A=1}) end)
     pcall(function() created:SetShadowOffset({X=1.5, Y=1.5}) end)
+    pcall(function() created:SetAutoWrapText(true) end)
     pcall(function()
         local slot = canvas:AddChildToCanvas(created)
         if slot and slot:IsValid() then
             umg_slot = slot
-            slot:SetPosition({X=70, Y=110})
-            slot:SetSize({X=900, Y=520})
-            slot:SetAutoSize(false)
-            slot:SetZOrder(1000)
+            position_umg()
         end
     end)
     if not umg_reported then
@@ -258,7 +294,7 @@ end
 
 local function build_display_text()
     if not panel_visible then
-        return "[AP] " .. clean(state.status_text) .. "  [F8 / click]"
+        return "[AP] " .. clean(state.status_text) .. "  [F7 / click]"
     end
     local lines = {}
     lines[#lines + 1] = "Lightyear Frontier Archipelago"
@@ -277,7 +313,7 @@ local function build_display_text()
         lines[#lines + 1] = "Click field or use Tab/Enter to connect"
         lines[#lines + 1] = "Esc: hide panel"
     else
-        local max_lines = 14
+        local max_lines = 4
         local start_index = math.max(1, #state.messages - max_lines + 1)
         for index = start_index, #state.messages do
             lines[#lines + 1] = clean(state.messages[index])
@@ -294,7 +330,8 @@ local function on_click()
     local mx, my = get_mouse_position()
     if not mx then return end
     if not panel_visible then
-        if mx >= status_bar.x and mx <= status_bar.x + status_bar.w and my >= status_bar.y and my <= status_bar.y + status_bar.h then
+        local r = last_panel
+        if r.w > 0 and mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + 48 then
             set_panel(true)
         end
         return
@@ -313,7 +350,7 @@ end
 
 local function bind_keys()
     RegisterKeyBind(Key.LEFT_MOUSE_BUTTON, on_click)
-    RegisterKeyBind(Key.F8, function()
+    RegisterKeyBind(Key.F7, function()
         if state.login and not panel_visible then set_panel(true) else set_panel(not panel_visible) end
     end)
     RegisterKeyBind(Key.ESCAPE, on_escape)
@@ -370,7 +407,7 @@ local function draw(hud, sx, sy)
         elseif state.status_state == "connecting" then status_color = warn
         elseif state.status_state == "error" or state.status_state == "validation_error" then status_color = bad end
         hud:DrawRect(bg, status_bar.x, status_bar.y, status_bar.w, status_bar.h)
-        hud:DrawText("[AP] " .. clean(state.status_text) .. "  [F8 / click]", status_color, status_bar.x + 12, status_bar.y + 7, nil, 1.0, false)
+        hud:DrawText("[AP] " .. clean(state.status_text) .. "  [F7 / click]", status_color, status_bar.x + 12, status_bar.y + 7, nil, 1.0, false)
         return
     end
 
@@ -501,6 +538,7 @@ LoopInGameThreadWithDelay(250, function()
         if login_ui_active then set_panel(false) end
         login_ui_active = false
     end
+    position_umg()
     if text_block then set_umg_text(build_display_text()) end
 end)
 print("[LightyearAPOverlay] native HUD panel loaded\n")
