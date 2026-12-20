@@ -19,6 +19,7 @@ local last_panel = {x = 0, y = 0, w = 0, h = 0}
 local status_bar = {x = 20, y = 20, w = 430, h = 30}
 local umg_owner, umg_canvas, umg_text, umg_slot = nil, nil, nil, nil
 local umg_reported = false
+local umg_created_reported = false
 
 local function get_value(param)
     if param == nil then return nil end
@@ -228,18 +229,27 @@ end
 
 local function position_umg()
     if not umg_slot or not umg_slot:IsValid() then return end
+    local width, height = 460, 340
     local vw, vh = get_viewport_size()
-    local width = math.min(460, math.max(320, vw - 80))
-    local height = math.min(340, math.max(220, vh - 220))
-    local x = math.max(24, vw - width - 32)
-    local y = 188
-    if y + height > vh - 28 then y = math.max(24, vh - height - 28) end
-    pcall(function()
-        umg_slot:SetPosition({X = x, Y = y})
+    local anchored = pcall(function()
+        umg_slot:SetAnchors({Minimum = {X = 1, Y = 0}, Maximum = {X = 1, Y = 0}})
+        umg_slot:SetAlignment({X = 1, Y = 0})
+        umg_slot:SetPosition({X = -32, Y = 188})
         umg_slot:SetSize({X = width, Y = height})
         umg_slot:SetAutoSize(false)
         umg_slot:SetZOrder(1000)
     end)
+    local x = math.max(24, vw - width - 32)
+    local y = 188
+    if not anchored then
+        if y + height > vh - 28 then y = math.max(24, vh - height - 28) end
+        pcall(function()
+            umg_slot:SetPosition({X = x, Y = y})
+            umg_slot:SetSize({X = width, Y = height})
+            umg_slot:SetAutoSize(false)
+            umg_slot:SetZOrder(1000)
+        end)
+    end
     last_panel.x, last_panel.y, last_panel.w, last_panel.h = x, y, width, height
 end
 
@@ -285,9 +295,10 @@ local function ensure_umg()
             position_umg()
         end
     end)
-    if not umg_reported then
-        umg_reported = true
-        debug_log("UMG TextBlock created on " .. tostring(canvas:GetFullName()))
+    if not umg_created_reported then
+        umg_created_reported = true
+        local vw, vh = get_viewport_size()
+        debug_log("UMG TextBlock created on " .. tostring(canvas:GetFullName()) .. " viewport=" .. tostring(vw) .. "x" .. tostring(vh))
     end
     return umg_text
 end
