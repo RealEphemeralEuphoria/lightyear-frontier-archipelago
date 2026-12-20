@@ -15,6 +15,8 @@ local last_login = false
 local last_default_server = ""
 local last_default_slot = ""
 local last_status_key = ""
+local last_panel = {x = 0, y = 0, w = 0, h = 0}
+local status_bar = {x = 20, y = 20, w = 430, h = 30}
 
 local function get_value(param)
     if param == nil then return nil end
@@ -68,6 +70,18 @@ local function set_game_input_blocked(blocked)
     if not pc or not pc:IsValid() then return end
     pcall(function() pc:SetIgnoreMoveInput(blocked) end)
     pcall(function() pc:SetIgnoreLookInput(blocked) end)
+    pcall(function() pc.bShowMouseCursor = blocked end)
+end
+
+local function get_mouse_position()
+    local pc = FindFirstOf("FarMechPlayerController")
+    if not pc or not pc:IsValid() then return nil, nil end
+    local out = {}
+    local ok = pcall(function() return pc:GetMousePosition(out, out) end)
+    if not ok then return nil, nil end
+    local x, y = out.LocationX, out.LocationY
+    if type(x) == "number" and type(y) == "number" then return x, y end
+    return nil, nil
 end
 
 local function write_request(kind, a, b, c)
@@ -177,7 +191,29 @@ local function bind_char(key, plain, shifted)
     end
 end
 
+local function on_click()
+    local mx, my = get_mouse_position()
+    if not mx then return end
+    if not panel_visible then
+        if mx >= status_bar.x and mx <= status_bar.x + status_bar.w and my >= status_bar.y and my <= status_bar.y + status_bar.h then
+            set_panel(true)
+        end
+        return
+    end
+    local r = last_panel
+    if mx < r.x or mx > r.x + r.w or my < r.y or my > r.y + r.h then return end
+    set_game_input_blocked(true)
+    if state.login then
+        local offset = my - (r.y + 72)
+        if offset >= 0 and offset < 26 then active_field = "server"
+        elseif offset >= 26 and offset < 52 then active_field = "slot"
+        elseif offset >= 52 and offset < 78 then active_field = "password"
+        end
+    end
+end
+
 local function bind_keys()
+    RegisterKeyBind(Key.LEFT_MOUSE_BUTTON, on_click)
     RegisterKeyBind(Key.F8, function()
         if state.login and not panel_visible then set_panel(true) else set_panel(not panel_visible) end
     end)
@@ -208,11 +244,17 @@ local function bind_keys()
     bind_char(Key.OEM_SEVEN, "'", "\"")
 end
 
-local function draw(hud, sx, sy)
+local function panel_geometry(sx, sy)
     local panel_w = math.min(620, math.max(360, sx - 80))
     local panel_h = math.min(420, math.max(260, sy - 160))
     local x = math.max(24, sx - panel_w - 36)
     local y = math.max(24, 48)
+    return x, y, panel_w, panel_h
+end
+
+local function draw(hud, sx, sy)
+    local x, y, panel_w, panel_h = panel_geometry(sx, sy)
+    last_panel.x, last_panel.y, last_panel.w, last_panel.h = x, y, panel_w, panel_h
     local line_h = 20
     local bg = {R=0.05, G=0.07, B=0.10, A=0.88}
     local header = {R=0.11, G=0.14, B=0.19, A=0.96}
@@ -228,8 +270,8 @@ local function draw(hud, sx, sy)
         if state.status_state == "connected" then status_color = good
         elseif state.status_state == "connecting" then status_color = warn
         elseif state.status_state == "error" or state.status_state == "validation_error" then status_color = bad end
-        hud:DrawRect(bg, 20, 20, 430, 30)
-        hud:DrawText("[AP] " .. clean(state.status_text) .. "  [F8]", status_color, 32, 27, nil, 1.0, false)
+        hud:DrawRect(bg, status_bar.x, status_bar.y, status_bar.w, status_bar.h)
+        hud:DrawText("[AP] " .. clean(state.status_text) .. "  [F8 / click]", status_color, status_bar.x + 12, status_bar.y + 7, nil, 1.0, false)
         return
     end
 
@@ -255,7 +297,7 @@ local function draw(hud, sx, sy)
             hud:DrawText(prefix .. field.label .. ": " .. clean(field.value), white, x + 18, cursor_y, nil, 1.0, false)
             cursor_y = cursor_y + 26
         end
-        hud:DrawText("Tab/Enter: next or connect   Esc: hide panel", muted, x + 18, cursor_y + 4, nil, 0.95, false)
+        hud:DrawText("Click field or Tab/Enter to connect   Esc: hide panel", muted, x + 18, cursor_y + 4, nil, 0.95, false)
         cursor_y = cursor_y + 34
     else
         local max_lines = math.floor((panel_h - 132) / line_h)
@@ -267,7 +309,7 @@ local function draw(hud, sx, sy)
         local input_y = y + panel_h - 42
         hud:DrawRect(header, x + 12, input_y - 6, panel_w - 24, 30)
         hud:DrawText("> " .. clean(chat_input) .. "_", white, x + 20, input_y, nil, 1.0, false)
-        hud:DrawText("Enter: send   Esc: hide panel", muted, x + panel_w - 210, input_y - 26, nil, 0.85, false)
+        hud:DrawText("Click or Enter to chat   Esc: hide panel", muted, x + panel_w - 230, input_y - 26, nil, 0.85, false)
     end
 end
 
