@@ -111,7 +111,6 @@ def build_controller(runtime=RUNTIME, log_path=LOG_PATH):
         settings_store=WorldSettingsStore(pathlib.Path(runtime) / 'world-connections.json'),
         identity=lambda: query_world(pathlib.Path(runtime) / 'identity'),
         save_paths=find_saves,
-        emit=lambda event: write_log(log_path, _event_line(event)),
     )
 
 

@@ -26,7 +26,9 @@ def _linux_process_names() -> list[str]:
         if not cmdline:
             continue
         argv0 = cmdline.split(b'\0', 1)[0].decode('utf8', 'ignore')
-        names.append(os.path.basename(argv0).lower())
+        name = argv0.replace('\\', '/').rsplit('/', 1)[-1]
+        if name:
+            names.append(name.lower())
     return names
 
 

@@ -322,33 +322,62 @@ end
 
 local hook_installed = false
 local hook_seen = false
+local ensure_hud_reported = false
+local function render_callback(context, size_x, size_y)
+    if not hook_seen then hook_seen = true; debug_log("HUD draw callback fired") end
+    local hud = context and context:get() or context
+    if not hud or not hud:IsValid() then return end
+    local ok_draw, err = pcall(function()
+        local sx = as_number(size_x)
+        local sy = as_number(size_y)
+        if sx <= 0 or sy <= 0 then return end
+        draw(hud, sx, sy)
+    end)
+    if not ok_draw and not draw_error_reported then
+        draw_error_reported = true
+        debug_log("HUD draw error: " .. tostring(err))
+        print("[LightyearAPOverlay] HUD draw error: " .. tostring(err) .. "\n")
+    end
+end
+
 local function install_hud_hook()
     if hook_installed then return end
-    local ok, pre, post = pcall(RegisterHook, "/Script/Engine.HUD:ReceiveDrawHUD", function(context, size_x, size_y)
-        if not hook_seen then hook_seen = true; debug_log("HUD hook fired") end
-        local hud = context and context:get() or nil
-        if not hud or not hud:IsValid() then return end
-        local ok_draw, err = pcall(function()
-            local sx = as_number(size_x)
-            local sy = as_number(size_y)
-            if sx <= 0 or sy <= 0 then return end
-            draw(hud, sx, sy)
-        end)
-        if not ok_draw and not draw_error_reported then
-            draw_error_reported = true
-            debug_log("HUD draw error: " .. tostring(err))
-            print("[LightyearAPOverlay] HUD draw error: " .. tostring(err) .. "\n")
-        end
-    end, function() end)
+    local ok, pre, post = pcall(RegisterHook, "/Script/Engine.HUD:ReceiveDrawHUD", render_callback, function() end)
+    local custom_ok = pcall(RegisterCustomEvent, "ReceiveDrawHUD", render_callback)
+    if custom_ok then debug_log("custom ReceiveDrawHUD event registered") end
     if ok and pre ~= nil and post ~= nil then
         hook_installed = true
     end
+end
+
+local function ensure_hud()
+    local existing = FindFirstOf("HUD")
+    if existing and existing:IsValid() then
+        if existing.bShowHUD ~= true then pcall(function() existing.bShowHUD = true end) end
+        if not ensure_hud_reported then ensure_hud_reported = true; debug_log("HUD actor present") end
+        return existing
+    end
+    local pc = FindFirstOf("FarMechPlayerController")
+    if not pc or not pc:IsValid() then return nil end
+    local hud_class = StaticFindObject("/Script/Engine.HUD")
+    if hud_class and hud_class:IsValid() then
+        local ok, err = pcall(function() pc:ClientSetHUD(hud_class) end)
+        if not ensure_hud_reported then
+            ensure_hud_reported = true
+            debug_log("HUD actor missing; ClientSetHUD result=" .. tostring(ok) .. " err=" .. tostring(err))
+        end
+    elseif not ensure_hud_reported then
+        ensure_hud_reported = true
+        debug_log("HUD actor missing and HUD class not found")
+    end
+    return nil
 end
 
 bind_keys()
 install_hud_hook()
 LoopInGameThreadWithDelay(250, function()
     install_hud_hook()
+    ensure_hud()
     refresh_state()
     if state.login and not last_login then
         set_panel(true)
