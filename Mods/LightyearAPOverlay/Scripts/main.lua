@@ -12,6 +12,7 @@ local fields = {server = "", slot = "", password = ""}
 local request_counter = 0
 local draw_error_reported = false
 local login_ui_active = false
+local paused_by_panel = false
 local last_world_id = nil
 local last_status_key = ""
 local last_panel = {x = 0, y = 0, w = 0, h = 0}
@@ -145,7 +146,10 @@ end
 local function set_panel(visible)
     panel_visible = visible
     set_game_input_blocked(visible)
-    set_game_paused(visible)
+    if not visible and paused_by_panel then
+        set_game_paused(false)
+        paused_by_panel = false
+    end
     if visible then
         refresh_state()
         if state.login then active_field = (fields.server == "" and "server") or (fields.slot == "" and "slot") or "server" end
@@ -228,6 +232,8 @@ local function on_escape()
     else
         refresh_state()
         set_panel(true)
+        paused_by_panel = true
+        set_game_paused(true)
         update_umg()
     end
 end
