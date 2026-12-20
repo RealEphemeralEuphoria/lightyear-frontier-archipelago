@@ -32,7 +32,7 @@ Give `dist/lightyear_frontier.apworld` to the person generating the multiworld,
 or upload it to your tracker. The game is listed as **Lightyear Frontier
 Prototype**. Use the matching YAML when generating the seed.
 
-Start with [Lightyear-Curated.yaml](examples/Lightyear-Curated.yaml) for 134
+Start with [kirin-lightyear.yaml](examples/kirin-lightyear.yaml) for 134
 checks: one objective per quest, milestone checks, first deliveries, and 20
 artifacts. The comments explain how to add more discoveries, artifacts,
 deliveries, or quest objectives. Change `name` to your slot name before
@@ -43,40 +43,40 @@ quest objective when regenerating an older configuration, set
 
 ## Connect your game
 
-1. Create a new world, save before making any deliveries, and close the game.
-   Find its `World_N.sav` in the save folder above.
-2. With the Archipelago server running, install the scripts that connect the
-   game to Archipelago. Replace the server, slot, and save path with yours:
+Create a new world and save once before making deliveries. Close the game, then
+run the one-time installer:
 
-   ```sh
-   ./lightyear setup \
-     --server ws://HOST:38281 --slot SLOT --save /path/to/World_N.sav
-   ```
+```sh
+./lightyear install
+```
 
-   If the server has a password, set `AP_PASSWORD` in your environment first.
-   Keep the undo manifest path printed by the command.
-3. Launch Lightyear Frontier with UE4SS enabled and load the same world. Then
-   start the client, using the same server, slot, and save path:
+On Windows, run `python scripts/install_client.py` instead. The installer
+creates the local Python environment, installs and enables the UE4SS mods and
+the hidden client launcher, and needs no server, slot, or save arguments.
 
-   ```sh
-   ./lightyear connect \
-     --server ws://HOST:38281 --slot SLOT --save /path/to/World_N.sav
-   ```
+Launch Lightyear Frontier normally from Steam. The client starts automatically
+with the game. On first use, the in-game Archipelago panel opens and asks for
+the server, slot, and password. Press Enter to move between fields or connect;
+the connection is saved for that world and later launches connect automatically.
 
-Keep the client running while you play. It requests a save after receiving an
-unlock and every 30 seconds to send checks that rely on saved state. Set
-`--checkpoint-seconds 0` to turn off periodic saves, or use `--manual-save` to
-turn off all client-requested saves.
+While playing, press `F8` to open or close the chat panel, type a message and
+press Enter to send it, and press `Escape` to hide the panel and return to the
+game. Local commands such as `/help`, `/players`, `/status`, and `/quit` work
+in the panel, and server commands start with `!`. The panel shows connection
+status, chat, and item, hint, and goal messages. It uses the Unreal HUD inside
+the game; no terminal or external overlay is needed.
 
-The first `setup` or `connect` run creates a local Python environment and
-downloads the client dependency. If your system cannot create the environment,
-install your distribution's Python venv package and try again.
+The client requests a save after receiving an unlock and periodically to send
+checks that rely on saved state. The client exits when the game closes.
+
+Developer diagnostics remain available through `./lightyear setup` and
+`./lightyear connect`; they are not required for normal play.
 
 ## Uninstall
 
 To remove this integration, close the game and use the manifest path printed
-during setup. This restores the scripts and mod settings that setup changed;
-it does not uninstall UE4SS.
+during install. This restores the scripts and mod settings that install
+changed; it does not uninstall UE4SS.
 
 ```sh
 ./lightyear uninstall --undo /path/to/manifest.json

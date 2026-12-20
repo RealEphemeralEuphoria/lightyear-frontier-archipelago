@@ -8,11 +8,12 @@ if (($#)); then shift; fi
 
 case "$command_name" in
   build) script=scripts/package_world.py ;;
-  setup) script=scripts/prepare_playtest.py ;;
-  connect) script=client/run_experimental.py ;;
-  uninstall) script=scripts/install_experimental_bridge.py ;;
+  install) script=scripts/install_client.py ;;
+  setup|connect) script=dev-$command_name ;;
+  uninstall) script=scripts/install_client.py ;;
   help|-h|--help)
-    printf 'Usage: ./lightyear {build|setup|connect|uninstall} [options]\n'
+    printf 'Usage: ./lightyear {build|install|uninstall} [options]\n'
+    printf 'Developer diagnostics: ./lightyear setup|connect [options]\n'
     exit 0 ;;
   *) printf 'Unknown command: %s\nRun ./lightyear --help for usage.\n' "$command_name" >&2; exit 2 ;;
 esac
@@ -21,7 +22,12 @@ if ! command -v python3 >/dev/null 2>&1; then
   printf 'Python 3 is required. Install it with your package manager and try again.\n' >&2
   exit 1
 fi
-if [[ "$command_name" == build ]]; then
+if [[ "$command_name" == setup ]]; then script=scripts/prepare_playtest.py; fi
+if [[ "$command_name" == connect ]]; then script=client/run_experimental.py; fi
+if [[ "$command_name" == dev-setup || "$command_name" == dev-connect ]]; then
+  printf 'Unknown command: %s\nRun ./lightyear --help for usage.\n' "$command_name" >&2; exit 2
+fi
+if [[ "$command_name" == build || "$command_name" == install || "$command_name" == uninstall ]]; then
   exec python3 "$script" "$@"
 fi
 if [[ ! -x .venv/bin/python ]]; then

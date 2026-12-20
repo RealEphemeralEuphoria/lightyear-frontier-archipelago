@@ -24,6 +24,6 @@ def main():
     options=infer_options(ROOT,manual_save=args.manual_save)
     manifest=install(args.game_root,ROOT,options)
     print('Bridge installed. Undo manifest:',manifest,flush=True)
-    print('Launch the same world, then run client/run_experimental.py with the same server, slot, and save.',flush=True)
+    print('Launch the same world, then run ./lightyear connect with the same server, slot, and save, or use ./lightyear install for the normal in-game client flow.',flush=True)
 
 if __name__=='__main__':main()

@@ -1,31 +1,36 @@
--- Staged experiment: generalized version of the tested Crusher-only hook.
--- It is not installed, and must not be used for a real multiworld.
+-- World-bound construct gate. Reloads gate.tsv without restarting the game.
 local base = "Z:\\home\\ellise\\workspace\\lightyear-archipelago\\data\\runtime\\construct-bridge\\"
 local config, request, response = base.."gate.tsv", base.."grant.request", base.."grant.response"
-local file = io.open(config, "r")
-if not file then print("[ConstructBridge] No configuration; inactive\n"); return end
-local gated, sink, count, bound_world = {}, nil, 0, nil
-for line in file:lines() do
-    local kind, name = line:match("^([a-z]+)\t([^\t\r\n]+)$")
-    if kind == "world" and not bound_world then bound_world = name
-    elseif kind == "sink" and name:match("^[%w_]+$") and not sink then sink = name
-    elseif kind == "unlock" and name:match("^[%w_]+$") and not gated[name:lower()] then gated[name:lower()] = true; count = count + 1
-    else file:close(); print("[ConstructBridge] Invalid configuration; inactive\n"); return end
-end
-file:close()
-if not bound_world or not sink or count == 0 or gated[sink:lower()] then
-    print("[ConstructBridge] Invalid gate or sink; inactive\n"); return
-end
+local bound_world, sink, gated, gated_count = nil, nil, {}, 0
 local ready, granting = false, false
+
+local function load_config()
+    local file = io.open(config, "r")
+    if not file then return false end
+    local new_world, new_sink, new_gated, count = nil, nil, {}, 0
+    for line in file:lines() do
+        local kind, name = line:match("^([a-z]+)\t([^\t\r\n]+)$")
+        if kind == "world" and not new_world then new_world = name
+        elseif kind == "sink" and name:match("^[%w_]+$") and not new_sink then new_sink = name
+        elseif kind == "unlock" and name:match("^[%w_]+$") and not new_gated[name:lower()] then new_gated[name:lower()] = true; count = count + 1
+        else file:close(); return false end
+    end
+    file:close()
+    if not new_world or not new_sink or count == 0 or new_gated[new_sink:lower()] then return false end
+    bound_world, sink, gated, gated_count = new_world, new_sink, new_gated, count
+    return true
+end
+
 local function install()
     if ready then return end
     local ok, pre, post = pcall(RegisterHook, "/Script/FarMech.FarMechGameStateBase:Server_UnlockConstruct", function(context, param)
         local success, err = pcall(function()
-            local state=context:get()
+            if not bound_world then return end
+            local state = context:get()
             if not state or not state:IsValid() then return end
-            local world=state.WorldId
-            if type(world)~="string" then world=world:ToString() end
-            if world~=bound_world then return end
+            local world = state.WorldId
+            if type(world) ~= "string" then world = world:ToString() end
+            if world ~= bound_world then return end
             local name = param:get():ToString()
             if gated[name:lower()] and not granting then param:set(FName(sink)) end
         end)
@@ -33,14 +38,17 @@ local function install()
     end, function() end)
     if ok and pre ~= nil and post ~= nil then ready = true end
 end
+
 local function reply(nonce, world, index, status)
     local temporary = response..".tmp"
     local f = io.open(temporary, "w"); if not f then return end
     f:write(nonce, "\t", world, "\t", index, "\t", status, "\n"); f:close()
     os.remove(response); os.rename(temporary, response)
 end
+
 local function poll()
-    install(); if not ready then return end
+    load_config()
+    install(); if not ready or not bound_world then return end
     local f = io.open(request, "r"); if not f then return end
     local line = f:read("*l"); f:close()
     if not line then return end
@@ -67,6 +75,8 @@ local function poll()
     reply(nonce, world, index, called and "invoked" or "call_failed")
     if not called then print("[ConstructBridge] Grant failed: "..tostring(err).."\n") end
 end
+
+load_config()
 install()
 LoopInGameThreadWithDelay(500, poll)
 print("[ConstructBridge] Experimental gate loaded\n")

@@ -1,0 +1,310 @@
+-- Native in-game Archipelago connection/chat panel rendered by the Unreal HUD.
+-- Reads state from the local sidecar mailbox and writes UI requests as files.
+local base = "Z:\\home\\ellise\\workspace\\lightyear-archipelago\\data\\runtime\\ui\\"
+local state_path = base .. "state.txt"
+local request_dir = base .. "requests\\"
+
+local state = {status_state = "", status_text = "Starting Archipelago...", login = false, default_server = "", default_slot = "", messages = {}}
+local panel_visible = false
+local chat_input = ""
+local active_field = "server"
+local fields = {server = "", slot = "", password = ""}
+local request_counter = 0
+local draw_error_reported = false
+local last_login = false
+local last_default_server = ""
+local last_default_slot = ""
+local last_status_key = ""
+
+local function get_value(param)
+    if param == nil then return nil end
+    local t = type(param)
+    if t == "number" or t == "string" or t == "boolean" then return param end
+    local ok, value = pcall(function() return param:get() end)
+    if not ok then return nil end
+    if type(value) == "number" or type(value) == "string" or type(value) == "boolean" then return value end
+    local ok2, text = pcall(function() return value:ToString() end)
+    if ok2 and type(text) == "string" then return text end
+    return nil
+end
+
+local function as_number(param)
+    local value = get_value(param)
+    if type(value) == "number" then return value end
+    return tonumber(value) or 0
+end
+
+local function clean(value)
+    return (tostring(value or ""):gsub("[\t\r\n]", " "))
+end
+
+local function refresh_state()
+    local f = io.open(state_path, "r")
+    if not f then return end
+    local next_state = {status_state = "", status_text = "", login = false, default_server = "", default_slot = "", messages = {}}
+    local ok = pcall(function()
+        for line in f:lines() do
+            local key, value = line:match("^([^\t]+)\t(.*)$")
+            if key == "status_state" then next_state.status_state = value
+            elseif key == "status_text" then next_state.status_text = value
+            elseif key == "login" then next_state.login = (value == "1")
+            elseif key == "default_server" then next_state.default_server = value
+            elseif key == "default_slot" then next_state.default_slot = value
+            elseif key == "message" then next_state.messages[#next_state.messages + 1] = value
+            end
+        end
+    end)
+    f:close()
+    if not ok then return end
+    state = next_state
+    if fields.server == "" and state.default_server ~= "" then fields.server = state.default_server end
+    if fields.slot == "" and state.default_slot ~= "" then fields.slot = state.default_slot end
+    last_default_server = state.default_server
+    last_default_slot = state.default_slot
+end
+
+local function set_game_input_blocked(blocked)
+    local pc = FindFirstOf("FarMechPlayerController")
+    if not pc or not pc:IsValid() then return end
+    pcall(function() pc:SetIgnoreMoveInput(blocked) end)
+    pcall(function() pc:SetIgnoreLookInput(blocked) end)
+end
+
+local function write_request(kind, a, b, c)
+    request_counter = request_counter + 1
+    local nonce = tostring(os.time()) .. "_" .. tostring(request_counter)
+    local temp = request_dir .. "request-" .. nonce .. ".tmp"
+    local target = request_dir .. "request-" .. nonce .. ".txt"
+    local f = io.open(temp, "w")
+    if not f then return false end
+    if kind == "connect" then
+        f:write("connect\t", clean(a), "\t", clean(b), "\t", clean(c), "\n")
+    elseif kind == "say" then
+        f:write("say\t", clean(a), "\n")
+    end
+    f:close()
+    if not os.rename(temp, target) then
+        os.remove(temp)
+        return false
+    end
+    return true
+end
+
+local function set_panel(visible)
+    panel_visible = visible
+    set_game_input_blocked(visible)
+    if visible then
+        refresh_state()
+        if state.login then active_field = (fields.server == "" and "server") or (fields.slot == "" and "slot") or "server" end
+    end
+end
+
+local function submit_login()
+    if fields.server == "" or fields.slot == "" then
+        state.status_text = "Server and slot are required."
+        return
+    end
+    if write_request("connect", fields.server, fields.slot, fields.password) then
+        state.status_text = "Connecting..."
+        fields.password = ""
+        active_field = "server"
+    else
+        state.status_text = "Sidecar mailbox is not ready."
+    end
+end
+
+local function submit_chat()
+    if chat_input == "" then return end
+    if write_request("say", chat_input) then chat_input = "" end
+end
+
+local function append_text(text)
+    if not panel_visible then return end
+    if state.login then
+        if active_field == "server" or active_field == "slot" then
+            if #fields[active_field] < 120 then fields[active_field] = fields[active_field] .. text end
+        elseif active_field == "password" then
+            if #fields.password < 120 then fields.password = fields.password .. text end
+        end
+    else
+        if #chat_input < 240 then chat_input = chat_input .. text end
+    end
+end
+
+local function backspace()
+    if not panel_visible then return end
+    local function trim(value)
+        if #value == 0 then return value end
+        return value:sub(1, -2)
+    end
+    if state.login then
+        fields[active_field] = trim(fields[active_field])
+    else
+        chat_input = trim(chat_input)
+    end
+end
+
+local function cycle_field()
+    if not state.login then return end
+    if active_field == "server" then active_field = "slot"
+    elseif active_field == "slot" then active_field = "password"
+    else active_field = "server" end
+end
+
+local function on_return()
+    if not panel_visible then return end
+    if state.login then
+        if fields.server ~= "" and fields.slot ~= "" and (active_field == "password" or active_field == "slot") then
+            submit_login()
+        else
+            cycle_field()
+        end
+    else
+        submit_chat()
+    end
+end
+
+local function on_escape()
+    if panel_visible then
+        set_panel(false)
+    end
+end
+
+local function bind_char(key, plain, shifted)
+    RegisterKeyBind(key, function() append_text(plain) end)
+    if shifted then
+        RegisterKeyBind(key, {ModifierKey.SHIFT}, function() append_text(shifted) end)
+    end
+end
+
+local function bind_keys()
+    RegisterKeyBind(Key.F8, function()
+        if state.login and not panel_visible then set_panel(true) else set_panel(not panel_visible) end
+    end)
+    RegisterKeyBind(Key.ESCAPE, on_escape)
+    RegisterKeyBind(Key.RETURN, on_return)
+    RegisterKeyBind(Key.TAB, cycle_field)
+    RegisterKeyBind(Key.BACKSPACE, backspace)
+    RegisterKeyBind(Key.SPACE, function() append_text(" ") end)
+    local letters = {"A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"}
+    for _, letter in ipairs(letters) do
+        bind_char(Key[letter], letter:lower(), letter)
+    end
+    local digits = {"ZERO","ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE"}
+    local shifted_digits = {"", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")"}
+    for index, name in ipairs(digits) do
+        bind_char(Key[name], tostring(index - 1), shifted_digits[index])
+    end
+    bind_char(Key.OEM_PERIOD, ".", ">")
+    bind_char(Key.OEM_COMMA, ",", "<")
+    bind_char(Key.OEM_MINUS, "-", "_")
+    bind_char(Key.OEM_PLUS, "=", "+")
+    bind_char(Key.OEM_ONE, ";", ":")
+    bind_char(Key.OEM_TWO, "/", "?")
+    bind_char(Key.OEM_THREE, "`", "~")
+    bind_char(Key.OEM_FOUR, "[", "{")
+    bind_char(Key.OEM_FIVE, "\\", "|")
+    bind_char(Key.OEM_SIX, "]", "}")
+    bind_char(Key.OEM_SEVEN, "'", "\"")
+end
+
+local function draw(hud, sx, sy)
+    local panel_w = math.min(620, math.max(360, sx - 80))
+    local panel_h = math.min(420, math.max(260, sy - 160))
+    local x = math.max(24, sx - panel_w - 36)
+    local y = math.max(24, 48)
+    local line_h = 20
+    local bg = {R=0.05, G=0.07, B=0.10, A=0.88}
+    local header = {R=0.11, G=0.14, B=0.19, A=0.96}
+    local accent = {R=0.17, G=0.42, B=0.70, A=1.0}
+    local white = {R=0.90, G=0.94, B=0.98, A=1.0}
+    local muted = {R=0.58, G=0.66, B=0.75, A=1.0}
+    local good = {R=0.42, G=0.85, B=0.52, A=1.0}
+    local warn = {R=0.92, G=0.72, B=0.25, A=1.0}
+    local bad = {R=0.95, G=0.43, B=0.43, A=1.0}
+
+    if not panel_visible then
+        local status_color = muted
+        if state.status_state == "connected" then status_color = good
+        elseif state.status_state == "connecting" then status_color = warn
+        elseif state.status_state == "error" or state.status_state == "validation_error" then status_color = bad end
+        hud:DrawRect(bg, 20, 20, 430, 30)
+        hud:DrawText("[AP] " .. clean(state.status_text) .. "  [F8]", status_color, 32, 27, nil, 1.0, false)
+        return
+    end
+
+    hud:DrawRect(bg, x, y, panel_w, panel_h)
+    hud:DrawRect(header, x, y, panel_w, 34)
+    hud:DrawRect(accent, x, y, 4, panel_h)
+    hud:DrawText("Lightyear Frontier Archipelago", white, x + 16, y + 9, nil, 1.05, false)
+    local status_color = muted
+    if state.status_state == "connected" then status_color = good
+    elseif state.status_state == "connecting" then status_color = warn
+    elseif state.status_state == "error" or state.status_state == "validation_error" then status_color = bad end
+    hud:DrawText(clean(state.status_text), status_color, x + 16, y + 46, nil, 1.0, false)
+
+    local cursor_y = y + 72
+    if state.login then
+        local labels = {
+            {id = "server", label = "Server", value = fields.server},
+            {id = "slot", label = "Slot", value = fields.slot},
+            {id = "password", label = "Password", value = string.rep("*", #fields.password)},
+        }
+        for _, field in ipairs(labels) do
+            local prefix = (active_field == field.id) and "> " or "  "
+            hud:DrawText(prefix .. field.label .. ": " .. clean(field.value), white, x + 18, cursor_y, nil, 1.0, false)
+            cursor_y = cursor_y + 26
+        end
+        hud:DrawText("Tab/Enter: next or connect   Esc: hide panel", muted, x + 18, cursor_y + 4, nil, 0.95, false)
+        cursor_y = cursor_y + 34
+    else
+        local max_lines = math.floor((panel_h - 132) / line_h)
+        local start_index = math.max(1, #state.messages - max_lines + 1)
+        for index = start_index, #state.messages do
+            hud:DrawText(clean(state.messages[index]), white, x + 18, cursor_y, nil, 0.95, false)
+            cursor_y = cursor_y + line_h
+        end
+        local input_y = y + panel_h - 42
+        hud:DrawRect(header, x + 12, input_y - 6, panel_w - 24, 30)
+        hud:DrawText("> " .. clean(chat_input) .. "_", white, x + 20, input_y, nil, 1.0, false)
+        hud:DrawText("Enter: send   Esc: hide panel", muted, x + panel_w - 210, input_y - 26, nil, 0.85, false)
+    end
+end
+
+local hook_installed = false
+local function install_hud_hook()
+    if hook_installed then return end
+    local ok, pre, post = pcall(RegisterHook, "/Script/Engine.HUD:ReceiveDrawHUD", function(context, size_x, size_y)
+        if not panel_visible then return end
+        local hud = context and context:get() or nil
+        if not hud or not hud:IsValid() then return end
+        local ok_draw, err = pcall(function()
+            local sx = as_number(size_x)
+            local sy = as_number(size_y)
+            if sx <= 0 or sy <= 0 then return end
+            draw(hud, sx, sy)
+        end)
+        if not ok_draw and not draw_error_reported then
+            draw_error_reported = true
+            print("[LightyearAPOverlay] HUD draw error: " .. tostring(err) .. "\n")
+        end
+    end, function() end)
+    if ok and pre ~= nil and post ~= nil then
+        hook_installed = true
+    end
+end
+
+bind_keys()
+install_hud_hook()
+LoopInGameThreadWithDelay(250, function()
+    install_hud_hook()
+    refresh_state()
+    if state.login and not last_login then
+        set_panel(true)
+        active_field = "server"
+    elseif last_login and not state.login then
+        set_panel(false)
+    end
+    last_login = state.login
+end)
+print("[LightyearAPOverlay] native HUD panel loaded\n")

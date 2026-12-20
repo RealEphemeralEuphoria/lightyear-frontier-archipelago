@@ -9,9 +9,6 @@ local function read(path)
  local f=io.open(path,'r');if not f then return nil end
  local v=f:read('*l');f:close();return v
 end
-local config=read(base..'gate.tsv')
-local bound=config and config:match('^world\t([^\t\r\n]+)$')
-if not bound then print('[ResourceBridge] missing or invalid gate\n');return end
 local amounts={Wood=10,Stone=10,CopperOre=5,TinOre=5,Clay=5,PlantFiber=10,Wheat=5,PlantOil=5,CopperWire=3}
 local function reply(nonce,world,index,status)
  local f=io.open(base..'grant.response.tmp','w');if not f then return end
@@ -19,6 +16,9 @@ local function reply(nonce,world,index,status)
  os.remove(base..'grant.response');os.rename(base..'grant.response.tmp',base..'grant.response')
 end
 local function poll()
+ local config=read(base..'gate.tsv')
+ local bound=config and config:match('^world\t([^\t\r\n]+)$')
+ if not bound then return end
  local line=read(base..'grant.request');if not line then return end
  local nonce,world,index,tag,item,quantity=line:match('^([a-f0-9]+)\t([^\t\r\n]+)\t(%d+)\t([a-f0-9]+)\t([%w_]+)\t(%d+)$')
  local total=tonumber(quantity)
