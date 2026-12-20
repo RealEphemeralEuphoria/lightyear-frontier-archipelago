@@ -11,12 +11,14 @@ local active_field = "server"
 local fields = {server = "", slot = "", password = ""}
 local request_counter = 0
 local draw_error_reported = false
-local last_login = false
+local login_ui_active = false
 local last_default_server = ""
 local last_default_slot = ""
 local last_status_key = ""
 local last_panel = {x = 0, y = 0, w = 0, h = 0}
 local status_bar = {x = 20, y = 20, w = 430, h = 30}
+local umg_owner, umg_canvas, umg_text, umg_slot = nil, nil, nil, nil
+local umg_reported = false
 
 local function get_value(param)
     if param == nil then return nil end
@@ -198,6 +200,96 @@ local function bind_char(key, plain, shifted)
     end
 end
 
+local function set_umg_text(value)
+    if not umg_text or not umg_text:IsValid() then return end
+    pcall(function() umg_text:SetText(FText(value)) end)
+end
+
+local function ensure_umg()
+    if umg_text and umg_text:IsValid() then return umg_text end
+    local widget = FindFirstOf("Widget_HUD_C")
+    if not widget or not widget:IsValid() then
+        if not umg_reported then umg_reported = true; debug_log("Widget_HUD_C instance not found") end
+        return nil
+    end
+    umg_owner = widget
+    local canvas = nil
+    for _, candidate in ipairs({widget.Parent_Canvas, widget.SharedMainCanvas, widget.Common_Canvas, widget.Mech_Canvas, widget.SharedUncurvedCanvas, widget.Pilot_Canvas, widget.PilotMainCanvas}) do
+        if candidate and candidate:IsValid() then canvas = candidate; break end
+    end
+    if not canvas then
+        if not umg_reported then umg_reported = true; debug_log("Widget_HUD_C has no usable canvas property") end
+        return nil
+    end
+    umg_canvas = canvas
+    local text_class = StaticFindObject("/Script/UMG.TextBlock")
+    if not text_class or not text_class:IsValid() then
+        if not umg_reported then umg_reported = true; debug_log("TextBlock class not found") end
+        return nil
+    end
+    local outer = widget.WidgetTree or widget
+    local ok, created = pcall(function()
+        return StaticConstructObject(text_class, outer, 0, 0, 0, nil, false, false, nil)
+    end)
+    if not ok or not created or not created:IsValid() then
+        if not umg_reported then umg_reported = true; debug_log("TextBlock creation failed: " .. tostring(created)) end
+        return nil
+    end
+    umg_text = created
+    pcall(function() created:SetText(FText("[AP] Starting Archipelago...")) end)
+    pcall(function() created:SetShadowColorAndOpacity({R=0, G=0, B=0, A=1}) end)
+    pcall(function() created:SetShadowOffset({X=1.5, Y=1.5}) end)
+    pcall(function()
+        local slot = canvas:AddChildToCanvas(created)
+        if slot and slot:IsValid() then
+            umg_slot = slot
+            slot:SetPosition({X=70, Y=110})
+            slot:SetSize({X=900, Y=520})
+            slot:SetAutoSize(false)
+            slot:SetZOrder(1000)
+        end
+    end)
+    if not umg_reported then
+        umg_reported = true
+        debug_log("UMG TextBlock created on " .. tostring(canvas:GetFullName()))
+    end
+    return umg_text
+end
+
+local function build_display_text()
+    if not panel_visible then
+        return "[AP] " .. clean(state.status_text) .. "  [F8 / click]"
+    end
+    local lines = {}
+    lines[#lines + 1] = "Lightyear Frontier Archipelago"
+    lines[#lines + 1] = clean(state.status_text)
+    lines[#lines + 1] = ""
+    if state.login then
+        local ids = {"server", "slot", "password"}
+        for _, id in ipairs(ids) do
+            local value = fields[id]
+            if id == "password" then value = string.rep("*", #fields.password) end
+            local prefix = (active_field == id) and "> " or "  "
+            local label = id:sub(1, 1):upper() .. id:sub(2)
+            lines[#lines + 1] = prefix .. label .. ": " .. clean(value)
+        end
+        lines[#lines + 1] = ""
+        lines[#lines + 1] = "Click field or use Tab/Enter to connect"
+        lines[#lines + 1] = "Esc: hide panel"
+    else
+        local max_lines = 14
+        local start_index = math.max(1, #state.messages - max_lines + 1)
+        for index = start_index, #state.messages do
+            lines[#lines + 1] = clean(state.messages[index])
+        end
+        lines[#lines + 1] = ""
+        lines[#lines + 1] = "> " .. clean(chat_input) .. "_"
+        lines[#lines + 1] = ""
+        lines[#lines + 1] = "Click or press Enter to chat   Esc: hide panel"
+    end
+    return table.concat(lines, "\n")
+end
+
 local function on_click()
     local mx, my = get_mouse_position()
     if not mx then return end
@@ -324,6 +416,7 @@ local hook_installed = false
 local hook_seen = false
 local ensure_hud_reported = false
 local function render_callback(context, size_x, size_y)
+    if umg_text and umg_text:IsValid() then return end
     if not hook_seen then hook_seen = true; debug_log("HUD draw callback fired") end
     local hud = context and context:get() or context
     if not hud or not hud:IsValid() then return end
@@ -396,12 +489,18 @@ LoopInGameThreadWithDelay(250, function()
     install_hud_hook()
     ensure_hud()
     refresh_state()
-    if state.login and not last_login then
-        set_panel(true)
-        active_field = "server"
-    elseif last_login and not state.login then
-        set_panel(false)
+    local text_block = ensure_umg()
+    local ui_ready = (text_block ~= nil) or hook_seen
+    if state.login then
+        if not login_ui_active and ui_ready then
+            set_panel(true)
+            active_field = "server"
+            login_ui_active = true
+        end
+    else
+        if login_ui_active then set_panel(false) end
+        login_ui_active = false
     end
-    last_login = state.login
+    if text_block then set_umg_text(build_display_text()) end
 end)
 print("[LightyearAPOverlay] native HUD panel loaded\n")
