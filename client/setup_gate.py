@@ -214,18 +214,18 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
                 research_rows=json.loads((ROOT/'worlds/lightyear_frontier/research.json').read_text())
                 if not chip_sink:
                     bootstrap_chip=fresh_world_chip_sink(remaining,known_chips,saved.chips,research_rows)
-                upgrade_config=make_upgrade_config(upgrades=remaining,
+                upgrade_config=scope_config(saved.world_id,make_upgrade_config(upgrades=remaining,
                     known={'chip':known_chips,
                            'module':set(json.loads((ROOT/'data/ap-candidates/DT_Modules.json').read_text()))},
                     saved={'chip':saved.chips,'module':saved.modules},sinks={'chip':chip_sink or bootstrap_chip,'module':module_sink},
-                    experimental_locked_chip_sink=experimental_locked_chip_sink or bootstrap_chip is not None)
+                    experimental_locked_chip_sink=experimental_locked_chip_sink or bootstrap_chip is not None))
             else:
                 upgrade_config=scope_config(saved.world_id,'')
     resource_config=None
     if resource_ids:
         resource_config=resource_output.read_text(encoding='utf8') if _resource_gate_matches(resource_output,saved.world_id) else scope_config(saved.world_id,'')
     write_optional_config(output,config)
-    write_optional_config(upgrade_output,scope_config(saved.world_id,upgrade_config) if upgrade_config else None)
+    write_optional_config(upgrade_output,upgrade_config)
     write_optional_config(recipe_output,recipe_config)
     write_optional_config(resource_output,resource_config)
     for path,enabled in ((output,True),(upgrade_output,bool(upgrades)),(recipe_output,bool(recipe_ids)),(resource_output,bool(resource_ids))):

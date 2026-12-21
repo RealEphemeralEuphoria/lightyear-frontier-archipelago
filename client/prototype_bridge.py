@@ -96,21 +96,31 @@ def goal_packet(slot_data, saved, expected_world):
         return {'cmd':'StatusUpdate','status':30}
     return None
 
-def configured_blueprints(slot_data,bridge_dir,world):
+def configured_blueprints(slot_data,bridge_dir,world,saved_unlocks=()):
     ids=slot_data.get('construct_ids')
     if not isinstance(ids,list) or len(ids)!=len(set(ids)) or not ids or any(not isinstance(x,str) or x not in BLUEPRINTS.values() for x in ids):
         raise ValueError('Invalid or missing test construct registry in AP slot data')
+    owned={name.casefold() for name in saved_unlocks}
+    all_ids={name.casefold() for name in ids}
+    expected={name.casefold() for name in ids if name.casefold() not in owned}
     lines=(pathlib.Path(bridge_dir)/'gate.tsv').read_text(encoding='utf8').splitlines()
+    if not lines:raise ValueError('Invalid game gate config')
     sinks=[];gated=[];worlds=[]
     for line in lines:
         fields=line.split('\t')
         if len(fields)!=2 or fields[0] not in ('world','sink','unlock'):raise ValueError('Invalid game gate config')
         (worlds if fields[0]=='world' else sinks if fields[0]=='sink' else gated).append(fields[1])
-    if worlds!=[world] or len(sinks)!=1 or sinks[0] in ids or len(gated)!=len(set(gated)) or set(gated)!=set(ids):
+    gated_set={name.casefold() for name in gated}
+    if worlds!=[world] or len(gated)!=len(gated_set) or not expected<=gated_set<=all_ids:
+        raise ValueError('Game gate config must match this AP test slot and world')
+    if gated_set:
+        if len(sinks)!=1 or sinks[0].casefold() in gated_set or sinks[0].casefold() not in owned:
+            raise ValueError('Game gate config must match this AP test slot and world')
+    elif sinks:
         raise ValueError('Game gate config must match this AP test slot and world')
     return {item:name for item,name in BLUEPRINTS.items() if name in ids}
 
-def configured_upgrades(slot_data,upgrade_dir,world):
+def configured_upgrades(slot_data,upgrade_dir,world,saved_chips=(),saved_modules=()):
     rows=slot_data.get('upgrade_ids',[])
     if not isinstance(rows,list):raise ValueError('Invalid upgrade registry in AP slot data')
     pairs=[]
@@ -119,6 +129,7 @@ def configured_upgrades(slot_data,upgrade_dir,world):
         pairs.append((row['kind'],row['game_id']))
     if len(pairs)!=len(set(pairs)) or not set(pairs)<=set(UPGRADES.values()):raise ValueError('Unknown or duplicate upgrade entry')
     if not pairs:return {}
+    owned={'chip':{name.casefold() for name in saved_chips},'module':{name.casefold() for name in saved_modules}}
     lines=(pathlib.Path(upgrade_dir)/'gate.tsv').read_text(encoding='utf8').splitlines()
     config={'chip':set(),'module':set()};sinks={};worlds=[]
     for line in lines:
@@ -133,19 +144,35 @@ def configured_upgrades(slot_data,upgrade_dir,world):
         else:raise ValueError('Invalid upgrade gate field')
     if worlds!=[world]:raise ValueError('Upgrade gate config must match this world')
     for kind in config:
-        expected={name for pair_kind,name in pairs if pair_kind==kind}
-        if config[kind]!=expected or (expected and (kind+'_sink' not in sinks or sinks[kind+'_sink'] in expected)) or (not expected and kind+'_sink' in sinks):
+        all_ids={name.casefold() for pair_kind,name in pairs if pair_kind==kind}
+        expected={name.casefold() for pair_kind,name in pairs if pair_kind==kind and name.casefold() not in owned[kind]}
+        gated_set={name.casefold() for name in config[kind]}
+        if len(config[kind])!=len(gated_set) or not expected<=gated_set<=all_ids:
+            raise ValueError('Upgrade gate config must match this AP test slot')
+        if gated_set:
+            sink=sinks.get(kind+'_sink')
+            if not sink or sink.casefold() in gated_set or sink.casefold() not in owned[kind]:
+                raise ValueError('Upgrade gate config must match this AP test slot')
+        elif kind+'_sink' in sinks:
             raise ValueError('Upgrade gate config must match this AP test slot')
     return {item:pair for item,pair in UPGRADES.items() if pair in pairs}
 
-def configured_recipes(slot_data,recipe_dir,world):
+def configured_recipes(slot_data,recipe_dir,world,saved_recipes=()):
     ids=slot_data.get('recipe_ids',[])
     if not isinstance(ids,list) or any(not isinstance(x,str) for x in ids) or len(ids)!=len(set(ids)) or not set(ids)<=set(RECIPES.values()):raise ValueError('Invalid recipe registry')
     if not ids:return {}
+    owned={name.casefold() for name in saved_recipes}
+    all_ids={name.casefold() for name in ids}
+    expected={name.casefold() for name in ids if name.casefold() not in owned}
     fields=[line.split('\t') for line in (pathlib.Path(recipe_dir)/'gate.tsv').read_text(encoding='utf8').splitlines()]
-    if any(len(row)!=2 for row in fields):raise ValueError('Invalid recipe gate configuration')
+    if not fields or any(len(row)!=2 for row in fields):raise ValueError('Invalid recipe gate configuration')
     worlds=[v for k,v in fields if k=='world'];sinks=[v for k,v in fields if k=='sink'];gated=[v for k,v in fields if k=='unlock']
-    if len(fields)!=len(worlds)+len(sinks)+len(gated) or worlds!=[world] or len(sinks)!=1 or sinks[0] in ids or len(gated)!=len(set(gated)) or set(gated)!=set(ids):raise ValueError('Recipe gate config must match this AP slot and world')
+    gated_set={name.casefold() for name in gated}
+    if len(fields)!=len(worlds)+len(sinks)+len(gated) or worlds!=[world] or len(gated)!=len(gated_set) or not expected<=gated_set<=all_ids:raise ValueError('Recipe gate config must match this AP slot and world')
+    if gated_set:
+        if len(sinks)!=1 or sinks[0].casefold() in gated_set or sinks[0].casefold() not in owned:raise ValueError('Recipe gate config must match this AP slot and world')
+    elif sinks:
+        raise ValueError('Recipe gate config must match this AP slot and world')
     return {item:name for item,name in RECIPES.items() if name in ids}
 
 def configured_resources(slot_data,resource_dir,world):
@@ -255,15 +282,18 @@ async def run_once(args, chat=None):
                                 await send(await call(state.connected_packet,packet))
                                 slot_data=packet.get('slot_data') or {}
                                 validate_gate_metadata(args,slot_data)
-                                blueprints=configured_blueprints(slot_data,args.correlated_dir,live)
-                                upgrades=configured_upgrades(slot_data,args.upgrade_dir,live)
-                                recipes=configured_recipes(slot_data,getattr(args,'recipe_dir',WORLD_DATA.parent.parent/'data/runtime/recipe-bridge'),live)
+                                owned_saved=await call(read_state,args.save)
+                                if owned_saved.world_id!=live:
+                                    raise WorldMismatch('Saved world does not match live session')
+                                blueprints=configured_blueprints(slot_data,args.correlated_dir,live,owned_saved.constructs)
+                                upgrades=configured_upgrades(slot_data,args.upgrade_dir,live,getattr(owned_saved,'chips',()),getattr(owned_saved,'modules',()))
+                                recipes=configured_recipes(slot_data,getattr(args,'recipe_dir',WORLD_DATA.parent.parent/'data/runtime/recipe-bridge'),live,getattr(owned_saved,'recipes',()))
                                 resource_dir=getattr(args,'resource_dir',WORLD_DATA.parent.parent/'data/runtime/resource-bridge')
                                 resources=configured_resources(slot_data,resource_dir,live)
                                 resource_tag=None
                                 if resources:
                                     resource_tag=session_tag(*(await call(state.journal.binding)))
-                                    saved=await call(read_state,args.save)
+                                    saved=owned_saved
                                     applied=await call(state.journal.applied_items)
                                     missing=[index for index,item in applied
                                              if item in resources and f'resource:{resource_tag}:{index}:{resources[item][1]}' not in saved.resource_receipts]
@@ -319,7 +349,6 @@ async def run_once(args, chat=None):
                                 else:
                                     adapter=CorrelatedAdapter(challenge=lambda:query_world(args.identity_dir),read_saved_state=snapshot_source,transport_dir=args.correlated_dir,request=transport)
                                     registry=blueprints
-                                owned_saved=await call(read_state,args.save)
                                 owned_unlocks={
                                     f'construct:{name}'.casefold() for name in getattr(owned_saved,'constructs',())} | {
                                     f'chip:{name}'.casefold() for name in getattr(owned_saved,'chips',())} | {

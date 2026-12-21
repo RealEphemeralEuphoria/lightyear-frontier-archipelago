@@ -13,7 +13,7 @@ from overlay import display_available, run_with_overlay
 from instance_lock import InstanceLock
 from sidecar import ConnectionSettings, SidecarController, WorldSettingsStore
 from terminal_adapter import TerminalSidecarAdapter
-from world_handshake import query_world
+from world_handshake import query_world_async
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 
@@ -69,7 +69,7 @@ def main():
                     'auto_save':not active.manual_save,'chat':False})
             controller=SidecarController(
                 settings_store=WorldSettingsStore(ROOT/'data/runtime/world-connections.json'),
-                identity=lambda:query_world(pathlib.Path(client.identity_dir)),
+                identity=lambda:query_world_async(pathlib.Path(client.identity_dir)),
                 save_paths=lambda:[pathlib.Path(client.save)],
                 gates_ready=lambda world_id:True,
                 make_client_args=client_args_for,

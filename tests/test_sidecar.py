@@ -346,6 +346,31 @@ class SilentAttemptTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(await asyncio.wait_for(controller.connect(settings), 2))
             self.assertIn('Timed out connecting', controller.events[-1].text)
 
+    async def test_async_identity_probe_is_cancelled_by_attempt_deadline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            store = WorldSettingsStore(root / 'world-connections.json')
+            async def slow_identity():
+                await asyncio.sleep(0.3)
+                return 'world-a'
+            controller = SidecarController(
+                settings_store=store,
+                identity=slow_identity,
+                save_paths=lambda: [root / 'World_1.sav'],
+                read_save=lambda path: SimpleNamespace(world_id='world-a'),
+                gates_ready=lambda world_id: True,
+                make_client_args=lambda *args: SimpleNamespace(),
+                bridge_runner=lambda args, chat: None,
+                attempt_timeout=0.05,
+            )
+            controller.world_id = 'world-a'
+            settings = ConnectionSettings.from_values('localhost', 'Kirin')
+            loop = asyncio.get_running_loop()
+            started = loop.time()
+            self.assertFalse(await controller.connect(settings))
+            self.assertLess(loop.time() - started, 0.2)
+            self.assertIn('Timed out connecting', controller.events[-1].text)
+
     async def test_submission_cancels_in_flight_gate_preparation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

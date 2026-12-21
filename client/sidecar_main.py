@@ -23,7 +23,7 @@ from private_fs import secure_directory
 from sidecar import ChatEvent, SidecarController, StatusEvent, WorldSettingsStore
 from ui_bridge import UIBridge
 from ui_ipc import UIMailbox
-from world_handshake import query_world
+from world_handshake import query_world_async
 
 RUNTIME = ROOT / 'data/runtime'
 LOG_PATH = RUNTIME / 'sidecar.log'
@@ -118,7 +118,7 @@ class SidecarRunner:
 def build_controller(runtime=RUNTIME, log_path=LOG_PATH):
     return SidecarController(
         settings_store=WorldSettingsStore(pathlib.Path(runtime) / 'world-connections.json'),
-        identity=lambda: query_world(pathlib.Path(runtime) / 'identity'),
+        identity=lambda: query_world_async(pathlib.Path(runtime) / 'identity'),
         save_paths=find_saves,
     )
 
