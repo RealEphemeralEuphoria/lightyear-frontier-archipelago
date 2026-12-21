@@ -103,6 +103,8 @@ inside the game; no terminal or external overlay is needed.
 The client requests a save after receiving an unlock and periodically to send
 checks that rely on saved state. The client exits when the game closes.
 
+For an AI-assisted install prompt and checklist, see [AI_SETUP.md](AI_SETUP.md).
+
 ## Uninstall
 
 To remove this integration, close the game and use the manifest path printed
