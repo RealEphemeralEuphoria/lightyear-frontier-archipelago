@@ -20,7 +20,7 @@ class GatePreparationMigrationTests(unittest.IsolatedAsyncioTestCase):
             recipes=frozenset(recipes), chips=frozenset(chips), modules=frozenset(modules),
         )
 
-    async def prepare(self, *, old_gate, saved_constructs, slot_constructs, slot_upgrades=(), saved_chips=(), saved_modules=()):
+    async def prepare(self, *, old_gate, saved_constructs, slot_constructs, slot_upgrades=(), saved_chips=(), saved_modules=(), old_upgrade=None):
         sandbox = ROOT / 'data/runtime'
         with tempfile.TemporaryDirectory(prefix='gate-migration-', dir=sandbox) as tmp:
             root = pathlib.Path(tmp)
@@ -31,6 +31,9 @@ class GatePreparationMigrationTests(unittest.IsolatedAsyncioTestCase):
             construct.parent.mkdir(parents=True)
             if old_gate is not None:
                 construct.write_text(old_gate, encoding='utf8')
+            upgrade.parent.mkdir(parents=True)
+            if old_upgrade is not None:
+                upgrade.write_text(old_upgrade, encoding='utf8')
             data = {'construct_ids': slot_constructs, 'recipe_ids': [], 'upgrade_ids': list(slot_upgrades), 'resource_ids': []}
             async def fake_fetch(*args, **kwargs):
                 return data, None, 'Kirin'
@@ -89,6 +92,44 @@ class GatePreparationMigrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(upgrade_content.count('world\t'), 1)
         self.assertEqual(upgrade_meta['upgrade_ids'], [{'kind': 'chip', 'game_id': 'AllDefense0'}])
         self.assertEqual(content.count('world\t'), 1)
+
+    async def test_fresh_world_bootstrap_chip_sink_passes_bridge_validation(self):
+        _, _, upgrade_content, upgrade_meta = await self.prepare(
+            old_gate=None,
+            saved_constructs={'HomeBase', 'AnimalDresser'},
+            slot_constructs=['AnimalDresser'],
+            slot_upgrades=[{'kind': 'chip', 'game_id': 'AllDefense0'}],
+            saved_chips=(),
+        )
+        self.assertIn('chip_sink\tSproutVolley0\n', upgrade_content)
+        self.assertIn('chip\tAllDefense0\n', upgrade_content)
+        self.assertEqual(upgrade_meta['upgrade_ids'], [{'kind': 'chip', 'game_id': 'AllDefense0'}])
+
+    async def test_existing_upgrade_gate_migrates_without_type_error(self):
+        old_upgrade = 'world\tworld-a\nchip_sink\tAllDefense1\nchip\tAllDefense0\n'
+        _, _, upgrade_content, upgrade_meta = await self.prepare(
+            old_gate=None,
+            old_upgrade=old_upgrade,
+            saved_constructs={'HomeBase', 'AnimalDresser'},
+            slot_constructs=['AnimalDresser'],
+            slot_upgrades=[{'kind': 'chip', 'game_id': 'AllDefense0'}],
+            saved_chips={'AllDefense1'},
+        )
+        self.assertEqual(upgrade_content, old_upgrade)
+        self.assertEqual(upgrade_meta['upgrade_ids'], [{'kind': 'chip', 'game_id': 'AllDefense0'}])
+
+    async def test_existing_bootstrap_gate_migrates_without_type_error(self):
+        old_upgrade = 'world\tworld-a\nchip_sink\tSproutVolley0\nchip\tAllDefense0\n'
+        _, _, upgrade_content, upgrade_meta = await self.prepare(
+            old_gate=None,
+            old_upgrade=old_upgrade,
+            saved_constructs={'HomeBase', 'AnimalDresser'},
+            slot_constructs=['AnimalDresser'],
+            slot_upgrades=[{'kind': 'chip', 'game_id': 'AllDefense0'}],
+            saved_chips=(),
+        )
+        self.assertEqual(upgrade_content, old_upgrade)
+        self.assertEqual(upgrade_meta['upgrade_ids'], [{'kind': 'chip', 'game_id': 'AllDefense0'}])
 
     async def test_partial_upgrade_gate_passes_bridge_validation(self):
         _, _, upgrade_content, upgrade_meta = await self.prepare(

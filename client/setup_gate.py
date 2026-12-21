@@ -15,6 +15,7 @@ from prepare_recipe_gate import make_recipe_config
 from archipelago_chat import normalize_server_address, redact_server_address
 from saved_state import read_state
 from prototype_bridge import GAME
+from upgrade_rules import BOOTSTRAP_CHIP_CASEFOLD, is_bootstrap_chip_sink
 
 def _connected_slot_name(packet,fallback):
     own=packet.get('slot')
@@ -98,7 +99,7 @@ def fresh_world_chip_sink(upgrades, known_chips, saved_chips, research_rows):
     if not selected:return None
     known={name.casefold():name for name in known_chips}
     if any(name.casefold() in known and name.casefold() not in selected for name in saved_chips):return None
-    candidate=known.get('sproutvolley0')
+    candidate=known.get(BOOTSTRAP_CHIP_CASEFOLD)
     if candidate is None or candidate.casefold() in selected:
         raise ValueError('The tested fresh-world chip replacement is unavailable')
     validate_bootstrap_chip(candidate,research_rows)
@@ -120,7 +121,7 @@ def _legacy_unlock_gate_matches(path, world, ids, saved_unlocks):
     if gated!={name.casefold() for name in ids}:return False
     return sink.casefold() in {name.casefold() for name in saved_unlocks}
 
-def _legacy_upgrade_gate_matches(path, world, upgrades, saved):
+def _legacy_upgrade_gate_matches(path, world, upgrades, saved_chips, saved_modules):
     path=pathlib.Path(path)
     if not path.is_file():return False
     try:lines=path.read_text(encoding='utf8').splitlines()
@@ -138,12 +139,13 @@ def _legacy_upgrade_gate_matches(path, world, upgrades, saved):
     if not valid or gate_world!=world:return False
     expected={'chip':{row['game_id'].casefold() for row in upgrades if row.get('kind')=='chip'},
               'module':{row['game_id'].casefold() for row in upgrades if row.get('kind')=='module'}}
-    saved_sets={kind:{name.casefold() for name in saved[kind]} for kind in ('chip','module')}
+    saved_sets={'chip':{name.casefold() for name in saved_chips},'module':{name.casefold() for name in saved_modules}}
     for kind in ('chip','module'):
         if gated[kind]!=expected[kind]:return False
         if expected[kind]:
             sink=sinks.get(kind)
-            if not sink or sink.casefold() in gated[kind] or sink.casefold() not in saved_sets[kind]:return False
+            if not sink or sink.casefold() in gated[kind]:return False
+            if sink.casefold() not in saved_sets[kind] and not is_bootstrap_chip_sink(kind,sink):return False
         elif kind in sinks:return False
     return True
 
@@ -203,7 +205,7 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
     upgrade_config=None
     bootstrap_chip=None
     if upgrades:
-        if _legacy_upgrade_gate_matches(upgrade_output,saved.world_id,upgrades,saved):
+        if _legacy_upgrade_gate_matches(upgrade_output,saved.world_id,upgrades,saved.chips,saved.modules):
             upgrade_config=upgrade_output.read_text(encoding='utf8')
         else:
             saved_upgrades={'chip':{name.casefold() for name in saved.chips},

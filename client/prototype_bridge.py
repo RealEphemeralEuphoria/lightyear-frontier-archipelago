@@ -25,12 +25,13 @@ from session import Session
 from upgrade_transport import request_upgrade
 from save_transport import SaveAfterGrants, PeriodicSave, request_save
 from prototype_quests import quest_maps,event_checks,completed_quest_rules,observed_event_maps,completion_maps,completion_event_maps,EVENT_COMPLETED_QUEST_RULES
-from world_handshake import query_world,IdentityError
+from world_handshake import query_world,query_world_async,IdentityError
 from grant_dispatch import WorldMismatch
 from sidecar import GateConfigurationError
 from research_events import event_checks as research_event_checks
 from resource_receipts import ResourceRecoveryError,session_tag
 from resource_transport import request_resource
+from upgrade_rules import is_allowed_upgrade_sink
 from archipelago_chat import ChatSession, redact_server_address
 
 GAME='Lightyear Frontier Prototype'
@@ -151,7 +152,7 @@ def configured_upgrades(slot_data,upgrade_dir,world,saved_chips=(),saved_modules
             raise ValueError('Upgrade gate config must match this AP test slot')
         if gated_set:
             sink=sinks.get(kind+'_sink')
-            if not sink or sink.casefold() in gated_set or sink.casefold() not in owned[kind]:
+            if not sink or not is_allowed_upgrade_sink(kind,sink,gated_set,owned[kind]):
                 raise ValueError('Upgrade gate config must match this AP test slot')
         elif kind+'_sink' in sinks:
             raise ValueError('Upgrade gate config must match this AP test slot')
@@ -205,12 +206,31 @@ def unambiguous_personal_event_checks(saved,path,checks):
     return event_checks(path,saved.world_id,checks) if unambiguous_personal_state(saved) else set()
 
 
+class _NonBlockingExecutor:
+    def __init__(self):
+        self.worker=concurrent.futures.ThreadPoolExecutor(max_workers=1)
+
+    async def __aenter__(self):
+        return self.worker
+
+    async def __aexit__(self, exc_type, exc, tb):
+        task=asyncio.current_task()
+        loop=asyncio.get_running_loop()
+        shutdown=functools.partial(self.worker.shutdown,wait=True,cancel_futures=True)
+        if task is not None and task.cancelling():
+            # Do not hold up cancellation on a worker stuck in a blocking read.
+            loop.run_in_executor(None,shutdown)
+        else:
+            await loop.run_in_executor(None,shutdown)
+        return False
+
+
 async def run_once(args, chat=None):
     loop=asyncio.get_running_loop()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as worker:
+    async with _NonBlockingExecutor() as worker:
         async def call(fn,*args):return await loop.run_in_executor(worker,fn,*args)
         initial=await call(DiscoverySnapshot(args.save,{}))
-        live=await call(query_world,args.identity_dir)
+        live=await query_world_async(args.identity_dir)
         if live!=initial.world_id:raise WorldMismatch('Loaded world differs from selected save')
         state=Session(args.journal,args.slot,live)
         try:

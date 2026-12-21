@@ -26,7 +26,7 @@ class PrivateFsWindowsTests(unittest.TestCase):
             self.assertFalse(path.exists())
             self.assertNotIn(str(path.parent.resolve()), private_fs._WINDOWS_SECURED)
 
-    def test_successful_acl_is_cached_and_written(self):
+    def test_successful_acl_is_cached_and_hides_console(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / 'settings.json'
             success = subprocess.CompletedProcess(['icacls'], 0)
@@ -36,10 +36,13 @@ class PrivateFsWindowsTests(unittest.TestCase):
                 private_fs.write_private_text(path, 'secret')
                 self.assertEqual(path.read_text(encoding='utf8'), 'secret')
                 self.assertIn(str(path.parent.resolve()), private_fs._WINDOWS_SECURED)
-                first_calls = run.call_count
+                self.assertEqual(run.call_count, 2)
+                for call in run.call_args_list:
+                    self.assertTrue(call.kwargs.get('creationflags', 0) & 0x08000000)
                 private_fs.write_private_text(path, 'new')
-                # Directory ACL was cached; only the file ACL commands run.
-                self.assertLess(run.call_count - first_calls, first_calls)
+                self.assertEqual(path.read_text(encoding='utf8'), 'new')
+                # A second write in the verified directory runs no ACL process.
+                self.assertEqual(run.call_count, 2)
 
 
 if __name__ == '__main__':

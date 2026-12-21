@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Construct a staged chip/module gate config from slot IDs and saved unlocks."""
+import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'client'))
+from upgrade_rules import is_bootstrap_chip_sink
 
 def make_upgrade_config(*, upgrades, known, saved, sinks=None, experimental_locked_chip_sink=False):
     sinks=dict(sinks or {});lines=[]
@@ -26,7 +31,7 @@ def make_upgrade_config(*, upgrades, known, saved, sinks=None, experimental_lock
         # replacement was verified in a disposable world; generic bridge and
         # full-seed behavior remain experimental.
         bootstrap=(kind=='chip' and experimental_locked_chip_sink and requested
-                   and sink is not None and sink not in selected)
+                   and sink is not None and sink not in selected and is_bootstrap_chip_sink(kind,sink))
         if sink not in available and not bootstrap:raise ValueError('No already-unlocked '+kind+' replacement available; cannot safely prepare this gate')
         lines.append(kind+'_sink\t'+sink+'\n')
         lines.extend(kind+'\t'+name+'\n' for name in sorted(selected))
