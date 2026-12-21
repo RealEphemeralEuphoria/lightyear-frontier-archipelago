@@ -58,6 +58,11 @@ local function poll()
     grant_started=true
     inv:Server_AddItem(FName(item),1,1,0)
     local after=inv:GetNumItemsWithName(FName(item))
+    if after==before then
+     grant_started=false
+     reply(nonce,world,index,'full')
+     return
+    end
     if after~=before+1 then error('Resource amount did not increase as expected') end
     tips:Server_OnTooltipShown(FName(marker))
     seen=read_receipts()

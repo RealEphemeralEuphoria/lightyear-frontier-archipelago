@@ -15,18 +15,27 @@ local function read(path)
     local v = f:read("*l"); f:close(); return v
 end
 
+local function clear_config()
+    world, sink, gated = nil, nil, {}
+end
+
 local function load_config()
-    local file = io.open(config, "r"); if not file then return false end
+    local file = io.open(config, "r")
+    if not file then clear_config(); return false end
     local new_world, new_sink, new_gated = nil, nil, {}
+    local valid = true
     for line in file:lines() do
         local k, v = line:match("^([a-z]+)\t([^\t\r\n]+)$")
         if k == "world" and not new_world then new_world = v
         elseif k == "sink" and not new_sink and v:match("^[%w_]+$") then new_sink = v
         elseif k == "unlock" and v:match("^[%w_]+$") and not new_gated[v:lower()] then new_gated[v:lower()] = v
-        else file:close(); return false end
+        else valid = false; break end
     end
     file:close()
-    if not new_world or not new_sink or not next(new_gated) or new_gated[new_sink:lower()] then return false end
+    if not valid or not new_world or not new_sink or not next(new_gated) or new_gated[new_sink:lower()] then
+        clear_config()
+        return false
+    end
     world, sink, gated = new_world, new_sink, new_gated
     return true
 end

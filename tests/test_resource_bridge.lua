@@ -46,6 +46,12 @@ request('9');poll();assert(count==20 and #receipts==20)
 -- UFunction return values may also be wrapped in a named table.
 tips.GetSaveData=function()return {ReturnValue=receipts} end
 request('10');poll();assert(count==30 and #receipts==30)
--- If the inventory cannot accept an item, stop for inspection rather than retrying blindly.
-blocked=true;request('8');poll();assert(count==30 and files[base..'grant.blocked']);assert(files[base..'grant.response']:match('ambiguous'))
-print('PASS: resource grants, replay, and ambiguous failure')
+-- A verified zero-change refusal stays pending and retries after space is freed.
+blocked=true;request('8');poll();assert(count==30 and files[base..'grant.request']);assert(files[base..'grant.response']:match('full'))
+blocked=false;poll();assert(count==40 and not files[base..'grant.request']);assert(files[base..'grant.response']:match('invoked'))
+-- An unexpected amount change still stops for inspection instead of retrying blindly.
+local old_add=inv.Server_AddItem
+inv.Server_AddItem=function()count=count+2 end
+request('11');poll();assert(files[base..'grant.blocked']);assert(files[base..'grant.response']:match('ambiguous'))
+inv.Server_AddItem=old_add
+print('PASS: resource grants, replay, full retry, and ambiguous failure')

@@ -5,20 +5,24 @@ quests, and other checks to send items to your friends; receive building
 blueprints in return.
 
 > **Experimental:** The full story and some progression rules have not been
-> verified in a real run, so a seed may need manual fixes. This is extremely experimental and vibe coded. It has only been tested on Linux at this time.
+> verified in a real run, so a seed may need manual fixes. Testing has primarily
+> been on Linux/Proton; Windows support is implemented but not yet verified in game.
 
 ## What you need
 
-- Lightyear Frontier 1.0 on Linux with Proton, with UE4SS installed.
+- Lightyear Frontier 1.0 on Windows or Linux with Proton, with UE4SS installed.
 - Python 3. The launcher sets up its own environment and dependency.
 - A new world and a hosted Archipelago seed.
 - The same APWorld version as your seed's host.
 
-Back up your saves before starting. The default Steam save folder is:
+Back up your saves before starting. The default Steam save folders are:
 
 ```text
-~/.steam/steam/steamapps/compatdata/1677110/pfx/drive_c/users/steamuser/AppData/Local/FarMech/Saved/SaveGames/
+Windows: %LOCALAPPDATA%\FarMech\Saved\SaveGames\
+Proton:  ~/.steam/steam/steamapps/compatdata/1677110/pfx/drive_c/users/steamuser/AppData/Local/FarMech/Saved/SaveGames/
 ```
+
+Set `LIGHTYEAR_SAVE_DIR` to override the save folder on either platform.
 
 ## Build the APWorld
 
@@ -32,14 +36,15 @@ Give `dist/lightyear_frontier.apworld` to the person generating the multiworld,
 or upload it to your tracker. The game is listed as **Lightyear Frontier
 Prototype**. Use the matching YAML when generating the seed.
 
-Start with [kirin-lightyear.yaml](examples/kirin-lightyear.yaml) for 134
+Start with [Lightyear-Playtest.yaml](examples/Lightyear-Playtest.yaml) for 134
 checks: one objective per quest, milestone checks, first deliveries, and 20
 artifacts. The comments explain how to add more discoveries, artifacts,
 deliveries, or quest objectives. Change `name` to your slot name before
 generating. The sample uses the experimental Save Earth goal.
-These defaults differ from older prototype YAMLs. To retain every artifact and
-quest objective when regenerating an older configuration, set
-`artifact_check_count: 112` and `quest_check_granularity: all_objectives`.
+These defaults differ from older prototype YAMLs. To retain all 112 artifacts
+and every quest objective when regenerating an older configuration, set
+`artifact_checks: all_candidates`, `artifact_check_count: 112`, and
+`quest_check_granularity: all_objectives`.
 
 ## Connect your game
 

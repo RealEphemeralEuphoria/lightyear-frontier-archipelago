@@ -43,6 +43,15 @@ def process_one(journal, *, runtime_world_id, saved_world_id, saved_unlocks, reg
     if not isinstance(unlock,str) or not unlock: raise UnknownItem(f'invalid unlock for item {item}')
     if saved_key(index,unlock).casefold() in saved_keys:
         if not journal.has_intent(index):
+            # The same blueprint may have been delivered earlier, for example
+            # by a room cheat before its original location was checked.
+            # Resource bundles have per-index saved keys, so cannot enter this
+            # branch based on another delivery's receipt.
+            if not unlock.startswith('resource:'):
+                # Existing blueprints/chips/modules/recipes are already satisfied
+                # by the save; acknowledge instead of disconnecting the session.
+                journal.acknowledge(index)
+                return 'confirmed'
             raise UnexpectedUnlock('unlock exists before this AP grant was requested')
         if journal.has_receipt(index):
             journal.acknowledge(index)

@@ -98,6 +98,10 @@ class LauncherInstallTests(unittest.TestCase):
             rendered = installer._render(source, root).decode('utf8')
             self.assertIn('launch_sidecar.sh', rendered)
             self.assertNotIn('__LAUNCH_COMMAND__', rendered)
+            from unittest import mock
+            with mock.patch.object(installer, '_wine_path', return_value='Z:\\path with space\\launch_sidecar.sh'):
+                if sys.platform != 'win32':
+                    self.assertEqual(installer._launch_command(ROOT), '"Z:\\path with space\\launch_sidecar.sh"')
             launcher = (ROOT / 'scripts/launch_sidecar.sh').read_text()
             self.assertIn('--from-game', launcher)
             self.assertIn('sidecar_main.py', launcher)
@@ -131,6 +135,14 @@ class LauncherInstallTests(unittest.TestCase):
             installer.undo(manifest, project)
             self.assertFalse(script.exists())
             self.assertNotIn('LightyearAPLauncher', cfg.read_text())
+
+
+class CliTests(unittest.TestCase):
+    def test_uninstall_without_manifest_refuses_instead_of_installing(self):
+        import subprocess
+        result = subprocess.run([str(ROOT / 'lightyear'), 'uninstall'], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('--undo', result.stderr)
 
 
 class LazyInstallTests(unittest.TestCase):

@@ -14,12 +14,12 @@ from ui_ipc import UIMailbox
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--ui-dir', type=pathlib.Path, default=ROOT / 'data/runtime/ui')
+    parser.add_argument('--ui-dir', type=pathlib.Path, default=ROOT / 'data/runtime/ui-stub')
     parser.add_argument('--once', action='store_true')
     args = parser.parse_args()
     mailbox = UIMailbox(args.ui_dir)
     messages = ['Stub sidecar connected.', 'Type a message in game and press Enter.']
-    mailbox.publish(status_state='connected', status_text='Connected as Stub (Esc pauses and opens chat)',
+    mailbox.publish(status_state='connected', status_text='Connected as Stub',
                     login=False, default_server='ws://localhost:38281', default_slot='Kirin', messages=messages)
     print('Stub state written to', mailbox.state_path, flush=True)
     if args.once:
@@ -31,7 +31,7 @@ def main():
                 print('say:', request[1], flush=True)
             elif request[0] == 'connect':
                 print('connect request for slot', request[2], flush=True)
-        mailbox.publish(status_state='connected', status_text='Connected as Stub (Esc pauses and opens chat)',
+        mailbox.publish(status_state='connected', status_text='Connected as Stub',
                         login=False, default_server='ws://localhost:38281', default_slot='Kirin', messages=messages[-20:])
         time.sleep(0.2)
 

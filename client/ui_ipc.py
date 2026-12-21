@@ -1,8 +1,10 @@
 """File mailbox shared by the hidden sidecar and the native in-game HUD."""
 from __future__ import annotations
 
+import os
 import pathlib
 import re
+import stat
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_UI_DIR = ROOT / 'data/runtime/ui'
@@ -19,13 +21,41 @@ class UIMailbox:
         self.state_path = self.directory / 'state.txt'
         self.requests_dir = self.directory / 'requests'
 
+    @staticmethod
+    def _secure_dir(path: pathlib.Path) -> None:
+        path.mkdir(parents=True, exist_ok=True)
+        try:
+            os.chmod(path, stat.S_IRWXU)
+        except OSError:
+            pass
+
+    @staticmethod
+    def _write_private(path: pathlib.Path, text: str) -> None:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        try:
+            os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)
+        except OSError:
+            pass
+        with os.fdopen(fd, 'w', encoding='utf8') as handle:
+            handle.write(text)
+
     def ensure(self) -> None:
-        self.directory.mkdir(parents=True, exist_ok=True)
-        self.requests_dir.mkdir(parents=True, exist_ok=True)
+        self._secure_dir(self.directory)
+        self._secure_dir(self.requests_dir)
+
+    def clear_requests(self) -> None:
+        if not self.requests_dir.is_dir():
+            return
+        for path in self.requests_dir.iterdir():
+            try:
+                if path.is_file() or path.is_symlink():
+                    path.unlink()
+            except OSError:
+                pass
 
     def publish(self, *, status_state: str = 'info', status_text: str = '', login: bool = False,
-                default_server: str = '', default_slot: str = '', default_password: str = '',
-                world_id: str = '', messages=()) -> None:
+                default_server: str = '', default_slot: str = '',
+                world_id: str = '', messages=(), message_seq: int = 0) -> None:
         self.ensure()
         lines = [
             'version\t1',
@@ -34,13 +64,13 @@ class UIMailbox:
             'login\t' + ('1' if login else '0'),
             'default_server\t' + _safe(default_server),
             'default_slot\t' + _safe(default_slot),
-            'default_password\t' + _safe(default_password),
             'world_id\t' + _safe(world_id),
+            'message_seq\t' + str(int(message_seq)),
         ]
         for message in messages:
             lines.append('message\t' + _safe(message))
         temp = self.state_path.with_name(self.state_path.name + '.tmp')
-        temp.write_text('\n'.join(lines) + '\n', encoding='utf8')
+        self._write_private(temp, '\n'.join(lines) + '\n')
         temp.replace(self.state_path)
 
     def write_request(self, lines) -> pathlib.Path:
@@ -48,7 +78,7 @@ class UIMailbox:
         self.ensure()
         temp = self.requests_dir / 'request-stub.tmp'
         target = self.requests_dir / 'request-stub.txt'
-        temp.write_text('\n'.join(_safe(line) if isinstance(line, str) else '\t'.join(_safe(x) for x in line) for line in lines) + '\n', encoding='utf8')
+        self._write_private(temp, '\n'.join(_safe(line) if isinstance(line, str) else '\t'.join(_safe(x) for x in line) for line in lines) + '\n')
         temp.replace(target)
         return target
 
@@ -61,7 +91,7 @@ class UIMailbox:
                 continue
             try:
                 text = path.read_text(encoding='utf8')
-            except OSError:
+            except (OSError, UnicodeDecodeError, ValueError):
                 continue
             finally:
                 try:

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import pathlib
 import re
 import sys
@@ -20,11 +21,26 @@ from urllib.parse import urlsplit, urlunsplit
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORLD_DATA = ROOT / 'worlds/lightyear_frontier'
 GAME = 'Lightyear Frontier Prototype'
-DEFAULT_SAVE_FOLDER = (
-    pathlib.Path.home()
-    / '.steam/steam/steamapps/compatdata/1677110/pfx/drive_c/users/steamuser'
-    / 'AppData/Local/FarMech/Saved/SaveGames'
-)
+SAVE_DIR_ENV = 'LIGHTYEAR_SAVE_DIR'
+
+
+def default_save_folder() -> pathlib.Path:
+    """Return the player's save directory, honoring an explicit override."""
+    override = os.environ.get(SAVE_DIR_ENV)
+    if override:
+        return pathlib.Path(override).expanduser()
+    if sys.platform == 'win32':
+        local = os.environ.get('LOCALAPPDATA')
+        base = pathlib.Path(local).expanduser() if local else pathlib.Path.home() / 'AppData/Local'
+        return base / 'FarMech' / 'Saved' / 'SaveGames'
+    return (
+        pathlib.Path.home()
+        / '.steam/steam/steamapps/compatdata/1677110/pfx/drive_c/users/steamuser'
+        / 'AppData/Local/FarMech/Saved/SaveGames'
+    )
+
+
+DEFAULT_SAVE_FOLDER = default_save_folder()
 ANSI = {
     'reset': '\033[0m',
     'bold': '\033[1m',
@@ -80,6 +96,27 @@ def normalize_server_address(address: str) -> str:
             credentials += ':' + parts.password
         netloc = credentials + '@' + netloc
     return urlunsplit((scheme, netloc, parts.path, parts.query, ''))
+
+
+def redact_server_address(address: str) -> str:
+    """Return a display form with any embedded credentials removed."""
+    value = str(address or '')
+    try:
+        normalized = normalize_server_address(value)
+    except ValueError:
+        return re.sub(r'(?<=//)[^/@\s]+@', '***@', value)
+    parts = urlsplit(normalized)
+    if parts.username is None and parts.password is None:
+        return normalized
+    hostname = parts.hostname or ''
+    if ':' in hostname and not hostname.startswith('['):
+        hostname = f'[{hostname}]'
+    try:
+        port = parts.port
+    except ValueError:
+        port = 38281
+    netloc = f'***@{hostname}:{port or 38281}'
+    return urlunsplit((parts.scheme, netloc, parts.path, parts.query, ''))
 
 
 def load_game_names(game: str = GAME) -> tuple[dict[int, str], dict[int, str]]:
@@ -466,7 +503,7 @@ def write_profile(path: pathlib.Path, profile: dict) -> None:
 
 
 def find_saves(folder: pathlib.Path | None = None) -> list[pathlib.Path]:
-    folder = folder or DEFAULT_SAVE_FOLDER
+    folder = folder or default_save_folder()
     try:
         saves = [path for path in folder.glob('World_*.sav') if path.is_file()]
     except OSError:

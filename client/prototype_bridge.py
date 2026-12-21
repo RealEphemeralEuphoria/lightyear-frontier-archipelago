@@ -27,10 +27,11 @@ from save_transport import SaveAfterGrants, PeriodicSave, request_save
 from prototype_quests import quest_maps,event_checks,completed_quest_rules,observed_event_maps,completion_maps,completion_event_maps,EVENT_COMPLETED_QUEST_RULES
 from world_handshake import query_world,IdentityError
 from grant_dispatch import WorldMismatch
+from sidecar import GateConfigurationError
 from research_events import event_checks as research_event_checks
 from resource_receipts import ResourceRecoveryError,session_tag
 from resource_transport import request_resource
-from archipelago_chat import ChatSession
+from archipelago_chat import ChatSession, redact_server_address
 
 GAME='Lightyear Frontier Prototype'
 BASE=1078900000
@@ -56,6 +57,27 @@ def notify(chat, text):
         chat.print(text)
     else:
         print(text, flush=True)
+
+def validate_gate_metadata(args, slot_data):
+    checks=(
+        (getattr(args,'correlated_dir',None),'construct_ids'),
+        (getattr(args,'recipe_dir',None),'recipe_ids'),
+        (getattr(args,'upgrade_dir',None),'upgrade_ids'),
+        (getattr(args,'resource_dir',None),'resource_ids'),
+    )
+    for directory,key in checks:
+        if not directory:continue
+        gate=pathlib.Path(directory)/'gate.tsv'
+        meta_path=gate.with_name(gate.name+'.meta.json')
+        expected=slot_data.get(key) or []
+        if meta_path.is_file():
+            try:meta=json.loads(meta_path.read_text(encoding='utf8'))
+            except (OSError,json.JSONDecodeError,UnicodeDecodeError) as exc:
+                raise GateConfigurationError('Gate metadata is unreadable; reconnect to prepare gates') from exc
+            if not isinstance(meta,dict) or meta.get(key)!=expected:
+                raise GateConfigurationError('Gate configuration does not match the connected slot')
+        elif expected:
+            raise GateConfigurationError('Gate configuration metadata is missing; reconnect to prepare gates')
 
 def goal_packet(slot_data, saved, expected_world):
     """Report a supported goal only from the bound world's persisted save."""
@@ -231,8 +253,8 @@ async def run_once(args, chat=None):
                                 raise RuntimeError('Connection refused: '+str(packet.get('errors')))
                             elif command=='Connected':
                                 await send(await call(state.connected_packet,packet))
-                                if chat is not None:chat.handle_packet(packet)
                                 slot_data=packet.get('slot_data') or {}
+                                validate_gate_metadata(args,slot_data)
                                 blueprints=configured_blueprints(slot_data,args.correlated_dir,live)
                                 upgrades=configured_upgrades(slot_data,args.upgrade_dir,live)
                                 recipes=configured_recipes(slot_data,getattr(args,'recipe_dir',WORLD_DATA.parent.parent/'data/runtime/recipe-bridge'),live)
@@ -298,13 +320,14 @@ async def run_once(args, chat=None):
                                     adapter=CorrelatedAdapter(challenge=lambda:query_world(args.identity_dir),read_saved_state=snapshot_source,transport_dir=args.correlated_dir,request=transport)
                                     registry=blueprints
                                 owned_saved=await call(read_state,args.save)
-                                owned_unlocks=(
-                                    {f'construct:{name}' for name in getattr(owned_saved,'constructs',())} |
-                                    {f'chip:{name}' for name in getattr(owned_saved,'chips',())} |
-                                    {f'module:{name}' for name in getattr(owned_saved,'modules',())} |
-                                    {f'recipe:{name}' for name in getattr(owned_saved,'recipes',())})
-                                already_owned={item_id for item_id,unlock in registry.items() if unlock in owned_unlocks}
+                                owned_unlocks={
+                                    f'construct:{name}'.casefold() for name in getattr(owned_saved,'constructs',())} | {
+                                    f'chip:{name}'.casefold() for name in getattr(owned_saved,'chips',())} | {
+                                    f'module:{name}'.casefold() for name in getattr(owned_saved,'modules',())} | {
+                                    f'recipe:{name}'.casefold() for name in getattr(owned_saved,'recipes',())}
+                                already_owned={item_id for item_id,unlock in registry.items() if unlock.casefold() in owned_unlocks}
                                 engine_registry={item_id:unlock for item_id,unlock in registry.items() if item_id not in already_owned}
+                                if chat is not None:chat.handle_packet(packet)
                                 task=asyncio.create_task(pump(BridgeEngine(state,adapter,engine_registry,noop_items={TEST_TOKEN}|already_owned),slot_data))
                                 print('Connected to Archipelago.',flush=True)
                                 if chat is not None:print('Type a message to chat, or /help for local commands.',flush=True)
@@ -324,24 +347,34 @@ async def run_once(args, chat=None):
         finally:await call(state.close)
 
 
-async def run(args, chat=None):
+async def run(args, chat=None, *, connect_timeout=15.0):
     loop=asyncio.get_running_loop()
     if chat is None and getattr(args,'chat',False):
         chat=ChatSession()
     if chat is not None:
         chat.start(loop)
         chat.set_status('Starting client...')
+    display_server=redact_server_address(getattr(args,'server',''))
+    ever_connected=bool(chat is not None and chat.connected)
+    deadline=loop.time()+connect_timeout
     try:
         while True:
             try:
                 await run_once(args,chat=chat)
                 if chat is not None and chat.quit_requested:return
-            except (OSError,ConnectionClosed,IdentityError,SaveSnapshotError,WorldMismatch,BridgeTimeout) as exc:
+                ever_connected=ever_connected or bool(chat is not None and chat.connected)
+            except WorldMismatch:
+                raise
+            except (OSError,ConnectionClosed,IdentityError,SaveSnapshotError,BridgeTimeout) as exc:
                 if chat is not None and chat.quit_requested:return
-                print('Waiting to reconnect:',exc,flush=True)
-                if chat is not None:chat.set_status('Waiting for game: '+str(exc))
+                ever_connected=ever_connected or bool(chat is not None and chat.connected)
+                if not ever_connected and loop.time()>=deadline:
+                    raise TimeoutError(str(exc).replace(getattr(args,'server',''),display_server)) from exc
+                message=str(exc).replace(getattr(args,'server',''),display_server)
+                print('Waiting to reconnect:',message,flush=True)
+                if chat is not None:chat.set_status('Waiting for game: '+message)
             if chat is not None and chat.quit_requested:return
-            print('Reconnecting in 2 seconds',flush=True)
+            print('Retrying',flush=True)
             if chat is not None:chat.set_status('Retrying')
             await asyncio.sleep(2)
     finally:

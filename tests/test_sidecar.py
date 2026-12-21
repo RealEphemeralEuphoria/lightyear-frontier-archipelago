@@ -226,19 +226,170 @@ class SidecarTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('Kirin: hello', output)
 
 
+def write_gate(path, content, world, slot='Kirin', server='ws://localhost:38281'):
+    import hashlib, json
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding='utf8')
+    path.with_name(path.name + '.meta.json').write_text(json.dumps({
+        'version': 1, 'world': world, 'slot': slot, 'server': server,
+        'file_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+    }), encoding='utf8')
+
+
+class BridgeRunTests(unittest.IsolatedAsyncioTestCase):
+    class Chat:
+        def __init__(self):
+            self.connected = False
+            self.quit_requested = False
+            self.statuses = []
+        def start(self, loop):
+            return self
+        def set_status(self, text):
+            self.statuses.append(text)
+        def close(self):
+            pass
+
+    async def test_initial_connection_timeout_raises_without_logging_credentials(self):
+        from unittest import mock
+        from prototype_bridge import run
+        async def fail(*args, **kwargs):
+            raise OSError('dns failed')
+        chat = self.Chat()
+        with mock.patch('prototype_bridge.run_once', fail):
+            with self.assertRaises(TimeoutError):
+                await run(SimpleNamespace(server='ws://user:secret@example.com:38281'), chat=chat, connect_timeout=0)
+        self.assertTrue(all('secret' not in status for status in chat.statuses))
+
+    async def test_world_mismatch_propagates_for_rebinding(self):
+        from unittest import mock
+        from grant_dispatch import WorldMismatch
+        from prototype_bridge import run
+        async def mismatch(*args, **kwargs):
+            raise WorldMismatch('world changed')
+        with mock.patch('prototype_bridge.run_once', mismatch):
+            with self.assertRaises(WorldMismatch):
+                await run(SimpleNamespace(server='ws://localhost:38281'), chat=self.Chat(), connect_timeout=0)
+
+
+class AttemptTests(unittest.IsolatedAsyncioTestCase):
+    async def test_new_connection_replaces_active_attempt_and_saves_attempt_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            store = WorldSettingsStore(root / 'world-connections.json')
+            calls = []
+            cancelled = []
+            second_started = asyncio.Event()
+
+            async def bridge(args, chat):
+                calls.append(args.server)
+                if len(calls) == 1:
+                    try:
+                        await asyncio.Event().wait()
+                    except asyncio.CancelledError:
+                        cancelled.append(args.server)
+                        raise
+                chat.handle_packet(CONNECTED_PACKET)
+                second_started.set()
+                await asyncio.Event().wait()
+
+            controller = SidecarController(
+                settings_store=store,
+                identity=lambda: 'world-a',
+                save_paths=lambda: [root / 'World_1.sav'],
+                read_save=lambda path: SimpleNamespace(world_id='world-a'),
+                gates_ready=lambda world_id: True,
+                make_client_args=lambda settings, save, world: SimpleNamespace(server=settings.server, slot=settings.slot),
+                bridge_runner=bridge,
+            )
+            task = asyncio.create_task(controller.run())
+            self.addAsyncCleanup(self._cleanup_task, controller, task)
+            await asyncio.sleep(0.02)
+            self.assertTrue(controller.request_connection('first.example:4000', 'Kirin', 'one'))
+            for _ in range(100):
+                if calls:
+                    break
+                await asyncio.sleep(0.01)
+            self.assertEqual(calls, ['ws://first.example:4000'])
+            self.assertTrue(controller.request_connection('second.example:4000', 'Kirin', 'two'))
+            await asyncio.wait_for(second_started.wait(), 2)
+            self.assertEqual(cancelled, ['ws://first.example:4000'])
+            self.assertEqual(calls[-1], 'ws://second.example:4000')
+            saved = store.load('world-a')
+            self.assertEqual(saved.server, 'ws://second.example:4000')
+            self.assertEqual(saved.password, 'two')
+
+    async def _cleanup_task(self, controller, task):
+        controller.stop()
+        if not task.done():
+            task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+
+
+class WorldRebindTests(unittest.IsolatedAsyncioTestCase):
+    async def test_bind_world_change_clears_pending_and_emits_reset(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            store = WorldSettingsStore(root / 'world-connections.json')
+            live = {'world': 'world-a'}
+            controller = SidecarController(
+                settings_store=store,
+                identity=lambda: live['world'],
+                save_paths=lambda: [root / 'World_1.sav'],
+                read_save=lambda path: SimpleNamespace(world_id=live['world']),
+                gates_ready=lambda world_id: True,
+                make_client_args=lambda *args: SimpleNamespace(),
+                bridge_runner=lambda args, chat: None,
+            )
+            await controller.bind_world()
+            controller._pending_settings = ConnectionSettings.from_values('old:4000', 'Kirin')
+            live['world'] = 'world-b'
+            await controller.bind_world()
+            events = [event for event in controller.events if isinstance(event, StatusEvent)]
+            self.assertTrue(any(event.state == 'world_changed' for event in events))
+            self.assertIsNone(controller._pending_settings)
+            self.assertEqual(controller.world_id, 'world-b')
+
+
+class GateMetadataTests(unittest.TestCase):
+    def test_bridge_rejects_stale_slot_registry_metadata(self):
+        import json, tempfile
+        from prototype_bridge import validate_gate_metadata, GateConfigurationError
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = pathlib.Path(tmp) / 'construct-bridge'
+            directory.mkdir()
+            gate = directory / 'gate.tsv'
+            gate.write_text('world\tworld-a\n', encoding='utf8')
+            meta = gate.with_name(gate.name + '.meta.json')
+            meta.write_text(json.dumps({'construct_ids': ['A']}), encoding='utf8')
+            args = SimpleNamespace(correlated_dir=str(directory), recipe_dir=None, upgrade_dir=None, resource_dir=None)
+            validate_gate_metadata(args, {'construct_ids': ['A']})
+            with self.assertRaises(GateConfigurationError):
+                validate_gate_metadata(args, {'construct_ids': ['B']})
+            meta.unlink()
+            with self.assertRaises(GateConfigurationError):
+                validate_gate_metadata(args, {'construct_ids': ['A']})
+
+
 class GateFileTests(unittest.TestCase):
-    def test_gate_ready_requires_matching_world(self):
+    def test_gate_ready_requires_matching_world_slot_server_and_file_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
             runtime = pathlib.Path(tmp)
             gate = runtime / 'construct-bridge' / 'gate.tsv'
-            gate.parent.mkdir(parents=True)
-            gate.write_text('world\tworld-a\nsink\tHomeBase\nunlock\tOilPresser\n', encoding='utf8')
+            write_gate(gate, 'world\tworld-a\nsink\tHomeBase\nunlock\tOilPresser\n', 'world-a')
             self.assertTrue(gates_ready_for_world('world-a', runtime_root=runtime))
+            self.assertTrue(gates_ready_for_world('world-a', runtime_root=runtime, slot='Kirin', server='localhost'))
             self.assertFalse(gates_ready_for_world('world-b', runtime_root=runtime))
-            other = runtime / 'resource-bridge' / 'gate.tsv'
-            other.parent.mkdir(parents=True)
-            other.write_text('world\tworld-b\n', encoding='utf8')
+            self.assertFalse(gates_ready_for_world('world-a', runtime_root=runtime, slot='Other'))
+            self.assertFalse(gates_ready_for_world('world-a', runtime_root=runtime, server='other:4000'))
+            gate.write_text('world\tworld-a\ntampered\n', encoding='utf8')
             self.assertFalse(gates_ready_for_world('world-a', runtime_root=runtime))
+            write_gate(gate, 'world\tworld-a\nsink\tHomeBase\nunlock\tOilPresser\n', 'world-a')
+            other = runtime / 'resource-bridge' / 'gate.tsv'
+            write_gate(other, 'world\tworld-b\n', 'world-b')
+            self.assertFalse(gates_ready_for_world('world-a', runtime_root=runtime))
+            other.unlink()
+            other.with_name(other.name + '.meta.json').unlink()
+            self.assertTrue(gates_ready_for_world('world-a', runtime_root=runtime))
 
 
 if __name__ == '__main__':

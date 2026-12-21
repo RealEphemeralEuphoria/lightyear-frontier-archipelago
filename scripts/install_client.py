@@ -56,7 +56,7 @@ def main(argv=None) -> int:
         print('Enabled:', ', '.join(name for name, value in options.items() if value and name != 'lazy_gates'))
         print('Installed the Lightyear Frontier AP client.')
         print('Undo manifest:', manifest)
-        print('Launch Lightyear Frontier from Steam. The in-game panel starts automatically.')
+        print('Launch Lightyear Frontier from Steam. Open the pause menu to use the in-game panel.')
         return 0
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f'Install failed: {exc}', file=sys.stderr)

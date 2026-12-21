@@ -1,4 +1,5 @@
 import pathlib
+import stat
 import subprocess
 import sys
 import tempfile
@@ -17,17 +18,32 @@ class MailboxTests(unittest.TestCase):
             mailbox = UIMailbox(pathlib.Path(tmp) / 'ui')
             mailbox.publish(status_state='connected', status_text='Connected as Kirin', login=False,
                             default_server='ws://localhost:38281', default_slot='Kirin',
-                            default_password='secret', world_id='world-a',
+                            world_id='world-a', message_seq=3,
                             messages=['first message', 'second\tmessage\nline'])
             text = mailbox.state_path.read_text(encoding='utf8')
             self.assertIn('status_state\tconnected\n', text)
-            self.assertIn('default_password\tsecret\n', text)
+            self.assertNotIn('default_password', text)
             self.assertIn('world_id\tworld-a\n', text)
+            self.assertIn('message_seq\t3\n', text)
             self.assertIn('message\tsecond message line\n', text)
+            self.assertEqual(stat.S_IMODE(mailbox.state_path.stat().st_mode), 0o600)
             mailbox.write_request([['connect', 'ws://localhost:38281', 'Kirin', 'secret'], ['say', 'hello world']])
+            self.assertEqual(stat.S_IMODE(mailbox.requests_dir.stat().st_mode), 0o700)
             requests = mailbox.read_requests()
             self.assertEqual(requests, [('connect', 'ws://localhost:38281', 'Kirin', 'secret'), ('say', 'hello world')])
             self.assertEqual(mailbox.read_requests(), [])
+
+    def test_malformed_request_file_is_ignored_and_removed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mailbox = UIMailbox(pathlib.Path(tmp) / 'ui')
+            mailbox.ensure()
+            bad = mailbox.requests_dir / 'request-bad.txt'
+            bad.write_bytes(b'\xff\xfe\x00')
+            good = mailbox.requests_dir / 'request-good.txt'
+            good.write_text('say\thello\n', encoding='utf8')
+            self.assertEqual(mailbox.read_requests(), [('say', 'hello')])
+            self.assertFalse(bad.exists())
+            self.assertFalse(good.exists())
 
     def test_lua_overlay_has_valid_syntax(self):
         script = ROOT / 'Mods/LightyearAPOverlay/Scripts/main.lua'
@@ -48,6 +64,11 @@ class MailboxTests(unittest.TestCase):
         self.assertIn('display_until', rendered)
         self.assertIn('SetClipping(1)', rendered)
         self.assertIn('max_lines = 4', rendered)
+        self.assertIn('message_seq', rendered)
+        self.assertIn('default_server', rendered)
+        self.assertNotIn('default_password', rendered)
+        self.assertIn('ResetIgnoreMoveInput', rendered)
+        self.assertIn('ResetIgnoreLookInput', rendered)
         self.assertNotIn('SetGamePaused', rendered)
         self.assertNotIn('Key.F7', rendered)
         self.assertNotIn('Tab/Enter: next or connect', rendered)

@@ -8,9 +8,19 @@ local kinds = {
 }
 local bound_world = nil
 
+local function clear_config()
+    bound_world = nil
+    for _, kind in pairs(kinds) do
+        kind.enabled = false
+        kind.gated = {}
+        kind.sink = nil
+        kind.granting = false
+    end
+end
+
 local function load_config()
     local f = io.open(config, "r")
-    if not f then return false end
+    if not f then clear_config(); return false end
     local new_world = nil
     local new_kinds = {
         chip = {method = "Server_UnlockChip", enabled = false, gated = {}, sink = nil, granting = false, ready = kinds.chip.ready},
@@ -35,7 +45,10 @@ local function load_config()
             k.enabled = true
         elseif k.sink then valid = false end
     end
-    if not valid or not new_world or (not new_kinds.chip.enabled and not new_kinds.module.enabled) then return false end
+    if not valid or not new_world or (not new_kinds.chip.enabled and not new_kinds.module.enabled) then
+        clear_config()
+        return false
+    end
     bound_world = new_world
     for kind in pairs(new_kinds) do
         new_kinds[kind].granting = false

@@ -4,12 +4,13 @@
 This is for disposable tests: progression logic and recipe gating remain
 incomplete. Run setup_gate.py and install_experimental_bridge.py first.
 """
-import argparse,asyncio,hashlib,os,pathlib,sys,types
+import argparse,asyncio,atexit,hashlib,os,pathlib,sys,types
 from saved_state import SaveSnapshotError, read_state
 from prototype_bridge import run
 from correlated_bridge import BridgeProtocolError
 from resource_receipts import ResourceRecoveryError
 from overlay import display_available, run_with_overlay
+from instance_lock import InstanceLock
 from sidecar import ConnectionSettings, SidecarController, WorldSettingsStore
 from terminal_adapter import TerminalSidecarAdapter
 from world_handshake import query_world
@@ -43,6 +44,10 @@ def main():
     p.add_argument('--no-overlay',action='store_true',help='Use terminal chat instead of the desktop overlay')
     p.add_argument('--checkpoint-seconds',type=int,default=30,help='Seconds between periodic saves for checks; 0 disables periodic saves')
     args=p.parse_args()
+    lock=InstanceLock(ROOT/'data/runtime/sidecar.lock')
+    if not lock.acquire():
+        p.error('The hidden Lightyear AP sidecar is already running; close the game before running the diagnostic client')
+    atexit.register(lock.release)
     try:
         use_overlay=not args.no_chat and not args.no_overlay and display_available()
         chat=False if use_overlay else (sys.stdin.isatty() and not args.no_chat)

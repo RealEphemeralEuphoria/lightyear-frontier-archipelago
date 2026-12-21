@@ -8,13 +8,15 @@ itself.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import inspect
 import json
 import os
 import pathlib
 from dataclasses import dataclass, field
 
-from archipelago_chat import ChatRenderer, ChatSession, QueueInput, find_saves, normalize_server_address
+from archipelago_chat import ChatRenderer, ChatSession, QueueInput, find_saves, normalize_server_address, redact_server_address
+from grant_dispatch import WorldMismatch
 from saved_state import read_state
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -26,6 +28,10 @@ class SidecarError(RuntimeError):
 
 
 class SaveMatchError(SidecarError):
+    pass
+
+
+class GateConfigurationError(SidecarError):
     pass
 
 
@@ -130,28 +136,56 @@ class ChatEvent:
     text: str
 
 
-def gates_ready_for_world(world_id: str, *, runtime_root=RUNTIME) -> bool:
-    """Return True when existing gate files are already bound to ``world_id``."""
+def _gate_file_valid(path: pathlib.Path, world_id: str, slot: str | None, server: str | None) -> bool:
+    try:
+        raw = path.read_bytes()
+        lines = raw.decode('utf8').splitlines()
+    except (OSError, UnicodeDecodeError):
+        return False
+    if f'world\t{world_id}' not in lines:
+        return False
+    meta_path = path.with_name(path.name + '.meta.json')
+    try:
+        meta = json.loads(meta_path.read_text(encoding='utf8'))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return False
+    if not isinstance(meta, dict) or meta.get('world') != world_id:
+        return False
+    if not isinstance(meta.get('file_sha256'), str) or meta['file_sha256'] != hashlib.sha256(raw).hexdigest():
+        return False
+    if slot is not None and str(meta.get('slot', '')).casefold() != str(slot).casefold():
+        return False
+    if server is not None:
+        try:
+            expected = redact_server_address(normalize_server_address(server))
+        except ValueError:
+            return False
+        if meta.get('server') != expected:
+            return False
+    return True
+
+
+def gates_ready_for_world(world_id: str, *, runtime_root=RUNTIME, slot: str | None = None, server: str | None = None) -> bool:
+    """Return True when existing gates match the world, slot, server, and file metadata."""
     if not isinstance(world_id, str) or not world_id:
         return False
     runtime_root = pathlib.Path(runtime_root)
     construct = runtime_root / 'construct-bridge' / 'gate.tsv'
-    try:
-        lines = construct.read_text(encoding='utf8').splitlines()
-    except OSError:
-        return False
-    if f'world\t{world_id}' not in lines:
+    if not _gate_file_valid(construct, world_id, slot, server):
         return False
     for name in ('upgrade-bridge', 'recipe-bridge', 'resource-bridge'):
-        path = runtime_root / name / 'gate.tsv'
-        if not path.is_file():
-            continue
-        try:
-            other = path.read_text(encoding='utf8').splitlines()
-        except OSError:
+        directory = runtime_root / name
+        path = directory / 'gate.tsv'
+        meta_path = path.with_name(path.name + '.meta.json')
+        if path.is_file():
+            if not _gate_file_valid(path, world_id, slot, server):
+                return False
+        elif meta_path.exists():
             return False
-        if other and f'world\t{world_id}' not in other:
-            return False
+        # Disabled optional bridges must not leave stale gate files behind.
+        if name in ('upgrade-bridge', 'recipe-bridge') and path.exists():
+            if not path.is_file():
+                return False
     return True
 
 
@@ -197,11 +231,12 @@ def _state_for_status(text: str) -> str:
 class _ControllerChat(ChatSession):
     """Connect a bridge ChatSession to controller events without a UI toolkit."""
 
-    def __init__(self, controller: 'SidecarController', renderer: ChatRenderer):
+    def __init__(self, controller: 'SidecarController', renderer: ChatRenderer, settings: ConnectionSettings | None = None):
         input_source = QueueInput()
         super().__init__(renderer=renderer, input_source=input_source)
         self.controller = controller
         self.queue_input = input_source
+        self.settings = settings
 
     def print(self, text: str | None) -> None:
         if text:
@@ -212,7 +247,7 @@ class _ControllerChat(ChatSession):
         state = _state_for_status(text)
         self.controller.connected = state == 'connected'
         if state == 'connected':
-            self.controller._save_connected_settings()
+            self.controller._save_connected_settings(self.settings)
         self.controller._emit(StatusEvent(str(text), state))
 
 
@@ -262,7 +297,8 @@ class SidecarController:
         self.identity = identity
         self.save_paths = save_paths if save_paths is not None else find_saves
         self.read_save = read_save
-        self.gates_ready = gates_ready if gates_ready is not None else (lambda world_id: gates_ready_for_world(world_id))
+        self.gates_ready = gates_ready
+        self._custom_gates_ready = gates_ready is not None
         self.prepare_gates = prepare_gates if prepare_gates is not None else _default_prepare_gates
         self.make_client_args = make_client_args if make_client_args is not None else _default_make_client_args
         self.bridge_runner = bridge_runner if bridge_runner is not None else _default_bridge_runner
@@ -315,17 +351,49 @@ class SidecarController:
 
     async def bind_world(self):
         live = await self._call(self.identity)
+        previous = self.world_id
+        if previous is not None and live != previous:
+            self._pending_settings = None
+            self._pending_announced = False
+            self._require_request = False
+            self.current_settings = None
+            self.save_path = None
+            self._request_event.clear()
+            try:
+                self.chat.close()
+            except Exception:
+                pass
+            self._emit(StatusEvent('Loading game world...', 'world_changed'))
+        self.world_id = live
         paths = await self._call(self.save_paths)
         matched = find_matching_save(live, paths, read_save=self.read_save)
-        self.world_id = live
         self.save_path = matched
         self.current_settings = self.settings_store.load(live)
         return live, matched, self.current_settings
 
+    def _effective_password(self, server, slot, password):
+        if password:
+            return password
+        if not self.world_id:
+            return password
+        try:
+            saved = self.settings_store.load(self.world_id)
+        except ValueError:
+            return password
+        if not saved or not saved.password:
+            return password
+        try:
+            normalized = normalize_server_address(server)
+        except ValueError:
+            return password
+        if normalized == saved.server and isinstance(slot, str) and slot.strip() == saved.slot:
+            return saved.password
+        return password
+
     def request_connection(self, server, slot, password=None, *, checkpoint_seconds=30, manual_save=False) -> bool:
         try:
             settings = ConnectionSettings.from_values(
-                server, slot, password,
+                server, slot, self._effective_password(server, slot, password),
                 checkpoint_seconds=checkpoint_seconds,
                 manual_save=manual_save,
             )
@@ -339,7 +407,7 @@ class SidecarController:
         self._pending_settings = settings
         self._pending_announced = True
         self._request_event.set()
-        self._emit(StatusEvent(f'Connecting to {settings.server} as {settings.slot}', 'connecting'))
+        self._emit(StatusEvent(f'Connecting to {redact_server_address(settings.server)} as {settings.slot}', 'connecting'))
         return True
 
     def send_chat(self, text: str) -> bool:
@@ -354,11 +422,12 @@ class SidecarController:
         self._request_event.set()
         self.chat.queue_input.push(None)
 
-    def _save_connected_settings(self) -> None:
-        if not self.world_id or self.current_settings is None:
+    def _save_connected_settings(self, settings: ConnectionSettings | None = None) -> None:
+        settings = settings or self.current_settings
+        if not self.world_id or settings is None:
             return
         try:
-            self.settings_store.save(self.world_id, self.current_settings)
+            self.settings_store.save(self.world_id, settings)
         except (OSError, ValueError) as exc:
             self._emit(StatusEvent('Could not save last connection settings: ' + str(exc), 'info'))
 
@@ -372,7 +441,7 @@ class SidecarController:
                 )
             else:
                 settings = ConnectionSettings.from_values(
-                    server_or_settings, slot, password,
+                    server_or_settings, slot, self._effective_password(server_or_settings, slot, password),
                     checkpoint_seconds=checkpoint_seconds,
                     manual_save=manual_save,
                 )
@@ -386,37 +455,52 @@ class SidecarController:
                 self._emit(StatusEvent(str(exc), 'error'))
                 return False
         self.current_settings = settings
-        self._emit(StatusEvent(f'Connecting to {settings.server} as {settings.slot}', 'connecting'))
-        return await self._execute_connection(settings, already_announced=True)
+        self._emit(StatusEvent(f'Connecting to {redact_server_address(settings.server)} as {settings.slot}', 'connecting'))
+        outcome = await self._execute_connection(settings, already_announced=True)
+        return outcome in ('finished', 'stopped', 'replaced')
 
-    async def _execute_connection(self, settings: ConnectionSettings, *, already_announced: bool) -> bool:
+    async def _gates_ready(self, settings: ConnectionSettings) -> bool:
+        if self._custom_gates_ready:
+            try:
+                return await self._call(self.gates_ready, settings, self.world_id)
+            except TypeError:
+                return await self._call(self.gates_ready, self.world_id)
+        return gates_ready_for_world(self.world_id, slot=settings.slot, server=settings.server)
+
+    async def _execute_connection(self, settings: ConnectionSettings, *, already_announced: bool, allow_regate: bool = True) -> str:
+        display_server = redact_server_address(settings.server)
         if not already_announced:
-            self._emit(StatusEvent(f'Connecting to {settings.server} as {settings.slot}', 'connecting'))
+            self._emit(StatusEvent(f'Connecting to {display_server} as {settings.slot}', 'connecting'))
         try:
-            ready = await self._call(self.gates_ready, self.world_id)
+            ready = await self._gates_ready(settings)
             if not ready:
                 self._emit(StatusEvent('Preparing game gates...', 'connecting'))
                 await self._call(self.prepare_gates, settings, self.save_path, self.world_id)
         except Exception as exc:
             self.connected = False
-            self._emit(StatusEvent('Gate preparation failed: ' + str(exc), 'error'))
-            return False
+            message = str(exc).replace(settings.server, display_server)
+            self._emit(StatusEvent('Gate preparation failed: ' + message, 'error'))
+            return 'failed'
         try:
             args = await self._call(self.make_client_args, settings, self.save_path, self.world_id)
         except Exception as exc:
             self.connected = False
-            self._emit(StatusEvent('Client setup failed: ' + str(exc), 'error'))
-            return False
-        self.chat = _ControllerChat(self, self.renderer)
+            message = str(exc).replace(settings.server, display_server)
+            self._emit(StatusEvent('Client setup failed: ' + message, 'error'))
+            return 'failed'
+        self.chat = _ControllerChat(self, self.renderer, settings)
         loop = asyncio.get_running_loop()
         self.chat.start(loop)
+        self._request_event.clear()
+        chat = self.chat
         try:
-            result = self.bridge_runner(args, self.chat)
+            result = self.bridge_runner(args, chat)
             if inspect.isawaitable(result):
                 bridge_task = asyncio.ensure_future(result)
                 stop_task = asyncio.ensure_future(self._stop_event.wait())
+                request_task = asyncio.ensure_future(self._request_event.wait())
                 done, pending = await asyncio.wait(
-                    {bridge_task, stop_task}, return_when=asyncio.FIRST_COMPLETED
+                    {bridge_task, stop_task, request_task}, return_when=asyncio.FIRST_COMPLETED
                 )
                 for task in pending:
                     task.cancel()
@@ -427,15 +511,50 @@ class SidecarController:
                         bridge_task.cancel()
                     await asyncio.gather(bridge_task, return_exceptions=True)
                     self.connected = False
+                    chat.close()
                     self._emit(StatusEvent('Client stopped', 'stopped'))
-                    return True
+                    return 'stopped'
+                if request_task in done and self._pending_settings is not None:
+                    if not bridge_task.done():
+                        bridge_task.cancel()
+                    await asyncio.gather(bridge_task, return_exceptions=True)
+                    self._request_event.clear()
+                    self.connected = False
+                    chat.close()
+                    return 'replaced'
+                self._request_event.clear()
                 await bridge_task
+            else:
+                self._request_event.clear()
+        except WorldMismatch:
+            self.connected = False
+            chat.close()
+            return 'rebind'
+        except GateConfigurationError as exc:
+            self.connected = False
+            chat.close()
+            if allow_regate:
+                self._emit(StatusEvent('Preparing game gates...', 'connecting'))
+                try:
+                    await self._call(self.prepare_gates, settings, self.save_path, self.world_id)
+                except Exception as err:
+                    self._emit(StatusEvent('Gate preparation failed: ' + str(err), 'error'))
+                    return 'failed'
+                return await self._execute_connection(settings, already_announced=True, allow_regate=False)
+            self._emit(StatusEvent('Connection failed: ' + str(exc), 'error'))
+            return 'failed'
         except Exception as exc:
             self.connected = False
-            self._emit(StatusEvent('Connection failed: ' + str(exc), 'error'))
-            return False
+            chat.close()
+            message = str(exc).replace(settings.server, display_server)
+            self._emit(StatusEvent('Connection failed: ' + message, 'error'))
+            return 'failed'
         self.connected = False
-        return True
+        try:
+            chat.close()
+        except Exception:
+            pass
+        return 'finished'
 
     async def _wait_for_request(self):
         request_task = asyncio.create_task(self._request_event.wait())
@@ -484,10 +603,14 @@ class SidecarController:
                     continue
                 if settings is None:
                     continue
-                ok = await self._execute_connection(settings, already_announced=announced)
+                outcome = await self._execute_connection(settings, already_announced=announced)
                 if self._stopped:
                     return
-                if not ok:
+                if outcome == 'rebind':
+                    break
+                if outcome == 'replaced':
+                    continue
+                if outcome != 'finished':
                     self._require_request = True
                     self.current_settings = None
                     continue

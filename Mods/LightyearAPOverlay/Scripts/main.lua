@@ -4,27 +4,26 @@ local base = "Z:\\home\\ellise\\workspace\\lightyear-archipelago\\data\\runtime\
 local state_path = base .. "state.txt"
 local request_dir = base .. "requests\\"
 
-local state = {status_state = "", status_text = "Starting Archipelago...", login = false, default_server = "", default_slot = "", default_password = "", world_id = "", messages = {}}
+local state = {status_state = "", status_text = "Starting Archipelago...", login = false, default_server = "", default_slot = "", world_id = "", message_seq = 0, messages = {}}
 local panel_visible = false
 local panel_focused = false
 local chat_input = ""
 local active_field = "server"
 local fields = {server = "", slot = "", password = ""}
 local request_counter = 0
-local draw_error_reported = false
 local last_world_id = nil
 local last_pause_open = nil
 local state_initialized = false
-local last_message_count = 0
-local last_message_tail = ""
+local last_message_seq = 0
+local input_blocked = false
 local display_until = 0
 local DISPLAY_SECONDS = 8
 local last_panel = {x = 0, y = 0, w = 0, h = 0}
-local umg_owner, umg_canvas, umg_text, umg_slot = nil, nil, nil, nil
 local umg_reported = false
 local umg_created_reported = false
 local hud_ui, pause_ui = nil, nil
 local update_umg = function() end
+local set_panel_focused = function() end
 
 local PANEL_W, PANEL_H = 560, 200
 local PANEL_MARGIN, PANEL_TOP = 30, 188
@@ -43,12 +42,6 @@ local function get_value(param)
     return nil
 end
 
-local function as_number(param)
-    local value = get_value(param)
-    if type(value) == "number" then return value end
-    return tonumber(value) or 0
-end
-
 local function clean(value)
     return (tostring(value or ""):gsub("[\t\r\n]", " "))
 end
@@ -63,7 +56,7 @@ end
 local function refresh_state()
     local f = io.open(state_path, "r")
     if not f then return end
-    local next_state = {status_state = "", status_text = "", login = false, default_server = "", default_slot = "", default_password = "", world_id = "", messages = {}}
+    local next_state = {status_state = "", status_text = "", login = false, default_server = "", default_slot = "", world_id = "", message_seq = 0, messages = {}}
     local ok = pcall(function()
         for line in f:lines() do
             local key, value = line:match("^([^\t]+)\t(.*)$")
@@ -72,6 +65,8 @@ local function refresh_state()
             elseif key == "login" then next_state.login = (value == "1")
             elseif key == "default_server" then next_state.default_server = value
             elseif key == "default_slot" then next_state.default_slot = value
+            elseif key == "world_id" then next_state.world_id = value
+            elseif key == "message_seq" then next_state.message_seq = tonumber(value) or 0
             elseif key == "message" then next_state.messages[#next_state.messages + 1] = value
             end
         end
@@ -83,29 +78,31 @@ local function refresh_state()
         last_world_id = state.world_id
         fields.server = state.default_server or ""
         fields.slot = state.default_slot or ""
-        fields.password = state.default_password or ""
+        fields.password = ""
+        chat_input = ""
+        active_field = "server"
+        if panel_focused then set_panel_focused(false) end
     end
     local new_message = false
-    local msg_count = #state.messages
-    local msg_tail = msg_count > 0 and state.messages[msg_count] or ""
-    if state_initialized then
-        if msg_count > last_message_count then
-            new_message = true
-        elseif msg_count == last_message_count and msg_count > 0 and msg_tail ~= last_message_tail then
-            new_message = true
-        end
-    end
+    if state_initialized and state.message_seq > last_message_seq then new_message = true end
     state_initialized = true
-    last_message_count = msg_count
-    last_message_tail = msg_tail
+    last_message_seq = state.message_seq
     return new_message
 end
 
 local function set_game_input_blocked(blocked)
+    blocked = blocked and true or false
+    if input_blocked == blocked then return end
     local pc = FindFirstOf("FarMechPlayerController")
     if not pc or not pc:IsValid() then return end
-    pcall(function() pc:SetIgnoreMoveInput(blocked) end)
-    pcall(function() pc:SetIgnoreLookInput(blocked) end)
+    input_blocked = blocked
+    if blocked then
+        pcall(function() pc:SetIgnoreMoveInput(true) end)
+        pcall(function() pc:SetIgnoreLookInput(true) end)
+    else
+        pcall(function() pc:ResetIgnoreMoveInput() end)
+        pcall(function() pc:ResetIgnoreLookInput() end)
+    end
 end
 
 local function set_focus_to_game_viewport()
@@ -115,7 +112,7 @@ local function set_focus_to_game_viewport()
     end
 end
 
-local function set_panel_focused(focused)
+set_panel_focused = function(focused)
     if not panel_visible then focused = false end
     panel_focused = focused and true or false
     set_game_input_blocked(panel_focused)
@@ -404,7 +401,6 @@ local function ensure_umg()
         if not umg_reported then umg_reported = true; debug_log("Widget_HUD_C instance not found") end
         return nil
     end
-    umg_owner = widget
     local canvas = nil
     for _, candidate in ipairs({widget.Parent_Canvas, widget.SharedMainCanvas, widget.Common_Canvas, widget.Mech_Canvas, widget.SharedUncurvedCanvas, widget.Pilot_Canvas, widget.PilotMainCanvas}) do
         if candidate and candidate:IsValid() then canvas = candidate; break end
@@ -413,7 +409,6 @@ local function ensure_umg()
         if not umg_reported then umg_reported = true; debug_log("Widget_HUD_C has no usable canvas property") end
         return nil
     end
-    umg_canvas = canvas
     local outer = widget.WidgetTree or widget
     hud_ui = build_surface(canvas, outer, "hud", widget)
     if hud_ui and not umg_created_reported then
@@ -474,9 +469,9 @@ local function render_surface(surface, show_panel)
 end
 
 update_umg = function()
-    local pause_open = last_pause_open and true or false
-    render_surface(hud_ui, panel_visible and not pause_open)
-    render_surface(pause_ui, panel_visible and pause_open)
+    local pause_surface_ready = (last_pause_open and pause_ui ~= nil) and true or false
+    render_surface(hud_ui, panel_visible and not pause_surface_ready)
+    render_surface(pause_ui, panel_visible and pause_surface_ready)
 end
 
 local function on_click()
@@ -583,6 +578,7 @@ local function pause_menu_canvas(menu)
     return nil
 end
 
+local pause_canvas_error_name = nil
 local function ensure_pause_umg()
     local menu = get_active_pause_menu()
     if not menu then return nil end
@@ -593,7 +589,10 @@ local function ensure_pause_umg()
     end
     local canvas = pause_menu_canvas(menu)
     if not canvas then
-        debug_log("pause menu has no usable canvas")
+        if pause_canvas_error_name ~= menu_name then
+            pause_canvas_error_name = menu_name
+            debug_log("pause menu has no usable canvas")
+        end
         return nil
     end
     local outer = menu.WidgetTree or menu
@@ -616,7 +615,7 @@ local function bind_keys()
         bind_char(Key[letter], letter:lower(), letter)
     end
     local digits = {"ZERO","ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE"}
-    local shifted_digits = {"", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")"}
+    local shifted_digits = {"!", "@", "#", "$", "%", "^", "&", "*", "(", ")"}
     for index, name in ipairs(digits) do
         bind_char(Key[name], tostring(index - 1), shifted_digits[index])
     end
@@ -631,98 +630,6 @@ local function bind_keys()
     bind_char(Key.OEM_FIVE, "\\", "|")
     bind_char(Key.OEM_SIX, "]", "}")
     bind_char(Key.OEM_SEVEN, "'", "\"")
-end
-
-local function panel_geometry(sx, sy)
-    local panel_w, panel_h = PANEL_W, PANEL_H
-    local x = math.max(24, sx - panel_w - PANEL_MARGIN)
-    local y = PANEL_TOP
-    if y + panel_h > sy - 24 then y = math.max(24, sy - panel_h - 24) end
-    return x, y, panel_w, panel_h
-end
-
-local function draw(hud, sx, sy)
-    local x, y, panel_w, panel_h = panel_geometry(sx, sy)
-    last_panel.x, last_panel.y, last_panel.w, last_panel.h = x, y, panel_w, panel_h
-    local line_h = 20
-    local bg = {R=0.05, G=0.07, B=0.10, A=0.88}
-    local header = {R=0.11, G=0.14, B=0.19, A=0.96}
-    local accent = {R=0.17, G=0.42, B=0.70, A=1.0}
-    local white = {R=0.90, G=0.94, B=0.98, A=1.0}
-    local muted = {R=0.58, G=0.66, B=0.75, A=1.0}
-    local good = {R=0.42, G=0.85, B=0.52, A=1.0}
-    local warn = {R=0.92, G=0.72, B=0.25, A=1.0}
-    local bad = {R=0.95, G=0.43, B=0.43, A=1.0}
-
-    if not panel_visible then return end
-
-    hud:DrawRect(bg, x, y, panel_w, panel_h)
-    hud:DrawRect(header, x, y, panel_w, 34)
-    hud:DrawRect(accent, x, y, 4, panel_h)
-    hud:DrawText("Lightyear Frontier Archipelago", white, x + 16, y + 9, nil, 1.05, false)
-    local status_color = muted
-    if state.status_state == "connected" then status_color = good
-    elseif state.status_state == "connecting" then status_color = warn
-    elseif state.status_state == "error" or state.status_state == "validation_error" then status_color = bad end
-    hud:DrawText(clean(state.status_text), status_color, x + 16, y + 46, nil, 1.0, false)
-
-    local cursor_y = y + 72
-    if state.login then
-        local labels = {
-            {id = "server", label = "Server", value = fields.server},
-            {id = "slot", label = "Slot", value = fields.slot},
-            {id = "password", label = "Password", value = string.rep("*", #fields.password)},
-        }
-        for _, field in ipairs(labels) do
-            local prefix = (active_field == field.id) and "> " or "  "
-            hud:DrawText(prefix .. field.label .. ": " .. clean(field.value), white, x + 18, cursor_y, nil, 1.0, false)
-            cursor_y = cursor_y + 26
-        end
-        hud:DrawText("Click field or Tab/Enter to connect   Esc: hide panel", muted, x + 18, cursor_y + 4, nil, 0.95, false)
-        cursor_y = cursor_y + 34
-    else
-        local max_lines = math.floor((panel_h - 132) / line_h)
-        local start_index = math.max(1, #state.messages - max_lines + 1)
-        for index = start_index, #state.messages do
-            hud:DrawText(clean(state.messages[index]), white, x + 18, cursor_y, nil, 0.95, false)
-            cursor_y = cursor_y + line_h
-        end
-        local input_y = y + panel_h - 42
-        hud:DrawRect(header, x + 12, input_y - 6, panel_w - 24, 30)
-        hud:DrawText("> " .. clean(chat_input) .. "_", white, x + 20, input_y, nil, 1.0, false)
-        hud:DrawText("Click or Enter to chat   Esc: hide panel", muted, x + panel_w - 230, input_y - 26, nil, 0.85, false)
-    end
-end
-
-local hook_installed = false
-local hook_seen = false
-local ensure_hud_reported = false
-local function render_callback(context, size_x, size_y)
-    if hud_ui then return end
-    if not hook_seen then hook_seen = true; debug_log("HUD draw callback fired") end
-    local hud = context and context:get() or context
-    if not hud or not hud:IsValid() then return end
-    local ok_draw, err = pcall(function()
-        local sx = as_number(size_x)
-        local sy = as_number(size_y)
-        if sx <= 0 or sy <= 0 then return end
-        draw(hud, sx, sy)
-    end)
-    if not ok_draw and not draw_error_reported then
-        draw_error_reported = true
-        debug_log("HUD draw error: " .. tostring(err))
-        print("[LightyearAPOverlay] HUD draw error: " .. tostring(err) .. "\n")
-    end
-end
-
-local function install_hud_hook()
-    if hook_installed then return end
-    local ok, pre, post = pcall(RegisterHook, "/Script/Engine.HUD:ReceiveDrawHUD", render_callback, function() end)
-    local custom_ok = pcall(RegisterCustomEvent, "ReceiveDrawHUD", render_callback)
-    if custom_ok then debug_log("custom ReceiveDrawHUD event registered") end
-    if ok and pre ~= nil and post ~= nil then
-        hook_installed = true
-    end
 end
 
 local function ensure_hud()
@@ -766,9 +673,7 @@ local function ensure_hud()
 end
 
 bind_keys()
-install_hud_hook()
 LoopInGameThreadWithDelay(250, function()
-    install_hud_hook()
     ensure_hud()
     local ui = ensure_umg()
     local new_message = refresh_state()

@@ -22,6 +22,12 @@ if ! command -v python3 >/dev/null 2>&1; then
   printf 'Python 3 is required. Install it with your package manager and try again.\n' >&2
   exit 1
 fi
+if [[ "$command_name" == uninstall ]]; then
+  if [[ "${1:-}" != "--undo" || $# -lt 2 ]]; then
+    printf 'Usage: ./lightyear uninstall --undo /path/to/manifest.json\n' >&2
+    exit 2
+  fi
+fi
 if [[ "$command_name" == setup ]]; then script=scripts/prepare_playtest.py; fi
 if [[ "$command_name" == connect ]]; then script=client/run_experimental.py; fi
 if [[ "$command_name" == dev-setup || "$command_name" == dev-connect ]]; then

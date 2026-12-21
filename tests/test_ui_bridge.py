@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'client'))
-from sidecar import ConnectionSettings, SidecarController, WorldSettingsStore
+from sidecar import ConnectionSettings, SidecarController, StatusEvent, WorldSettingsStore
 from ui_bridge import UIBridge
 from ui_ipc import UIMailbox
 
@@ -100,7 +100,7 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('needs_connection', text)
             self.assertIn('default_server\t\n', text)
             self.assertIn('default_slot\t\n', text)
-            self.assertIn('default_password\t\n', text)
+            self.assertNotIn('default_password', text)
             self.assertIn('world_id\tworld-a\n', text)
             mailbox.write_request([['connect', 'example.com:4000', 'Kirin', 'secret']])
             text = await self.wait_for_file(mailbox.state_path, 'status_state\tconnected')
@@ -137,8 +137,28 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('Connection refused: room not found', text)
             self.assertIn('default_server\tws://old.example.com:4000', text)
             self.assertIn('default_slot\tKirin', text)
-            self.assertIn('default_password\tsecret', text)
+            self.assertNotIn('secret', text)
             self.assertEqual(store.load('world-a').server, 'ws://old.example.com:4000')
+            bridge.failure = None
+            mailbox.write_request([['connect', 'old.example.com:4000', 'Kirin', '']])
+            text = await self.wait_for_file(mailbox.state_path, 'status_state\tconnected')
+            self.assertIn('login\t0', text)
+            self.assertEqual(bridge.calls[-1].password, 'secret')
+
+    async def test_world_change_clears_old_chat_and_pending_requests(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            store = WorldSettingsStore(root / 'world-connections.json')
+            store.save('world-a', ConnectionSettings.from_values('localhost', 'Kirin', 'secret'))
+            bridge = HoldBridge(chat_message={'cmd': 'PrintJSON', 'data': [{'type': 'text', 'text': 'old world'}]})
+            controller, mailbox, ui = await self.start(store=store, root=root, bridge=bridge)
+            await self.wait_for_file(mailbox.state_path, 'message\told world')
+            mailbox.write_request([['say', 'pending']])
+            ui.handle_event(StatusEvent('Loading game world...', 'world_changed'))
+            text = mailbox.state_path.read_text(encoding='utf8')
+            self.assertNotIn('message\told world', text)
+            self.assertNotIn('old world', text)
+            self.assertEqual(mailbox.read_requests(), [])
 
     async def test_saved_connection_auto_connects_without_form(self):
         with tempfile.TemporaryDirectory() as tmp:

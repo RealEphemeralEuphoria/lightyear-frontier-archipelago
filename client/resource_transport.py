@@ -24,6 +24,10 @@ def request_resource(directory, *, world_id, item_index, tag, item, amount, allo
                 raise BridgeProtocolError('Invalid resource grant receipt')
             if fields[3]=='ambiguous':
                 raise BridgeProtocolError('A resource grant could not be confirmed. Inspect grant.blocked and the save before retrying.')
+            if fields[3]=='full':
+                # The game verified zero inventory change and keeps the request
+                # pending; it will retry after the player frees space.
+                return nonce
             if fields[3]!='invoked':raise BridgeProtocolError('Game rejected resource grant: '+fields[3])
             return nonce
         time.sleep(interval)

@@ -100,7 +100,10 @@ def _launch_command(root):
     if sys.platform=='win32':
         return f'start "" /B "{python}" "{script}" --from-game'
     launcher=root.resolve()/'scripts/launch_sidecar.sh'
-    return _wine_path(launcher, shorten=True)
+    command=_wine_path(launcher, shorten=True)
+    if any(ch in command for ch in ' \t'):
+        return f'"{command}"'
+    return command
 
 def _render(source,root):
     path=str(root.resolve())

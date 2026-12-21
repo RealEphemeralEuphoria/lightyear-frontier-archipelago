@@ -4,7 +4,7 @@
 Reads but does not modify the chosen save. Does not install or enable mods.
 Requires a disposable prototype seed; real multiworld logic is incomplete.
 """
-import argparse,asyncio,json,os,pathlib,sys,uuid
+import argparse,asyncio,hashlib,json,os,pathlib,sys,uuid
 import websockets
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -12,10 +12,23 @@ sys.path.insert(0,str(ROOT/'scripts'))
 from prepare_construct_gate import make_config, scope_config
 from prepare_upgrade_gate import make_upgrade_config
 from prepare_recipe_gate import make_recipe_config
+from archipelago_chat import normalize_server_address, redact_server_address
 from saved_state import read_state
 from prototype_bridge import GAME
 
-async def fetch_slot_data(server,slot,*,include_locations=False,password=None):
+def _connected_slot_name(packet,fallback):
+    own=packet.get('slot')
+    for player in packet.get('players') or []:
+        if isinstance(player,dict) and player.get('slot')==own:
+            name=player.get('alias') or player.get('name')
+            if isinstance(name,str) and name.strip():return name.strip()
+        elif isinstance(player,(list,tuple)) and len(player)>2 and player[1]==own:
+            if isinstance(player[2],str) and player[2].strip():return player[2].strip()
+    info=(packet.get('slot_info') or {}).get(str(own))
+    if isinstance(info,dict) and isinstance(info.get('name'),str) and info['name'].strip():return info['name'].strip()
+    return fallback
+
+async def _fetch_slot_session(server,slot,*,include_locations=False,password=None):
     async with websockets.connect(server,open_timeout=10) as ws:
         async for raw in ws:
             for packet in json.loads(raw):
@@ -29,23 +42,45 @@ async def fetch_slot_data(server,slot,*,include_locations=False,password=None):
                     data=packet.get('slot_data') or {}
                     ids=data.get('construct_ids')
                     if not isinstance(ids,list) or not ids or not all(isinstance(x,str) for x in ids):raise ValueError('Missing construct IDs from slot')
-                    if include_locations:
-                        return data,set(packet.get('missing_locations',[]))|set(packet.get('checked_locations',[]))
-                    return data
+                    locations=set(packet.get('missing_locations',[]))|set(packet.get('checked_locations',[])) if include_locations else None
+                    return data,locations,_connected_slot_name(packet,slot)
     raise RuntimeError('Server disconnected before providing slot data')
+
+async def fetch_slot_data(server,slot,*,include_locations=False,password=None):
+    data,locations,_=await _fetch_slot_session(server,slot,include_locations=include_locations,password=password)
+    return (data,locations) if include_locations else data
 
 async def fetch_slot(server,slot):
     return (await fetch_slot_data(server,slot))['construct_ids']
 
+def gate_meta_path(path):
+    return pathlib.Path(path).with_name(pathlib.Path(path).name+'.meta.json')
+
 def write_optional_config(path, config):
     """Keep the next launch from loading an old gate for a disabled option."""
+    meta=gate_meta_path(path)
     if config is None:
         path.unlink(missing_ok=True)
+        meta.unlink(missing_ok=True)
         return
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_name(path.name+'.new')
     temp.write_text(config,encoding='utf8')
     os.replace(temp,path)
+
+def write_gate_meta(path, *, world, slot, server, slot_data):
+    meta={
+        'version':1,'world':world,'slot':slot,'server':redact_server_address(normalize_server_address(server)),
+        'file_sha256':hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest(),
+        'construct_ids':slot_data.get('construct_ids',[]),
+        'recipe_ids':slot_data.get('recipe_ids',[]),
+        'upgrade_ids':slot_data.get('upgrade_ids',[]),
+        'resource_ids':slot_data.get('resource_ids',[]),
+    }
+    meta_path=gate_meta_path(path)
+    temp=meta_path.with_name(meta_path.name+'.new')
+    temp.write_text(json.dumps(meta,indent=2,sort_keys=True)+'\n',encoding='utf8')
+    os.replace(temp,meta_path)
 
 def validate_bootstrap_chip(name, research_rows):
     if any(row['game_id'].casefold()==name.casefold() for row in research_rows):
@@ -82,7 +117,7 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
     if experimental_locked_chip_sink:
         validate_bootstrap_chip(chip_sink,json.loads((ROOT/'worlds/lightyear_frontier/research.json').read_text()))
     save=pathlib.Path(save)
-    data=await fetch_slot_data(server,slot,password=password);ids=data['construct_ids']
+    data,_,authenticated_slot=await _fetch_slot_session(server,slot,password=password);ids=data['construct_ids']
     known=json.loads((ROOT/'data/ap-candidates/DT_Constructs.json').read_text())
     saved=read_state(save)
     resource_ids=data.get('resource_ids',[])
@@ -115,6 +150,8 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
     write_optional_config(upgrade_output,scope_config(saved.world_id,upgrade_config) if upgrade_config else None)
     write_optional_config(recipe_output,recipe_config)
     write_optional_config(resource_output,scope_config(saved.world_id,'') if resource_ids else None)
+    for path,enabled in ((output,True),(upgrade_output,bool(upgrade_config)),(recipe_output,bool(recipe_config)),(resource_output,bool(resource_ids))):
+        if enabled:write_gate_meta(path,world=saved.world_id,slot=authenticated_slot,server=server,slot_data=data)
     return {'construct_count':len(ids),'bootstrap_chip':bootstrap_chip,'gate':output}
 
 async def main():

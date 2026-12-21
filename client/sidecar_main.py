@@ -76,6 +76,7 @@ class SidecarRunner:
             ui_task = asyncio.create_task(self.ui_bridge.poll_requests())
         started = self.clock()
         seen_game = False
+        ui_failures = 0
         try:
             while True:
                 if task.done():
@@ -84,6 +85,13 @@ class SidecarRunner:
                         self.log(f'controller failed: {type(exc).__name__}: {exc}')
                         return 1
                     return 0
+                if ui_task is not None and ui_task.done():
+                    exc = ui_task.exception() if not ui_task.cancelled() else None
+                    self.log(f'ui bridge failed: {type(exc).__name__}: {exc}' if exc else 'ui bridge stopped unexpectedly')
+                    ui_failures += 1
+                    if ui_failures >= 3:
+                        return 1
+                    ui_task = asyncio.create_task(self.ui_bridge.poll_requests())
                 running = bool(self.game_running())
                 if running:
                     seen_game = True
@@ -140,6 +148,7 @@ def main(argv=None) -> int:
         controller = build_controller(runtime, log_path)
         mailbox = UIMailbox(runtime / 'ui')
         mailbox.ensure()
+        mailbox.clear_requests()
         ui_bridge = UIBridge(controller, mailbox)
         runner = SidecarRunner(controller, game_running=game_process_running, log_path=log_path,
                                poll_interval=args.poll_seconds, ui_bridge=ui_bridge)

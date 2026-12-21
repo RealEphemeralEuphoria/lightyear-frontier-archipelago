@@ -4,13 +4,14 @@ from __future__ import annotations
 import asyncio
 from collections import deque
 
+from archipelago_chat import redact_server_address
 from sidecar import ChatEvent, StatusEvent
 from ui_ipc import UIMailbox
 
 
 class UIBridge:
     def __init__(self, controller, mailbox: UIMailbox, *, history: int = 40, poll_interval: float = 0.1,
-                 default_server: str = '', default_slot: str = '', default_password: str = ''):
+                 default_server: str = '', default_slot: str = ''):
         self.controller = controller
         self.mailbox = mailbox
         self.messages = deque(maxlen=history)
@@ -20,8 +21,8 @@ class UIBridge:
         self.status_text = 'Starting Archipelago...'
         self.default_server = default_server
         self.default_slot = default_slot
-        self.default_password = default_password
         self.last_error = ''
+        self.message_seq = 0
         self.ever_connected = False
         self._unsubscribe = controller.subscribe(self.handle_event)
 
@@ -35,9 +36,9 @@ class UIBridge:
             login=self.login,
             default_server=self.default_server,
             default_slot=self.default_slot,
-            default_password=self.default_password if self.login else '',
             world_id=getattr(self.controller, 'world_id', '') or '',
             messages=list(self.messages),
+            message_seq=self.message_seq,
         )
 
     def load_saved_defaults(self):
@@ -49,18 +50,17 @@ class UIBridge:
             except ValueError:
                 settings = None
         if settings is not None:
-            self.default_server = settings.server
+            self.default_server = redact_server_address(settings.server)
             self.default_slot = settings.slot
-            self.default_password = settings.password or ''
         else:
             self.default_server = ''
             self.default_slot = ''
-            self.default_password = ''
 
     def handle_event(self, event):
         if isinstance(event, ChatEvent):
             text = str(event.text).replace('\t', ' ').replace('\r', ' ').replace('\n', ' ')
             self.messages.append(text)
+            self.message_seq += 1
             self.publish()
             return
         if not isinstance(event, StatusEvent):
@@ -69,7 +69,17 @@ class UIBridge:
         text = str(event.text)
         self.status_state = state
         self.status_text = text
-        if state == 'validation_error':
+        if state == 'world_changed':
+            self.messages.clear()
+            self.message_seq = 0
+            self.login = False
+            self.default_server = ''
+            self.default_slot = ''
+            self.last_error = ''
+            self.ever_connected = False
+            self.status_state = 'connecting'
+            self.mailbox.clear_requests()
+        elif state == 'validation_error':
             self.login = True
             self.last_error = text
         elif state == 'needs_connection':

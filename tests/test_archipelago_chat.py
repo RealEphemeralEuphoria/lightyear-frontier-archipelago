@@ -8,9 +8,11 @@ sys.path.insert(0, str(ROOT / 'client'))
 from archipelago_chat import (
     ChatRenderer,
     ChatSession,
+    default_save_folder,
     find_saves,
     normalize_server_address,
     read_profile,
+    redact_server_address,
     write_profile,
 )
 
@@ -100,6 +102,22 @@ class AddressAndProfileTests(unittest.TestCase):
             self.assertEqual(profile['slot'], 'Kirin')
             self.assertNotIn('password', profile)
             self.assertEqual(read_profile(path.with_name('missing.json')), {})
+
+
+class SaveDiscoveryTests(unittest.TestCase):
+    def test_default_save_folder_uses_override_and_windows_localappdata(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {'LIGHTYEAR_SAVE_DIR': '/tmp/custom-saves'}, clear=False):
+            self.assertEqual(default_save_folder(), pathlib.Path('/tmp/custom-saves'))
+        with mock.patch.dict(os.environ, {'LOCALAPPDATA': 'C:/Users/Player/AppData/Local'}, clear=False):
+            os.environ.pop('LIGHTYEAR_SAVE_DIR', None)
+            with mock.patch.object(sys, 'platform', 'win32'):
+                self.assertEqual(default_save_folder(), pathlib.Path('C:/Users/Player/AppData/Local/FarMech/Saved/SaveGames'))
+
+    def test_redacts_embedded_server_credentials(self):
+        self.assertEqual(redact_server_address('ws://user:secret@example.com:4000/room'), 'ws://***@example.com:4000/room')
+        self.assertEqual(redact_server_address('example.com:38281'), 'ws://example.com:38281')
 
 
 class ChatInputSessionTests(unittest.TestCase):

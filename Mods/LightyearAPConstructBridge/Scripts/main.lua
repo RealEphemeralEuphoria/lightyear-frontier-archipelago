@@ -4,19 +4,27 @@ local config, request, response = base.."gate.tsv", base.."grant.request", base.
 local bound_world, sink, gated, gated_count = nil, nil, {}, 0
 local ready, granting = false, false
 
+local function clear_config()
+    bound_world, sink, gated, gated_count = nil, nil, {}, 0
+end
+
 local function load_config()
     local file = io.open(config, "r")
-    if not file then return false end
+    if not file then clear_config(); return false end
     local new_world, new_sink, new_gated, count = nil, nil, {}, 0
+    local valid = true
     for line in file:lines() do
         local kind, name = line:match("^([a-z]+)\t([^\t\r\n]+)$")
         if kind == "world" and not new_world then new_world = name
         elseif kind == "sink" and name:match("^[%w_]+$") and not new_sink then new_sink = name
         elseif kind == "unlock" and name:match("^[%w_]+$") and not new_gated[name:lower()] then new_gated[name:lower()] = true; count = count + 1
-        else file:close(); return false end
+        else valid = false; break end
     end
     file:close()
-    if not new_world or not new_sink or count == 0 or new_gated[new_sink:lower()] then return false end
+    if not valid or not new_world or not new_sink or count == 0 or new_gated[new_sink:lower()] then
+        clear_config()
+        return false
+    end
     bound_world, sink, gated, gated_count = new_world, new_sink, new_gated, count
     return true
 end

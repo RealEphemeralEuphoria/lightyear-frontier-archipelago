@@ -64,4 +64,12 @@ poll()
 redirected = nil
 hook_fn(context, param)
 assert(redirected == nil, 'gate stayed active after world change')
+-- Removing the optional gate must clear the previous binding.
+files[base .. 'gate.tsv'] = {'world\tworld-1', 'sink\tHomeBase', 'unlock\tOilPresser'}
+poll()
+files[base .. 'gate.tsv'] = nil
+poll()
+redirected = nil
+hook_fn(context, param)
+assert(redirected == nil, 'gate stayed active after config removal')
 print('PASS: construct gate reloads without restart and tolerates missing config')
