@@ -44,9 +44,6 @@ class Session:
         self.connected=True
         return {'cmd':'LocationChecks','locations':self.journal.checks()}
 
-    def observe_check(self, location):
-        return self.observe_checks([location])
-
     def observe_checks(self, locations):
         if not self.connected or self.journal is None: raise SessionError('Not connected')
         locations=list(locations)
@@ -62,11 +59,3 @@ class Session:
         try: self.journal.receive(index,items)
         except ItemSequenceGap: return [{'cmd':'Sync'}, {'cmd':'LocationChecks','locations':self.journal.checks()}]
         return []
-
-    def pending_items(self):
-        if self.journal is None: raise SessionError('Not bound')
-        return self.journal.pending()
-
-    def acknowledge_item(self,index):
-        if self.journal is None: raise SessionError('Not bound')
-        self.journal.acknowledge(index)

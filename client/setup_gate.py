@@ -52,9 +52,6 @@ async def fetch_slot_data(server,slot,*,include_locations=False,password=None):
     data,locations,_=await _fetch_slot_session(server,slot,include_locations=include_locations,password=password)
     return (data,locations) if include_locations else data
 
-async def fetch_slot(server,slot):
-    return (await fetch_slot_data(server,slot))['construct_ids']
-
 def gate_meta_path(path):
     return pathlib.Path(path).with_name(pathlib.Path(path).name+'.meta.json')
 

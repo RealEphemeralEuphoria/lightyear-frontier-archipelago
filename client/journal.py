@@ -33,8 +33,6 @@ class Journal:
         except Exception:
             self.db.close();raise
     def close(self): self.db.close()
-    def add_check(self, location):
-        with self.db: self.db.execute('INSERT OR IGNORE INTO checks VALUES (?)',(location,))
     def add_checks(self, locations):
         with self.db:self.db.executemany('INSERT OR IGNORE INTO checks VALUES (?)',((location,) for location in locations))
     def checks(self): return [row[0] for row in self.db.execute('SELECT location FROM checks ORDER BY location')]

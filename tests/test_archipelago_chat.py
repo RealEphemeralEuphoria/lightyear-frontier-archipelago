@@ -9,7 +9,6 @@ from archipelago_chat import (
     ChatRenderer,
     ChatSession,
     default_save_folder,
-    find_saves,
     normalize_server_address,
     read_profile,
     redact_server_address,

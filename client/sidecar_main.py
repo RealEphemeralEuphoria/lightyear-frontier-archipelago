@@ -28,8 +28,6 @@ from world_handshake import query_world_async
 
 RUNTIME = ROOT / 'data/runtime'
 LOG_PATH = RUNTIME / 'sidecar.log'
-LOCK_PATH = RUNTIME / 'sidecar.lock'
-SETTINGS_PATH = RUNTIME / 'world-connections.json'
 
 
 def write_log(path, message: str) -> None:
@@ -122,14 +120,6 @@ def build_controller(runtime=RUNTIME, log_path=LOG_PATH):
         identity=lambda: query_world_async(pathlib.Path(runtime) / 'identity'),
         save_paths=find_saves,
     )
-
-
-def _event_line(event) -> str:
-    if isinstance(event, ChatEvent):
-        return 'chat: ' + event.text
-    if isinstance(event, StatusEvent):
-        return f'[{event.state}] {event.text}'
-    return str(event)
 
 
 def main(argv=None) -> int:

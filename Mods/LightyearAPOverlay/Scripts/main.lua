@@ -24,6 +24,7 @@ local DISPLAY_SECONDS = 8
 local last_panel = {x = 0, y = 0, w = 0, h = 0}
 local umg_reported = false
 local umg_created_reported = false
+local ensure_hud_reported = false
 local hud_ui, pause_ui = nil, nil
 local update_umg = function() end
 local set_panel_focused = function() end

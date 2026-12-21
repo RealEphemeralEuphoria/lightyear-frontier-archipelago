@@ -52,6 +52,6 @@ class InstanceLock:
     def __enter__(self):
         return self
 
-    def __exit__(self, exc_type, exc, tb):
+    def __exit__(self, exc_type, exc, _tb):
         if self._handle is not None:
             self.release()

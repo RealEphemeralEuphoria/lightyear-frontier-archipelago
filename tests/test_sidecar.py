@@ -1,6 +1,5 @@
 import asyncio
 import io
-import json
 import pathlib
 import stat
 import sys

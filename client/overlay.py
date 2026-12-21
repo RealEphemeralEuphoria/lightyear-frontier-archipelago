@@ -10,12 +10,10 @@ from __future__ import annotations
 
 import asyncio
 import os
-import pathlib
 import queue
 import re
 import subprocess
 import threading
-import time
 
 from archipelago_chat import ChatRenderer, ChatSession, QueueInput
 

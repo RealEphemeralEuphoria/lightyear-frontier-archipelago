@@ -22,7 +22,6 @@ class RuntimeBundle:
     directory: pathlib.Path
     platform: str
     interpreter: pathlib.Path
-    windowed_interpreter: pathlib.Path | None
     site_packages: pathlib.Path
     manifest: dict
 
@@ -126,16 +125,7 @@ def validate_runtime_bundle(bundle_dir, *, platform: str | None = None, root=Non
             raise ValueError('Runtime manifest Python version does not match the bundled interpreter')
         if dependencies.get('websockets') != version_match.group(2):
             raise ValueError('Runtime manifest websockets version does not match the bundled package')
-    return RuntimeBundle(bundle_dir, bundle_platform, interpreter, windowed, site_packages, manifest)
-
-
-def find_runtime_bundle(root, platform: str | None = None) -> pathlib.Path | None:
-    root = pathlib.Path(root).resolve()
-    platform = platform or current_platform()
-    for candidate in (root / 'runtime' / platform, root / 'dist/runtime' / platform):
-        if (candidate / MANIFEST_NAME).is_file():
-            return candidate
-    return None
+    return RuntimeBundle(bundle_dir, bundle_platform, interpreter, site_packages, manifest)
 
 
 def _runtime_candidates(root: pathlib.Path, platform: str) -> list[pathlib.Path]:

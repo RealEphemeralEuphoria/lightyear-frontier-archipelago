@@ -213,7 +213,7 @@ class _NonBlockingExecutor:
     async def __aenter__(self):
         return self.worker
 
-    async def __aexit__(self, exc_type, exc, tb):
+    async def __aexit__(self, exc_type, exc, _tb):
         loop=asyncio.get_running_loop()
         shutdown=functools.partial(self.worker.shutdown,wait=True,cancel_futures=True)
         cancelled=exc_type is not None and issubclass(exc_type,asyncio.CancelledError)

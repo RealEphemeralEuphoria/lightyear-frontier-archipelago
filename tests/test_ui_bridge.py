@@ -200,7 +200,7 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             bridge = HoldBridge(chat_message=packet)
             controller, mailbox, ui = await self.start(store=store, root=root, bridge=bridge)
             await self.wait_for_file(mailbox.state_path, 'status_state\tconnected')
-            text = await self.wait_for_file(mailbox.state_path, 'message\tKirin: hello')
+            await self.wait_for_file(mailbox.state_path, 'message\tKirin: hello')
             mailbox.write_request([['say', 'hello world']])
             for _ in range(100):
                 if bridge.sent:
