@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'client'))
 from archipelago_chat import find_saves
 from game_process import game_process_running
 from instance_lock import InstanceLock
+from private_fs import secure_directory
 from sidecar import ChatEvent, SidecarController, StatusEvent, WorldSettingsStore
 from ui_bridge import UIBridge
 from ui_ipc import UIMailbox
@@ -138,6 +139,7 @@ def main(argv=None) -> int:
     parser.add_argument('--poll-seconds', type=float, default=2.0)
     args = parser.parse_args(argv)
     runtime = args.runtime_dir.resolve()
+    secure_directory(runtime)
     log_path = args.log.resolve()
     lock = InstanceLock(runtime / 'sidecar.lock')
     if not lock.acquire():

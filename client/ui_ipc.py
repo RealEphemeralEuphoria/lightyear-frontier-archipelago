@@ -1,10 +1,10 @@
 """File mailbox shared by the hidden sidecar and the native in-game HUD."""
 from __future__ import annotations
 
-import os
 import pathlib
 import re
-import stat
+
+from private_fs import secure_directory, write_private_text
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_UI_DIR = ROOT / 'data/runtime/ui'
@@ -21,27 +21,9 @@ class UIMailbox:
         self.state_path = self.directory / 'state.txt'
         self.requests_dir = self.directory / 'requests'
 
-    @staticmethod
-    def _secure_dir(path: pathlib.Path) -> None:
-        path.mkdir(parents=True, exist_ok=True)
-        try:
-            os.chmod(path, stat.S_IRWXU)
-        except OSError:
-            pass
-
-    @staticmethod
-    def _write_private(path: pathlib.Path, text: str) -> None:
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        try:
-            os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)
-        except OSError:
-            pass
-        with os.fdopen(fd, 'w', encoding='utf8') as handle:
-            handle.write(text)
-
     def ensure(self) -> None:
-        self._secure_dir(self.directory)
-        self._secure_dir(self.requests_dir)
+        secure_directory(self.directory)
+        secure_directory(self.requests_dir)
 
     def clear_requests(self) -> None:
         if not self.requests_dir.is_dir():
@@ -70,7 +52,7 @@ class UIMailbox:
         for message in messages:
             lines.append('message\t' + _safe(message))
         temp = self.state_path.with_name(self.state_path.name + '.tmp')
-        self._write_private(temp, '\n'.join(lines) + '\n')
+        write_private_text(temp, '\n'.join(lines) + '\n')
         temp.replace(self.state_path)
 
     def write_request(self, lines) -> pathlib.Path:
@@ -78,7 +60,7 @@ class UIMailbox:
         self.ensure()
         temp = self.requests_dir / 'request-stub.tmp'
         target = self.requests_dir / 'request-stub.txt'
-        self._write_private(temp, '\n'.join(_safe(line) if isinstance(line, str) else '\t'.join(_safe(x) for x in line) for line in lines) + '\n')
+        write_private_text(temp, '\n'.join(_safe(line) if isinstance(line, str) else '\t'.join(_safe(x) for x in line) for line in lines) + '\n')
         temp.replace(target)
         return target
 

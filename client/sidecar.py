@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 
 from archipelago_chat import ChatRenderer, ChatSession, QueueInput, find_saves, normalize_server_address, redact_server_address
 from grant_dispatch import WorldMismatch
+from private_fs import secure_directory, secure_file, write_private_text
 from saved_state import read_state
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -115,14 +116,11 @@ class WorldSettingsStore:
             raise ValueError('Expected ConnectionSettings')
         data = self._read()
         data['worlds'][world_id] = settings.to_dict()
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        secure_directory(self.path.parent)
         temp = self.path.with_name(self.path.name + '.new')
-        temp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
-        try:
-            os.chmod(temp, 0o600)
-        except OSError:
-            pass
+        write_private_text(temp, json.dumps(data, indent=2, ensure_ascii=False) + '\n')
         os.replace(temp, self.path)
+        secure_file(self.path)
 
 
 @dataclass(frozen=True)
@@ -231,12 +229,13 @@ def _state_for_status(text: str) -> str:
 class _ControllerChat(ChatSession):
     """Connect a bridge ChatSession to controller events without a UI toolkit."""
 
-    def __init__(self, controller: 'SidecarController', renderer: ChatRenderer, settings: ConnectionSettings | None = None):
+    def __init__(self, controller: 'SidecarController', renderer: ChatRenderer, settings: ConnectionSettings | None = None, connected_event=None):
         input_source = QueueInput()
         super().__init__(renderer=renderer, input_source=input_source)
         self.controller = controller
         self.queue_input = input_source
         self.settings = settings
+        self.connected_event = connected_event
 
     def print(self, text: str | None) -> None:
         if text:
@@ -248,6 +247,8 @@ class _ControllerChat(ChatSession):
         self.controller.connected = state == 'connected'
         if state == 'connected':
             self.controller._save_connected_settings(self.settings)
+            if self.connected_event is not None:
+                self.connected_event.set()
         self.controller._emit(StatusEvent(str(text), state))
 
 
@@ -292,6 +293,8 @@ class SidecarController:
         sleep=asyncio.sleep,
         renderer=None,
         retry_delay: float = 2.0,
+        attempt_timeout: float = 15.0,
+        world_poll_interval: float = 0.5,
     ):
         self.settings_store = settings_store
         self.identity = identity
@@ -306,6 +309,8 @@ class SidecarController:
         self.sleep = sleep
         self.renderer = renderer or ChatRenderer(color=False)
         self.retry_delay = retry_delay
+        self.attempt_timeout = attempt_timeout
+        self.world_poll_interval = world_poll_interval
 
         self.events: list[StatusEvent | ChatEvent] = []
         self._listeners = []
@@ -467,108 +472,150 @@ class SidecarController:
                 return await self._call(self.gates_ready, self.world_id)
         return gates_ready_for_world(self.world_id, slot=settings.slot, server=settings.server)
 
-    async def _execute_connection(self, settings: ConnectionSettings, *, already_announced: bool, allow_regate: bool = True) -> str:
-        display_server = redact_server_address(settings.server)
-        if not already_announced:
-            self._emit(StatusEvent(f'Connecting to {display_server} as {settings.slot}', 'connecting'))
-        try:
-            ready = await self._gates_ready(settings)
-            if not ready:
-                self._emit(StatusEvent('Preparing game gates...', 'connecting'))
-                await self._call(self.prepare_gates, settings, self.save_path, self.world_id)
-        except Exception as exc:
-            self.connected = False
-            message = str(exc).replace(settings.server, display_server)
-            self._emit(StatusEvent('Gate preparation failed: ' + message, 'error'))
-            return 'failed'
-        try:
-            args = await self._call(self.make_client_args, settings, self.save_path, self.world_id)
-        except Exception as exc:
-            self.connected = False
-            message = str(exc).replace(settings.server, display_server)
-            self._emit(StatusEvent('Client setup failed: ' + message, 'error'))
-            return 'failed'
-        self.chat = _ControllerChat(self, self.renderer, settings)
-        loop = asyncio.get_running_loop()
-        self.chat.start(loop)
-        self._request_event.clear()
-        chat = self.chat
-        try:
-            result = self.bridge_runner(args, chat)
-            if inspect.isawaitable(result):
-                bridge_task = asyncio.ensure_future(result)
-                stop_task = asyncio.ensure_future(self._stop_event.wait())
-                request_task = asyncio.ensure_future(self._request_event.wait())
-                done, pending = await asyncio.wait(
-                    {bridge_task, stop_task, request_task}, return_when=asyncio.FIRST_COMPLETED
-                )
-                for task in pending:
-                    task.cancel()
-                if pending:
-                    await asyncio.gather(*pending, return_exceptions=True)
-                if self._stop_event.is_set():
-                    if not bridge_task.done():
-                        bridge_task.cancel()
-                    await asyncio.gather(bridge_task, return_exceptions=True)
-                    self.connected = False
-                    chat.close()
-                    self._emit(StatusEvent('Client stopped', 'stopped'))
-                    return 'stopped'
-                if request_task in done and self._pending_settings is not None:
-                    if not bridge_task.done():
-                        bridge_task.cancel()
-                    await asyncio.gather(bridge_task, return_exceptions=True)
-                    self._request_event.clear()
-                    self.connected = False
-                    chat.close()
-                    return 'replaced'
-                self._request_event.clear()
-                await bridge_task
-            else:
-                self._request_event.clear()
-        except WorldMismatch:
-            self.connected = False
-            chat.close()
-            return 'rebind'
-        except GateConfigurationError as exc:
-            self.connected = False
-            chat.close()
-            if allow_regate:
-                self._emit(StatusEvent('Preparing game gates...', 'connecting'))
-                try:
-                    await self._call(self.prepare_gates, settings, self.save_path, self.world_id)
-                except Exception as err:
-                    self._emit(StatusEvent('Gate preparation failed: ' + str(err), 'error'))
-                    return 'failed'
-                return await self._execute_connection(settings, already_announced=True, allow_regate=False)
-            self._emit(StatusEvent('Connection failed: ' + str(exc), 'error'))
-            return 'failed'
-        except Exception as exc:
-            self.connected = False
-            chat.close()
-            message = str(exc).replace(settings.server, display_server)
-            self._emit(StatusEvent('Connection failed: ' + message, 'error'))
-            return 'failed'
-        self.connected = False
+    @staticmethod
+    def _close_chat(chat) -> None:
+        if chat is None:
+            return
         try:
             chat.close()
         except Exception:
             pass
-        return 'finished'
+
+    async def _execute_connection(self, settings: ConnectionSettings, *, already_announced: bool, allow_regate: bool = True, force_prepare: bool = False) -> str:
+        display_server = redact_server_address(settings.server)
+        if not already_announced:
+            self._emit(StatusEvent(f'Connecting to {display_server} as {settings.slot}', 'connecting'))
+        loop = asyncio.get_running_loop()
+        connected_event = asyncio.Event()
+        chat_ref = {'chat': None}
+        self._request_event.clear()
+
+        async def attempt_worker() -> None:
+            live = await self._call(self.identity)
+            if live != self.world_id:
+                raise WorldMismatch('Loaded world changed before connecting')
+            ready = False if force_prepare else await self._gates_ready(settings)
+            if not ready:
+                self._emit(StatusEvent('Preparing game gates...', 'connecting'))
+                await self._call(self.prepare_gates, settings, self.save_path, self.world_id)
+                live = await self._call(self.identity)
+                if live != self.world_id:
+                    raise WorldMismatch('Loaded world changed during gate preparation')
+            args = await self._call(self.make_client_args, settings, self.save_path, self.world_id)
+            chat = _ControllerChat(self, self.renderer, settings, connected_event)
+            chat_ref['chat'] = chat
+            self.chat = chat
+            chat.start(loop)
+            result = self.bridge_runner(args, chat)
+            if inspect.isawaitable(result):
+                await result
+
+        attempt_task = asyncio.ensure_future(attempt_worker())
+        stop_task = asyncio.ensure_future(self._stop_event.wait())
+        request_task = asyncio.ensure_future(self._request_event.wait())
+        timeout_task = asyncio.ensure_future(asyncio.sleep(self.attempt_timeout))
+        wait_set = {attempt_task, stop_task, request_task, timeout_task}
+
+        async def cancel_attempt() -> None:
+            for task in (timeout_task, request_task, stop_task):
+                if not task.done():
+                    task.cancel()
+            if not attempt_task.done():
+                attempt_task.cancel()
+            await asyncio.gather(attempt_task, timeout_task, request_task, stop_task, return_exceptions=True)
+
+        try:
+            while True:
+                done, pending = await asyncio.wait(wait_set, return_when=asyncio.FIRST_COMPLETED)
+                if self._stop_event.is_set():
+                    self.connected = False
+                    await cancel_attempt()
+                    self._close_chat(chat_ref['chat'])
+                    self._emit(StatusEvent('Client stopped', 'stopped'))
+                    return 'stopped'
+                if request_task in done and self._pending_settings is not None:
+                    self.connected = False
+                    await cancel_attempt()
+                    self._request_event.clear()
+                    self._close_chat(chat_ref['chat'])
+                    return 'replaced'
+                if timeout_task in done and not connected_event.is_set():
+                    self.connected = False
+                    await cancel_attempt()
+                    self._close_chat(chat_ref['chat'])
+                    self._emit(StatusEvent('Connection failed: Timed out connecting to ' + display_server, 'error'))
+                    return 'failed'
+                if attempt_task in done:
+                    await attempt_task
+                    self.connected = False
+                    self._close_chat(chat_ref['chat'])
+                    return 'finished'
+                if connected_event.is_set() and not timeout_task.done():
+                    timeout_task.cancel()
+                    await asyncio.gather(timeout_task, return_exceptions=True)
+                    wait_set.discard(timeout_task)
+                    continue
+                if request_task in done:
+                    self._request_event.clear()
+                    request_task = asyncio.ensure_future(self._request_event.wait())
+                    wait_set.add(request_task)
+                    continue
+                if timeout_task in done:
+                    wait_set.discard(timeout_task)
+                    continue
+                # A pending task completed but was already handled; keep waiting.
+                if not wait_set:
+                    self.connected = False
+                    self._close_chat(chat_ref['chat'])
+                    return 'failed'
+        except WorldMismatch:
+            self.connected = False
+            await cancel_attempt()
+            self._close_chat(chat_ref['chat'])
+            return 'rebind'
+        except GateConfigurationError as exc:
+            self.connected = False
+            await cancel_attempt()
+            self._close_chat(chat_ref['chat'])
+            if allow_regate:
+                return await self._execute_connection(settings, already_announced=True, allow_regate=False, force_prepare=True)
+            message = str(exc).replace(settings.server, display_server)
+            self._emit(StatusEvent('Connection failed: ' + message, 'error'))
+            return 'failed'
+        except Exception as exc:
+            self.connected = False
+            await cancel_attempt()
+            self._close_chat(chat_ref['chat'])
+            message = str(exc).replace(settings.server, display_server)
+            self._emit(StatusEvent('Connection failed: ' + message, 'error'))
+            return 'failed'
 
     async def _wait_for_request(self):
-        request_task = asyncio.create_task(self._request_event.wait())
-        stop_task = asyncio.create_task(self._stop_event.wait())
-        try:
-            done, pending = await asyncio.wait(
-                {request_task, stop_task}, return_when=asyncio.FIRST_COMPLETED
-            )
-            for task in pending:
-                task.cancel()
-            if pending:
-                await asyncio.gather(*pending, return_exceptions=True)
-        finally:
-            self._request_event.clear()
+        while not self._stopped:
+            request_task = asyncio.create_task(self._request_event.wait())
+            stop_task = asyncio.create_task(self._stop_event.wait())
+            try:
+                done, pending = await asyncio.wait(
+                    {request_task, stop_task}, timeout=self.world_poll_interval,
+                    return_when=asyncio.FIRST_COMPLETED,
+                )
+            finally:
+                for task in (request_task, stop_task):
+                    if not task.done():
+                        task.cancel()
+                await asyncio.gather(request_task, stop_task, return_exceptions=True)
+            if self._stop_event.is_set():
+                return 'stopped'
+            if request_task in done:
+                self._request_event.clear()
+                return 'request'
+            try:
+                live = await self._call(self.identity)
+            except Exception:
+                continue
+            if live != self.world_id:
+                return 'world_changed'
+        return 'stopped'
 
     async def _sleep_or_stop(self, delay: float):
         try:
@@ -597,9 +644,11 @@ class SidecarController:
                     settings = self.current_settings
                 else:
                     self._emit(StatusEvent('Enter Archipelago connection details', 'needs_connection'))
-                    await self._wait_for_request()
+                    wait_result = await self._wait_for_request()
                     if self._stopped:
                         return
+                    if wait_result == 'world_changed':
+                        break
                     continue
                 if settings is None:
                     continue

@@ -104,6 +104,56 @@ def fresh_world_chip_sink(upgrades, known_chips, saved_chips, research_rows):
     validate_bootstrap_chip(candidate,research_rows)
     return candidate
 
+def _legacy_unlock_gate_matches(path, world, ids, saved_unlocks):
+    path=pathlib.Path(path)
+    if not path.is_file():return False
+    try:lines=path.read_text(encoding='utf8').splitlines()
+    except (OSError,UnicodeDecodeError):return False
+    gate_world=None;sink=None;gated=set();valid=True
+    for line in lines:
+        kind,name=line.split('\t',1) if '\t' in line else ('', '')
+        if kind=='world' and gate_world is None and name:gate_world=name
+        elif kind=='sink' and sink is None and name: sink=name
+        elif kind=='unlock' and name: gated.add(name.casefold())
+        else: valid=False;break
+    if not valid or gate_world!=world or not sink or sink.casefold() in gated:return False
+    if gated!={name.casefold() for name in ids}:return False
+    return sink.casefold() in {name.casefold() for name in saved_unlocks}
+
+def _legacy_upgrade_gate_matches(path, world, upgrades, saved):
+    path=pathlib.Path(path)
+    if not path.is_file():return False
+    try:lines=path.read_text(encoding='utf8').splitlines()
+    except (OSError,UnicodeDecodeError):return False
+    gate_world=None;sinks={};gated={'chip':set(),'module':set()};valid=True
+    for line in lines:
+        kind,name=line.split('\t',1) if '\t' in line else ('', '')
+        if kind=='world' and gate_world is None and name:gate_world=name
+        elif kind in ('chip_sink','module_sink') and name:
+            key=kind.split('_',1)[0]
+            if key in sinks:valid=False;break
+            sinks[key]=name
+        elif kind in ('chip','module') and name:gated[kind].add(name.casefold())
+        else:valid=False;break
+    if not valid or gate_world!=world:return False
+    expected={'chip':{row['game_id'].casefold() for row in upgrades if row.get('kind')=='chip'},
+              'module':{row['game_id'].casefold() for row in upgrades if row.get('kind')=='module'}}
+    saved_sets={kind:{name.casefold() for name in saved[kind]} for kind in ('chip','module')}
+    for kind in ('chip','module'):
+        if gated[kind]!=expected[kind]:return False
+        if expected[kind]:
+            sink=sinks.get(kind)
+            if not sink or sink.casefold() in gated[kind] or sink.casefold() not in saved_sets[kind]:return False
+        elif kind in sinks:return False
+    return True
+
+def _resource_gate_matches(path, world):
+    path=pathlib.Path(path)
+    if not path.is_file():return False
+    try:lines=[line for line in path.read_text(encoding='utf8').splitlines() if line]
+    except (OSError,UnicodeDecodeError):return False
+    return lines==['world\t'+world]
+
 async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=None,recipe_output=None,resource_output=None,recipe_sink='CopperWire',chip_sink=None,module_sink=None,experimental_locked_chip_sink=False,password=None):
     """Fetch slot data and write the configured gate files for one save."""
     output=(output or ROOT/'data/runtime/construct-bridge/gate.tsv').resolve()
@@ -124,33 +174,61 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
     catalog=json.loads((ROOT/'worlds/lightyear_frontier/resources.json').read_text())
     if not isinstance(resource_ids,list) or any(type(value) is not int for value in resource_ids) or len(resource_ids)!=len(set(resource_ids)) or not set(resource_ids)<={row['item_id'] for row in catalog}:
         raise ValueError('Unknown or invalid resource item IDs from the server')
-    sink=sink or fresh_world_construct_sink(saved.constructs,ids)
-    if not sink:raise ValueError('No suitable starting blueprint found; use --sink with an unlocked, unshuffled blueprint')
-    config=scope_config(saved.world_id,make_config(sink=sink,unlocks=ids,known=known,saved_unlocks=saved.constructs))
+    saved_constructs={name.casefold() for name in saved.constructs}
+    if _legacy_unlock_gate_matches(output,saved.world_id,ids,saved.constructs):
+        config=output.read_text(encoding='utf8')
+    else:
+        locked_ids=[name for name in ids if name.casefold() not in saved_constructs]
+        if locked_ids:
+            sink=sink or fresh_world_construct_sink(saved.constructs,locked_ids)
+            if not sink:raise ValueError('No suitable starting blueprint found; use --sink with an unlocked, unshuffled blueprint')
+            config=scope_config(saved.world_id,make_config(sink=sink,unlocks=locked_ids,known=known,saved_unlocks=saved.constructs))
+        else:
+            config=scope_config(saved.world_id,'')
     recipe_ids=data.get('recipe_ids',[])
     recipe_config=None
     if recipe_ids:
-        catalog=json.loads((ROOT/'worlds/lightyear_frontier/recipes.json').read_text())
-        recipe_known={row['game_id'] for row in catalog}|{recipe_sink}
-        recipe_config=make_recipe_config(world=saved.world_id,recipes=recipe_ids,known=recipe_known,saved=saved.recipes,sink=recipe_sink,existing_markers=recipe_output.parent.glob('allow-*.txt'))
+        if _legacy_unlock_gate_matches(recipe_output,saved.world_id,recipe_ids,saved.recipes):
+            recipe_config=recipe_output.read_text(encoding='utf8')
+        else:
+            catalog=json.loads((ROOT/'worlds/lightyear_frontier/recipes.json').read_text())
+            recipe_known={row['game_id'] for row in catalog}|{recipe_sink}
+            saved_recipes={name.casefold() for name in saved.recipes}
+            locked_recipes=[name for name in recipe_ids if name.casefold() not in saved_recipes]
+            if locked_recipes:
+                recipe_config=make_recipe_config(world=saved.world_id,recipes=locked_recipes,known=recipe_known,saved=saved.recipes,sink=recipe_sink,existing_markers=recipe_output.parent.glob('allow-*.txt'))
+            else:
+                recipe_config=scope_config(saved.world_id,'')
     upgrades=data.get('upgrade_ids',[])
     upgrade_config=None
     bootstrap_chip=None
     if upgrades:
-        known_chips=set(json.loads((ROOT/'data/ap-candidates/DT_CoreUpgrades.json').read_text()))
-        research_rows=json.loads((ROOT/'worlds/lightyear_frontier/research.json').read_text())
-        if not chip_sink:
-            bootstrap_chip=fresh_world_chip_sink(upgrades,known_chips,saved.chips,research_rows)
-        upgrade_config=make_upgrade_config(upgrades=upgrades,
-            known={'chip':known_chips,
-                   'module':set(json.loads((ROOT/'data/ap-candidates/DT_Modules.json').read_text()))},
-            saved={'chip':saved.chips,'module':saved.modules},sinks={'chip':chip_sink or bootstrap_chip,'module':module_sink},
-            experimental_locked_chip_sink=experimental_locked_chip_sink or bootstrap_chip is not None)
+        if _legacy_upgrade_gate_matches(upgrade_output,saved.world_id,upgrades,saved):
+            upgrade_config=upgrade_output.read_text(encoding='utf8')
+        else:
+            saved_upgrades={'chip':{name.casefold() for name in saved.chips},
+                            'module':{name.casefold() for name in saved.modules}}
+            remaining=[row for row in upgrades if row.get('game_id','').casefold() not in saved_upgrades.get(row.get('kind'),set())]
+            if remaining:
+                known_chips=set(json.loads((ROOT/'data/ap-candidates/DT_CoreUpgrades.json').read_text()))
+                research_rows=json.loads((ROOT/'worlds/lightyear_frontier/research.json').read_text())
+                if not chip_sink:
+                    bootstrap_chip=fresh_world_chip_sink(remaining,known_chips,saved.chips,research_rows)
+                upgrade_config=make_upgrade_config(upgrades=remaining,
+                    known={'chip':known_chips,
+                           'module':set(json.loads((ROOT/'data/ap-candidates/DT_Modules.json').read_text()))},
+                    saved={'chip':saved.chips,'module':saved.modules},sinks={'chip':chip_sink or bootstrap_chip,'module':module_sink},
+                    experimental_locked_chip_sink=experimental_locked_chip_sink or bootstrap_chip is not None)
+            else:
+                upgrade_config=scope_config(saved.world_id,'')
+    resource_config=None
+    if resource_ids:
+        resource_config=resource_output.read_text(encoding='utf8') if _resource_gate_matches(resource_output,saved.world_id) else scope_config(saved.world_id,'')
     write_optional_config(output,config)
     write_optional_config(upgrade_output,scope_config(saved.world_id,upgrade_config) if upgrade_config else None)
     write_optional_config(recipe_output,recipe_config)
-    write_optional_config(resource_output,scope_config(saved.world_id,'') if resource_ids else None)
-    for path,enabled in ((output,True),(upgrade_output,bool(upgrade_config)),(recipe_output,bool(recipe_config)),(resource_output,bool(resource_ids))):
+    write_optional_config(resource_output,resource_config)
+    for path,enabled in ((output,True),(upgrade_output,bool(upgrades)),(recipe_output,bool(recipe_ids)),(resource_output,bool(resource_ids))):
         if enabled:write_gate_meta(path,world=saved.world_id,slot=authenticated_slot,server=server,slot_data=data)
     return {'construct_count':len(ids),'bootstrap_chip':bootstrap_chip,'gate':output}
 

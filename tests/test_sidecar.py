@@ -325,7 +325,112 @@ class AttemptTests(unittest.IsolatedAsyncioTestCase):
         await asyncio.gather(task, return_exceptions=True)
 
 
+class SilentAttemptTests(unittest.IsolatedAsyncioTestCase):
+    async def test_silent_bridge_times_out_before_connected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            store = WorldSettingsStore(root / 'world-connections.json')
+            async def silent(args, chat):
+                await asyncio.Event().wait()
+            controller = SidecarController(
+                settings_store=store,
+                identity=lambda: 'world-a',
+                save_paths=lambda: [root / 'World_1.sav'],
+                read_save=lambda path: SimpleNamespace(world_id='world-a'),
+                gates_ready=lambda world_id: True,
+                make_client_args=lambda *args: SimpleNamespace(),
+                bridge_runner=silent,
+                attempt_timeout=0.05,
+            )
+            settings = ConnectionSettings.from_values('localhost', 'Kirin')
+            self.assertFalse(await asyncio.wait_for(controller.connect(settings), 2))
+            self.assertIn('Timed out connecting', controller.events[-1].text)
+
+    async def test_submission_cancels_in_flight_gate_preparation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            store = WorldSettingsStore(root / 'world-connections.json')
+            started = asyncio.Event()
+            cancelled = []
+            calls = []
+            async def prepare(settings, save, world):
+                calls.append(settings.server)
+                if len(calls) == 1:
+                    started.set()
+                    try:
+                        await asyncio.Event().wait()
+                    except asyncio.CancelledError:
+                        cancelled.append(settings.server)
+                        raise
+            async def bridge(args, chat):
+                chat.handle_packet(CONNECTED_PACKET)
+                await asyncio.Event().wait()
+            controller = SidecarController(
+                settings_store=store,
+                identity=lambda: 'world-a',
+                save_paths=lambda: [root / 'World_1.sav'],
+                read_save=lambda path: SimpleNamespace(world_id='world-a'),
+                gates_ready=lambda world_id: False,
+                prepare_gates=prepare,
+                make_client_args=lambda *args: SimpleNamespace(),
+                bridge_runner=bridge,
+            )
+            task = asyncio.create_task(controller.run())
+            self.addAsyncCleanup(self._stop, controller, task)
+            await asyncio.sleep(0.02)
+            self.assertTrue(controller.request_connection('first.example:4000', 'Kirin'))
+            await asyncio.wait_for(started.wait(), 2)
+            self.assertTrue(controller.request_connection('second.example:4000', 'Kirin'))
+            for _ in range(100):
+                if len(calls) == 2:
+                    break
+                await asyncio.sleep(0.01)
+            self.assertEqual(cancelled, ['ws://first.example:4000'])
+            self.assertEqual(calls[-1], 'ws://second.example:4000')
+
+    async def _stop(self, controller, task):
+        controller.stop()
+        if not task.done():
+            task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+
+
 class WorldRebindTests(unittest.IsolatedAsyncioTestCase):
+    async def test_world_change_while_form_is_open_rebinds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            store = WorldSettingsStore(root / 'world-connections.json')
+            live = {'world': 'world-a'}
+            controller = SidecarController(
+                settings_store=store,
+                identity=lambda: live['world'],
+                save_paths=lambda: [root / 'World_1.sav'],
+                read_save=lambda path: SimpleNamespace(world_id=live['world']),
+                gates_ready=lambda world_id: True,
+                make_client_args=lambda *args: SimpleNamespace(),
+                bridge_runner=lambda args, chat: None,
+                world_poll_interval=0.01,
+            )
+            task = asyncio.create_task(controller.run())
+            self.addAsyncCleanup(self._stop_form_test, controller, task)
+            for _ in range(100):
+                if any(isinstance(event, StatusEvent) and event.state == 'needs_connection' for event in controller.events):
+                    break
+                await asyncio.sleep(0.01)
+            live['world'] = 'world-b'
+            for _ in range(100):
+                if controller.world_id == 'world-b':
+                    break
+                await asyncio.sleep(0.01)
+            self.assertEqual(controller.world_id, 'world-b')
+            self.assertTrue(any(e.state == 'world_changed' for e in controller.events if isinstance(e, StatusEvent)))
+
+    async def _stop_form_test(self, controller, task):
+        controller.stop()
+        if not task.done():
+            task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+
     async def test_bind_world_change_clears_pending_and_emits_reset(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

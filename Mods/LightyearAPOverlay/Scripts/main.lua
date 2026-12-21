@@ -12,10 +12,13 @@ local active_field = "server"
 local fields = {server = "", slot = "", password = ""}
 local request_counter = 0
 local last_world_id = nil
+local last_login = false
 local last_pause_open = nil
 local state_initialized = false
 local last_message_seq = 0
-local input_blocked = false
+local input_lock_controller = nil
+local input_move_locked = false
+local input_look_locked = false
 local display_until = 0
 local DISPLAY_SECONDS = 8
 local last_panel = {x = 0, y = 0, w = 0, h = 0}
@@ -74,8 +77,10 @@ local function refresh_state()
     f:close()
     if not ok then return end
     state = next_state
-    if state.world_id ~= last_world_id then
-        last_world_id = state.world_id
+    local world_changed = state.world_id ~= last_world_id
+    local form_opened = state.login and not last_login
+    if world_changed then last_world_id = state.world_id end
+    if world_changed or form_opened then
         fields.server = state.default_server or ""
         fields.slot = state.default_slot or ""
         fields.password = ""
@@ -83,6 +88,7 @@ local function refresh_state()
         active_field = "server"
         if panel_focused then set_panel_focused(false) end
     end
+    last_login = state.login
     local new_message = false
     if state_initialized and state.message_seq > last_message_seq then new_message = true end
     state_initialized = true
@@ -92,17 +98,32 @@ end
 
 local function set_game_input_blocked(blocked)
     blocked = blocked and true or false
-    if input_blocked == blocked then return end
-    local pc = FindFirstOf("FarMechPlayerController")
-    if not pc or not pc:IsValid() then return end
-    input_blocked = blocked
     if blocked then
-        pcall(function() pc:SetIgnoreMoveInput(true) end)
-        pcall(function() pc:SetIgnoreLookInput(true) end)
-    else
-        pcall(function() pc:ResetIgnoreMoveInput() end)
-        pcall(function() pc:ResetIgnoreLookInput() end)
+        if (input_move_locked or input_look_locked) and input_lock_controller and input_lock_controller:IsValid() then return end
+        input_move_locked = false
+        input_look_locked = false
+        input_lock_controller = nil
+        local pc = FindFirstOf("FarMechPlayerController")
+        if not pc or not pc:IsValid() then return end
+        local move_ok = pcall(function() pc:SetIgnoreMoveInput(true) end)
+        local look_ok = pcall(function() pc:SetIgnoreLookInput(true) end)
+        if not move_ok and not look_ok then return end
+        input_lock_controller = pc
+        input_move_locked = move_ok
+        input_look_locked = look_ok
+        return
     end
+    local pc = input_lock_controller
+    local valid = pc and pc:IsValid()
+    if input_move_locked then
+        if valid then pcall(function() pc:SetIgnoreMoveInput(false) end) end
+        input_move_locked = false
+    end
+    if input_look_locked then
+        if valid then pcall(function() pc:SetIgnoreLookInput(false) end) end
+        input_look_locked = false
+    end
+    input_lock_controller = nil
 end
 
 local function set_focus_to_game_viewport()

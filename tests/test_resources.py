@@ -44,4 +44,18 @@ class ResourceTests(unittest.TestCase):
         self.assertTrue(journal.applied)
         self.assertEqual(process_one(journal,saved_unlocks=set(),**args),'idle')
 
+class ResourceTransportTests(unittest.TestCase):
+    def test_full_response_defers_without_removing_request(self):
+        import tempfile
+        from resource_transport import ResourceGrantDeferred, request_resource
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=pathlib.Path(tmp)
+            nonce='a'*32
+            request=directory/'grant.request'
+            request.write_text('\t'.join([nonce,'world','7','b'*12,'Wood','10'])+'\n',encoding='utf8')
+            (directory/'grant.response').write_text('\t'.join([nonce,'world','7','full'])+'\n',encoding='utf8')
+            with self.assertRaises(ResourceGrantDeferred):
+                request_resource(directory,world_id='world',item_index=7,tag='b'*12,item='Wood',amount=10,allowed={'Wood':10},timeout=0.2,interval=0.01)
+            self.assertTrue(request.exists())
+
 if __name__=='__main__':unittest.main()

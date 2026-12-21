@@ -7,6 +7,7 @@ rules remain incomplete. Do not supply unscoped probe logs to this module.
 """
 from dataclasses import dataclass
 from grant_dispatch import WorldMismatch, process_one
+from resource_transport import ResourceGrantDeferred
 from session import SessionError
 
 @dataclass(frozen=True)
@@ -56,12 +57,16 @@ class BridgeEngine:
         # after requesting a new game-side effect: the snapshot predates it.
         status='idle';last_confirmed=None
         for _ in range(256):
-            status=process_one(self.session.journal,
-                runtime_world_id=snapshot.live_world_id,saved_world_id=snapshot.saved_world_id,
-                saved_unlocks=snapshot.saved_unlocks,registry=self.registry,
-                request=lambda index,name:self.adapter.request_grant(expected,index,name),
-                awaiting_save=snapshot.grant_receipts,noop_items=self.noop_items,
-                saved_key=getattr(self.adapter,'saved_key',lambda index,unlock:unlock))
+            try:
+                status=process_one(self.session.journal,
+                    runtime_world_id=snapshot.live_world_id,saved_world_id=snapshot.saved_world_id,
+                    saved_unlocks=snapshot.saved_unlocks,registry=self.registry,
+                    request=lambda index,name:self.adapter.request_grant(expected,index,name),
+                    awaiting_save=snapshot.grant_receipts,noop_items=self.noop_items,
+                    saved_key=getattr(self.adapter,'saved_key',lambda index,unlock:unlock))
+            except ResourceGrantDeferred:
+                status='deferred'
+                break
             if status in ('confirmed','confirmed_noop'):last_confirmed=status
             else:
                 if status=='idle' and last_confirmed is not None:status=last_confirmed
