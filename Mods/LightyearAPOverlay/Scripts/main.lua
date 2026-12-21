@@ -507,17 +507,37 @@ local function widget_is_visible(widget)
     return true
 end
 
+local function user_widget_active(widget)
+    if not widget or not widget:IsValid() then return false end
+    local ok_vp, in_viewport = pcall(function() return widget:IsInViewport() end)
+    if ok_vp and type(in_viewport) == "boolean" and not in_viewport then return false end
+    return widget_is_visible(widget)
+end
+
 local function get_pause_menu_open()
+    local pc = FindFirstOf("FarMechPlayerController")
+    local game_menu_present = false
+    local game_menu_active = false
+    if pc and pc:IsValid() then
+        local ok_gm, menu = pcall(function() return pc.GameMenu end)
+        if ok_gm and menu and menu:IsValid() then
+            game_menu_present = true
+            game_menu_active = user_widget_active(menu)
+        end
+    end
+    if game_menu_active then return true, "pc.GameMenu" end
+
     local pause_widget = FindFirstOf("Widget_PauseMenu_C")
     local widget_present = pause_widget and pause_widget:IsValid() and true or false
-    local widget_visible = widget_present and widget_is_visible(pause_widget) or false
+    local widget_active = user_widget_active(pause_widget)
+    if widget_active then return true, "pause_widget" end
+
     local player_state = FindFirstOf("BP_FarMechPlayerState_C")
     local in_menu = false
     if player_state and player_state:IsValid() then
         local ok, value = pcall(function() return player_state.IsInMenu end)
         if ok then in_menu = value and true or false end
     end
-    local pc = FindFirstOf("FarMechPlayerController")
     local game_paused = false
     if pc and pc:IsValid() then
         local lib = StaticFindObject("/Script/Engine.Default__GameplayStatics")
@@ -525,17 +545,11 @@ local function get_pause_menu_open()
             local ok, value = pcall(function() return lib:IsGamePaused(pc) end)
             if ok then game_paused = value and true or false end
         end
-        local ok_gm, menu = pcall(function() return pc.GameMenu end)
-        if ok_gm and menu and menu:IsValid() then
-            local ok_name, name = pcall(function() return menu:GetFullName() end)
-            if ok_name and type(name) == "string" and name:find("PauseMenu") then
-                return true, "pc.GameMenu"
-            end
-        end
     end
-    if widget_visible then return true, "pause_widget" end
     if in_menu and game_paused then return true, "player_state+paused" end
-    return false, "widget=" .. tostring(widget_present) .. "/" .. tostring(widget_visible) .. " in_menu=" .. tostring(in_menu) .. " paused=" .. tostring(game_paused)
+    return false, "game_menu=" .. tostring(game_menu_present) .. "/" .. tostring(game_menu_active)
+        .. " widget=" .. tostring(widget_present) .. "/" .. tostring(widget_active)
+        .. " in_menu=" .. tostring(in_menu) .. " paused=" .. tostring(game_paused)
 end
 
 local function bind_keys()
