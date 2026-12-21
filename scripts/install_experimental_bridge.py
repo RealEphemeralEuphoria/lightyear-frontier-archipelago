@@ -84,12 +84,22 @@ def _wine_path(path, *, shorten=False):
 def _sidecar_python(root):
     candidates=[]
     if sys.platform=='win32':
-        candidates.append(root/'.venv/Scripts/pythonw.exe')
-        candidates.append(pathlib.Path(sys.executable).with_name('pythonw.exe'))
-        candidates.append(pathlib.Path(sys.executable))
+        candidates.extend([
+            root/'runtime/windows-x64/python/pythonw.exe',
+            root/'dist/runtime/windows-x64/python/pythonw.exe',
+            root/'runtime/windows-x64/python/python.exe',
+            root/'dist/runtime/windows-x64/python/python.exe',
+            root/'.venv/Scripts/pythonw.exe',
+            pathlib.Path(sys.executable).with_name('pythonw.exe'),
+            pathlib.Path(sys.executable),
+        ])
     else:
-        candidates.append(root/'.venv/bin/python')
-        candidates.append(pathlib.Path(sys.executable))
+        candidates.extend([
+            root/'runtime/linux-x64/python/bin/python3',
+            root/'dist/runtime/linux-x64/python/bin/python3',
+            root/'.venv/bin/python',
+            pathlib.Path(sys.executable),
+        ])
     for candidate in candidates:
         if candidate.is_file():return candidate
     return candidates[-1]

@@ -105,8 +105,19 @@ class LauncherInstallTests(unittest.TestCase):
             launcher = (ROOT / 'scripts/launch_sidecar.sh').read_text()
             self.assertIn('--from-game', launcher)
             self.assertIn('sidecar_main.py', launcher)
+            self.assertIn('runtime/linux-x64/python/bin/python3', launcher)
             self.assertIn('PYTHONPATH', launcher)
             self.assertIn('site-packages', launcher)
+
+    def test_windows_sidecar_python_prefers_bundled_runtime(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            bundled = root / 'runtime/windows-x64/python/pythonw.exe'
+            bundled.parent.mkdir(parents=True)
+            bundled.write_bytes(b'')
+            with mock.patch.object(installer.sys, 'platform', 'win32'):
+                self.assertEqual(installer._sidecar_python(root), bundled)
 
     def test_installer_enables_launcher_mod_and_undo_removes_it(self):
         with tempfile.TemporaryDirectory(prefix='launcher-install-', dir=ROOT / 'data/runtime') as tmp:

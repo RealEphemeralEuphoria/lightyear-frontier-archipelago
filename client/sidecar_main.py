@@ -137,7 +137,18 @@ def main(argv=None) -> int:
     parser.add_argument('--runtime-dir', type=pathlib.Path, default=RUNTIME)
     parser.add_argument('--log', type=pathlib.Path, default=LOG_PATH)
     parser.add_argument('--poll-seconds', type=float, default=2.0)
+    parser.add_argument('--self-test', action='store_true', help='Validate the bundled runtime imports and exit')
     args = parser.parse_args(argv)
+    if args.self_test:
+        import websockets
+        import bridge_engine  # noqa: F401
+        import prototype_bridge  # noqa: F401
+        import resource_transport  # noqa: F401
+        version = tuple(map(int, websockets.__version__.split('.')[:2]))
+        if not ((12, 0) <= version < (16, 0)):
+            raise RuntimeError('Unsupported websockets version: ' + websockets.__version__)
+        print('sidecar runtime ok', flush=True)
+        return 0
     runtime = args.runtime_dir.resolve()
     secure_directory(runtime)
     log_path = args.log.resolve()

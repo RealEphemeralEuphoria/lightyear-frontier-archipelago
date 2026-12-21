@@ -11,7 +11,8 @@ blueprints in return.
 ## What you need
 
 - Lightyear Frontier 1.0 on Windows or Linux with Proton, with UE4SS installed.
-- Python 3.10 or newer. The launcher sets up its own environment and dependency.
+- A release bundle containing the bundled sidecar Python runtime. Players do not
+  need Python installed.
 - A new world and a hosted Archipelago seed.
 - The same APWorld version as your seed's host.
 
@@ -25,6 +26,9 @@ Proton:  ~/.steam/steam/steamapps/compatdata/1677110/pfx/drive_c/users/steamuser
 Set `LIGHTYEAR_SAVE_DIR` to override the save folder on either platform.
 
 ## Build the APWorld
+
+Building the APWorld or packaging the runtime from source requires Python 3.10
+or newer for the developer machine.
 
 From this repository:
 
@@ -55,9 +59,22 @@ run the one-time installer:
 ./lightyear install
 ```
 
-On Windows, run `python scripts/install_client.py` instead. The installer
-creates the local Python environment, installs and enables the UE4SS mods and
-the hidden client launcher, and needs no server, slot, or save arguments.
+On Windows, run `install.bat` instead. The installer verifies the bundled
+Python runtime (copying it from `dist/runtime/<platform>` to `runtime/<platform>`
+when needed), runs an offline self-test, installs and enables the UE4SS mods
+and the hidden client launcher, and needs no server, slot, or save arguments.
+No system Python installation is required when using a release bundle.
+
+For development checkouts without a bundled runtime, package one first:
+
+```sh
+python scripts/package_runtime.py --platform linux-x64   # or windows-x64 / all
+```
+
+The runtime archives and dependency versions are pinned and checksum-verified
+in `scripts/package_runtime.py`; the GitHub workflow
+`.github/workflows/package-runtime.yml` builds per-platform runtime artifacts
+and runs the offline sidecar self-test on native runners.
 
 Keep your existing UE4SS Steam launch option (for example
 `WINEDLLOVERRIDES="dwmapi=n,b" %command% -d3d12`); the installer does not
@@ -89,8 +106,11 @@ Developer diagnostics remain available through `./lightyear setup` and
 ## Uninstall
 
 To remove this integration, close the game and use the manifest path printed
-during install. This restores the scripts and mod settings that install
-changed; it does not uninstall UE4SS.
+during install. On Windows run `install.bat --undo <manifest>`; otherwise use
+`./lightyear uninstall --undo <manifest>`. This restores the scripts and mod
+settings that install changed; it does not uninstall UE4SS. The copied
+`runtime/` directory is managed separately and can be deleted after uninstall
+if no other install uses it.
 
 ```sh
 ./lightyear uninstall --undo /path/to/manifest.json

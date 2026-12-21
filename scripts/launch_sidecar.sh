@@ -3,9 +3,22 @@ set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 mkdir -p data/runtime
-site_packages="$(ls -d "$root"/.venv/lib/python*/site-packages 2>/dev/null | head -n 1 || true)"
-if [[ -n "$site_packages" ]]; then
-  export PYTHONPATH="$site_packages${PYTHONPATH:+:$PYTHONPATH}"
+runtime_python=""
+for candidate in "$root/runtime/linux-x64/python/bin/python3" "$root/dist/runtime/linux-x64/python/bin/python3"; do
+  if [[ -x "$candidate" ]]; then runtime_python="$candidate"; break; fi
+done
+if [[ -n "$runtime_python" ]]; then
+  python_bin="$runtime_python"
+else
+  python_bin="$root/.venv/bin/python"
+  site_packages="$(ls -d "$root"/.venv/lib/python*/site-packages 2>/dev/null | head -n 1 || true)"
+  if [[ -n "$site_packages" ]]; then
+    export PYTHONPATH="$site_packages${PYTHONPATH:+:$PYTHONPATH}"
+  fi
 fi
-setsid "$root/.venv/bin/python" "$root/client/sidecar_main.py" --from-game >> "$root/data/runtime/autostart.log" 2>&1 < /dev/null &
+if [[ ! -x "$python_bin" ]]; then
+  printf 'Bundled Python runtime not found and no development venv is available.\n' >> "$root/data/runtime/autostart.log"
+  exit 1
+fi
+setsid "$python_bin" "$root/client/sidecar_main.py" --from-game >> "$root/data/runtime/autostart.log" 2>&1 < /dev/null &
 exit 0

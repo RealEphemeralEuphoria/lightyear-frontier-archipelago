@@ -18,10 +18,6 @@ case "$command_name" in
   *) printf 'Unknown command: %s\nRun ./lightyear --help for usage.\n' "$command_name" >&2; exit 2 ;;
 esac
 
-if ! command -v python3 >/dev/null 2>&1; then
-  printf 'Python 3 is required. Install it with your package manager and try again.\n' >&2
-  exit 1
-fi
 if [[ "$command_name" == uninstall ]]; then
   if [[ "${1:-}" != "--undo" || $# -lt 2 ]]; then
     printf 'Usage: ./lightyear uninstall --undo /path/to/manifest.json\n' >&2
@@ -33,8 +29,26 @@ if [[ "$command_name" == connect ]]; then script=client/run_experimental.py; fi
 if [[ "$command_name" == dev-setup || "$command_name" == dev-connect ]]; then
   printf 'Unknown command: %s\nRun ./lightyear --help for usage.\n' "$command_name" >&2; exit 2
 fi
+runtime_python=""
+for candidate in "$root/runtime/linux-x64/python/bin/python3" "$root/dist/runtime/linux-x64/python/bin/python3"; do
+  if [[ -x "$candidate" ]]; then runtime_python="$candidate"; break; fi
+done
 if [[ "$command_name" == build || "$command_name" == install || "$command_name" == uninstall ]]; then
+  if [[ -n "$runtime_python" ]]; then
+    exec "$runtime_python" "$script" "$@"
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    printf 'Bundled Python runtime not found and python3 is unavailable.\n' >&2
+    exit 1
+  fi
   exec python3 "$script" "$@"
+fi
+if [[ -n "$runtime_python" ]]; then
+  exec "$runtime_python" "$script" "$@"
+fi
+if ! command -v python3 >/dev/null 2>&1; then
+  printf 'Bundled Python runtime not found and python3 is unavailable.\n' >&2
+  exit 1
 fi
 if [[ ! -x .venv/bin/python ]]; then
   printf 'Setting up the client for the first time...\n'
