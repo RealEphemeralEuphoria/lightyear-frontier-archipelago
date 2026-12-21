@@ -103,9 +103,6 @@ inside the game; no terminal or external overlay is needed.
 The client requests a save after receiving an unlock and periodically to send
 checks that rely on saved state. The client exits when the game closes.
 
-Developer diagnostics remain available through `./lightyear setup` and
-`./lightyear connect`; they are not required for normal play.
-
 ## Uninstall
 
 To remove this integration, close the game and use the manifest path printed

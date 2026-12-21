@@ -55,15 +55,6 @@ class UIMailbox:
         write_private_text(temp, '\n'.join(lines) + '\n')
         temp.replace(self.state_path)
 
-    def write_request(self, lines) -> pathlib.Path:
-        """Write a request file. Used by stubs and tests; the Lua mod writes its own."""
-        self.ensure()
-        temp = self.requests_dir / 'request-stub.tmp'
-        target = self.requests_dir / 'request-stub.txt'
-        write_private_text(temp, '\n'.join(_safe(line) if isinstance(line, str) else '\t'.join(_safe(x) for x in line) for line in lines) + '\n')
-        temp.replace(target)
-        return target
-
     def read_requests(self) -> list[tuple]:
         if not self.requests_dir.is_dir():
             return []

@@ -1,9 +1,8 @@
 """Headless Archipelago sidecar session core for Lightyear Frontier.
 
 This module owns connection settings, loaded-world to save matching, gate
-preparation, bridge lifecycle, and toolkit-free status/chat events. Native or
-terminal adapters drive this core; it does not import Tk or read stdin by
-itself.
+preparation, bridge lifecycle, and toolkit-free status/chat events. The hidden
+sidecar and HUD bridge drive this core; it does not import a UI toolkit.
 """
 from __future__ import annotations
 
@@ -13,6 +12,7 @@ import inspect
 import json
 import os
 import pathlib
+import types
 from dataclasses import dataclass, field
 
 from archipelago_chat import ChatRenderer, ChatSession, QueueInput, find_saves, normalize_server_address, redact_server_address
@@ -258,14 +258,27 @@ async def _default_prepare_gates(settings: ConnectionSettings, save_path: pathli
 
 
 def _default_make_client_args(settings: ConnectionSettings, save_path: pathlib.Path, world_id: str):
-    from run_experimental import make_args
-    return make_args(
-        server=settings.server,
-        slot=settings.slot,
-        save=save_path,
-        manual_save=settings.manual_save,
-        checkpoint_seconds=settings.checkpoint_seconds,
-        chat=False,
+    if not settings.server or not settings.slot:
+        raise ValueError('Server and slot are required')
+    if settings.checkpoint_seconds < 0:
+        raise ValueError('Checkpoint interval must be nonnegative')
+    save = pathlib.Path(save_path).resolve()
+    state = read_state(save)
+    runtime = ROOT / 'data/runtime'
+    key = hashlib.sha256((settings.server + '\0' + settings.slot + '\0' + state.world_id).encode('utf8')).hexdigest()[:24]
+    journal = (runtime / 'journals' / ('session-' + key + '.sqlite')).resolve()
+    if not journal.is_relative_to(ROOT):
+        raise ValueError('Journal must be inside the project')
+    journal.parent.mkdir(parents=True, exist_ok=True)
+    return types.SimpleNamespace(
+        server=settings.server, slot=settings.slot, save=str(save), journal=str(journal),
+        identity_dir=str(runtime / 'identity'), correlated_dir=str(runtime / 'construct-bridge'),
+        upgrade_dir=str(runtime / 'upgrade-bridge'), recipe_dir=str(runtime / 'recipe-bridge'),
+        resource_dir=str(runtime / 'resource-bridge'),
+        quest_events=str(runtime / 'quest-completions.tsv'),
+        research_events=str(runtime / 'research-events.tsv'),
+        save_bridge_dir=str(runtime / 'save-test'),
+        auto_save=not settings.manual_save, checkpoint_seconds=settings.checkpoint_seconds,
         password=settings.password,
     )
 
@@ -276,7 +289,7 @@ async def _default_bridge_runner(args, chat):
 
 
 class SidecarController:
-    """Toolkit-free client lifecycle core used by terminal and native adapters."""
+    """Toolkit-free client lifecycle core used by the hidden sidecar."""
 
     def __init__(
         self,
@@ -307,7 +320,7 @@ class SidecarController:
         self.bridge_runner = bridge_runner if bridge_runner is not None else _default_bridge_runner
         self.emit = emit
         self.sleep = sleep
-        self.renderer = renderer or ChatRenderer(color=False)
+        self.renderer = renderer or ChatRenderer()
         self.retry_delay = retry_delay
         self.attempt_timeout = attempt_timeout
         self.world_poll_interval = world_poll_interval

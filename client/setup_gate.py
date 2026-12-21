@@ -4,7 +4,7 @@
 Reads but does not modify the chosen save. Does not install or enable mods.
 Requires a disposable prototype seed; real multiworld logic is incomplete.
 """
-import argparse,asyncio,hashlib,json,os,pathlib,sys,uuid
+import hashlib,json,os,pathlib,sys,uuid
 import websockets
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -47,10 +47,6 @@ async def _fetch_slot_session(server,slot,*,include_locations=False,password=Non
                     locations=set(packet.get('missing_locations',[]))|set(packet.get('checked_locations',[])) if include_locations else None
                     return data,locations,_connected_slot_name(packet,slot)
     raise RuntimeError('Server disconnected before providing slot data')
-
-async def fetch_slot_data(server,slot,*,include_locations=False,password=None):
-    data,locations,_=await _fetch_slot_session(server,slot,include_locations=include_locations,password=password)
-    return (data,locations) if include_locations else data
 
 def gate_meta_path(path):
     return pathlib.Path(path).with_name(pathlib.Path(path).name+'.meta.json')
@@ -154,7 +150,7 @@ def _resource_gate_matches(path, world):
     except (OSError,UnicodeDecodeError):return False
     return lines==['world\t'+world]
 
-async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=None,recipe_output=None,resource_output=None,recipe_sink='CopperWire',chip_sink=None,module_sink=None,experimental_locked_chip_sink=False,password=None):
+async def prepare_gates(server,slot,save,*,output=None,upgrade_output=None,recipe_output=None,resource_output=None,password=None):
     """Fetch slot data and write the configured gate files for one save."""
     output=(output or ROOT/'data/runtime/construct-bridge/gate.tsv').resolve()
     upgrade_output=(upgrade_output or ROOT/'data/runtime/upgrade-bridge/gate.tsv').resolve()
@@ -163,9 +159,6 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
     for path in (output,upgrade_output,recipe_output,resource_output):
         if not path.is_relative_to(ROOT):raise ValueError('Gate output must be inside the project')
     if len({output,upgrade_output,recipe_output,resource_output})!=4:raise ValueError('Gate output paths must be distinct')
-    if experimental_locked_chip_sink and not chip_sink:raise ValueError('The experimental locked chip replacement needs --chip-sink')
-    if experimental_locked_chip_sink:
-        validate_bootstrap_chip(chip_sink,json.loads((ROOT/'worlds/lightyear_frontier/research.json').read_text()))
     save=pathlib.Path(save)
     data,_,authenticated_slot=await _fetch_slot_session(server,slot,password=password);ids=data['construct_ids']
     known=json.loads((ROOT/'data/ap-candidates/DT_Constructs.json').read_text())
@@ -180,8 +173,8 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
     else:
         locked_ids=[name for name in ids if name.casefold() not in saved_constructs]
         if locked_ids:
-            sink=sink or fresh_world_construct_sink(saved.constructs,locked_ids)
-            if not sink:raise ValueError('No suitable starting blueprint found; use --sink with an unlocked, unshuffled blueprint')
+            sink=fresh_world_construct_sink(saved.constructs,locked_ids)
+            if not sink:raise ValueError('No suitable starting blueprint found in this save')
             config=scope_config(saved.world_id,make_config(sink=sink,unlocks=locked_ids,known=known,saved_unlocks=saved.constructs))
         else:
             config=scope_config(saved.world_id,'')
@@ -192,6 +185,7 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
             recipe_config=recipe_output.read_text(encoding='utf8')
         else:
             catalog=json.loads((ROOT/'worlds/lightyear_frontier/recipes.json').read_text())
+            recipe_sink='CopperWire'
             recipe_known={row['game_id'] for row in catalog}|{recipe_sink}
             saved_recipes={name.casefold() for name in saved.recipes}
             locked_recipes=[name for name in recipe_ids if name.casefold() not in saved_recipes]
@@ -212,13 +206,12 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
             if remaining:
                 known_chips=set(json.loads((ROOT/'data/ap-candidates/DT_CoreUpgrades.json').read_text()))
                 research_rows=json.loads((ROOT/'worlds/lightyear_frontier/research.json').read_text())
-                if not chip_sink:
-                    bootstrap_chip=fresh_world_chip_sink(remaining,known_chips,saved.chips,research_rows)
+                bootstrap_chip=fresh_world_chip_sink(remaining,known_chips,saved.chips,research_rows)
                 upgrade_config=scope_config(saved.world_id,make_upgrade_config(upgrades=remaining,
                     known={'chip':known_chips,
                            'module':set(json.loads((ROOT/'data/ap-candidates/DT_Modules.json').read_text()))},
-                    saved={'chip':saved.chips,'module':saved.modules},sinks={'chip':chip_sink or bootstrap_chip,'module':module_sink},
-                    experimental_locked_chip_sink=experimental_locked_chip_sink or bootstrap_chip is not None))
+                    saved={'chip':saved.chips,'module':saved.modules},sinks={'chip':bootstrap_chip,'module':None},
+                    experimental_locked_chip_sink=bootstrap_chip is not None))
             else:
                 upgrade_config=scope_config(saved.world_id,'')
     resource_config=None
@@ -231,25 +224,3 @@ async def prepare_gates(server,slot,save,*,sink=None,output=None,upgrade_output=
     for path,enabled in ((output,True),(upgrade_output,bool(upgrades)),(recipe_output,bool(recipe_ids)),(resource_output,bool(resource_ids))):
         if enabled:write_gate_meta(path,world=saved.world_id,slot=authenticated_slot,server=server,slot_data=data)
     return {'construct_count':len(ids),'bootstrap_chip':bootstrap_chip,'gate':output}
-
-async def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--server',required=True);parser.add_argument('--slot',required=True)
-    parser.add_argument('--save',required=True,type=pathlib.Path);parser.add_argument('--sink',help='Already unlocked, unshuffled replacement blueprint (selected automatically by default)')
-    parser.add_argument('--output',type=pathlib.Path,default=ROOT/'data/runtime/construct-bridge/gate.tsv')
-    parser.add_argument('--upgrade-output',type=pathlib.Path,default=ROOT/'data/runtime/upgrade-bridge/gate.tsv')
-    parser.add_argument('--recipe-output',type=pathlib.Path,default=ROOT/'data/runtime/recipe-bridge/gate.tsv')
-    parser.add_argument('--resource-output',type=pathlib.Path,default=ROOT/'data/runtime/resource-bridge/gate.tsv')
-    parser.add_argument('--recipe-sink',default='CopperWire')
-    parser.add_argument('--chip-sink');parser.add_argument('--module-sink')
-    parser.add_argument('--experimental-locked-chip-sink',action='store_true',
-                        help='Allow the explicitly selected unshuffled chip as a new gate replacement; untested in game and grants it on the first redirected unlock')
-    args=parser.parse_args()
-    result=await prepare_gates(args.server,args.slot,args.save,sink=args.sink,output=args.output,upgrade_output=args.upgrade_output,
-        recipe_output=args.recipe_output,resource_output=args.resource_output,recipe_sink=args.recipe_sink,
-        chip_sink=args.chip_sink,module_sink=args.module_sink,experimental_locked_chip_sink=args.experimental_locked_chip_sink)
-    if result['bootstrap_chip']:
-        print('Fresh-world upgrade gate will use',result['bootstrap_chip'],'as an unshuffled replacement chip; its blueprint unlocks on the first intercepted vanilla chip unlock.')
-    print('Prepared',result['construct_count'],'building gates:',result['gate'])
-
-if __name__=='__main__':asyncio.run(main())

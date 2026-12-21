@@ -27,7 +27,9 @@ class MailboxTests(unittest.TestCase):
             self.assertIn('message_seq\t3\n', text)
             self.assertIn('message\tsecond message line\n', text)
             self.assertEqual(stat.S_IMODE(mailbox.state_path.stat().st_mode), 0o600)
-            mailbox.write_request([['connect', 'ws://localhost:38281', 'Kirin', 'secret'], ['say', 'hello world']])
+            mailbox.ensure()
+            (mailbox.requests_dir / 'request-test.txt').write_text(
+                'connect\tws://localhost:38281\tKirin\tsecret\nsay\thello world\n', encoding='utf8')
             self.assertEqual(stat.S_IMODE(mailbox.requests_dir.stat().st_mode), 0o700)
             requests = mailbox.read_requests()
             self.assertEqual(requests, [('connect', 'ws://localhost:38281', 'Kirin', 'secret'), ('say', 'hello world')])

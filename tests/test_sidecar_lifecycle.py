@@ -185,7 +185,7 @@ class LazyInstallTests(unittest.TestCase):
             (binary / 'dwmapi.dll').write_bytes(b'test')
             cfg = mods / 'mods.txt'
             cfg.write_text('Unrelated : 1\n')
-            options = installer.infer_options(project, lazy_gates=True)
+            options = installer.infer_options(project)
             self.assertTrue(all(options[name] for name in ('upgrades', 'recipes', 'resources', 'launcher', 'overlay')))
             manifest = installer.install(game, project, options)
             text = cfg.read_text()

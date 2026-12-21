@@ -1,10 +1,9 @@
 """Archipelago chat helpers used by the Lightyear Frontier client.
 
 The Archipelago server sends human-readable chat, item, hint, and goal
-announcements as ``PrintJSON`` packets.  This module turns those packets into
-terminal text, tracks the slot/item/location names needed to make them legible,
-and provides a small non-blocking stdin reader for typing chat messages while
-the game bridge is running.
+announcements as ``PrintJSON`` packets. This module turns those packets into
+display text, tracks the slot/item/location names needed to make them legible,
+and provides a queue-backed chat input for the in-game panel.
 """
 from __future__ import annotations
 
@@ -14,7 +13,6 @@ import os
 import pathlib
 import re
 import sys
-import threading
 from dataclasses import dataclass
 from urllib.parse import urlsplit, urlunsplit
 
@@ -38,33 +36,6 @@ def default_save_folder() -> pathlib.Path:
         / '.steam/steam/steamapps/compatdata/1677110/pfx/drive_c/users/steamuser'
         / 'AppData/Local/FarMech/Saved/SaveGames'
     )
-
-
-DEFAULT_SAVE_FOLDER = default_save_folder()
-ANSI = {
-    'reset': '\033[0m',
-    'bold': '\033[1m',
-    'underline': '\033[4m',
-    'black': '\033[30m',
-    'red': '\033[31m',
-    'green': '\033[32m',
-    'yellow': '\033[33m',
-    'blue': '\033[34m',
-    'magenta': '\033[35m',
-    'cyan': '\033[36m',
-    'white': '\033[37m',
-    'slateblue': '\033[34m',
-    'plum': '\033[35m',
-    'salmon': '\033[31m',
-    'orange': '\033[33m',
-}
-HINT_STATUS_COLORS = {
-    0: 'red',
-    10: 'cyan',
-    20: 'salmon',
-    30: 'green',
-    40: 'plum',
-}
 
 
 def normalize_server_address(address: str) -> str:
@@ -141,7 +112,6 @@ def load_game_names(game: str = GAME) -> tuple[dict[int, str], dict[int, str]]:
 class ChatRenderer:
     """Render ``PrintJSON`` packets using the names advertised by the server."""
 
-    color: bool = False
     own_slot: int | None = None
     own_team: int | None = None
     slot_names: dict[int, str] | None = None
@@ -234,28 +204,17 @@ class ChatRenderer:
         names = self.location_names_by_game.get(GAME) or {}
         return names.get(location_id, f'Location {location_id}')
 
-    def _paint(self, text: str, color: str | None) -> str:
-        if not self.color or not color:
-            return text
-        parts = [name for name in str(color).split(';') if name in ANSI]
-        if not parts:
-            return text
-        return ''.join(ANSI[name] for name in parts) + text + ANSI['reset']
-
     def _render_part(self, part: dict) -> str:
         kind = part.get('type') or 'text'
         text = str(part.get('text', ''))
-        color = None
         if kind == 'player_id':
             try:
                 slot = int(text)
             except ValueError:
-                return self._paint(text, 'yellow')
-            color = 'magenta' if self.own_slot is not None and slot == self.own_slot else 'yellow'
+                return text
             text = self.player_name(slot)
         elif kind == 'player_name':
             text = str(part.get('text') or part.get('name') or '')
-            color = 'yellow'
         elif kind == 'item_id':
             try:
                 item_id = int(text)
@@ -264,18 +223,6 @@ class ChatRenderer:
             player = part.get('player')
             if item_id is not None:
                 text = self.item_name(item_id, int(player) if player is not None else None)
-            flags = int(part.get('flags') or 0)
-            if flags & 0b001:
-                color = 'plum'
-            elif flags & 0b010:
-                color = 'slateblue'
-            elif flags & 0b100:
-                color = 'salmon'
-            else:
-                color = 'cyan'
-        elif kind == 'item_name':
-            flags = int(part.get('flags') or 0)
-            color = 'salmon' if flags & 0b100 else 'cyan'
         elif kind == 'location_id':
             try:
                 location_id = int(text)
@@ -284,18 +231,9 @@ class ChatRenderer:
             player = part.get('player')
             if location_id is not None:
                 text = self.location_name(location_id, int(player) if player is not None else None)
-            color = 'green'
-        elif kind == 'location_name':
-            color = 'green'
-        elif kind == 'entrance_name':
-            color = 'blue'
         elif kind == 'hint_status':
-            status = part.get('hint_status')
-            color = HINT_STATUS_COLORS.get(int(status), 'red') if isinstance(status, (int, str)) and str(status).isdigit() else 'red'
             text = str(part.get('text', ''))
-        if part.get('color') and kind == 'color':
-            color = str(part['color'])
-        return self._paint(text, color)
+        return text
 
     def render_packet(self, packet: dict) -> str | None:
         if packet.get('cmd') != 'PrintJSON':
@@ -319,55 +257,8 @@ class ChatRenderer:
         ))
 
 
-class ChatInput:
-    """Read terminal lines on a daemon thread and expose them to asyncio."""
-
-    def __init__(self, *, stream=None):
-        self.stream = stream if stream is not None else sys.stdin
-        self.loop: asyncio.AbstractEventLoop | None = None
-        self.queue: asyncio.Queue[str | None] | None = None
-        self._stop = threading.Event()
-        self._thread: threading.Thread | None = None
-
-    def start(self, loop: asyncio.AbstractEventLoop) -> 'ChatInput':
-        self.loop = loop
-        self.queue = asyncio.Queue()
-
-        def reader():
-            try:
-                while not self._stop.is_set():
-                    line = self.stream.readline()
-                    if line == '' or line is None:
-                        break
-                    if self.loop is not None and self.queue is not None:
-                        self.loop.call_soon_threadsafe(self.queue.put_nowait, line.rstrip('\r\n'))
-            except (OSError, ValueError):
-                pass
-            finally:
-                if self.loop is not None and self.queue is not None:
-                    try:
-                        self.loop.call_soon_threadsafe(self.queue.put_nowait, None)
-                    except RuntimeError:
-                        pass
-
-        self._thread = threading.Thread(target=reader, name='lightyear-chat-input', daemon=True)
-        self._thread.start()
-        return self
-
-    async def next_line(self) -> str | None:
-        if self.queue is None:
-            raise RuntimeError('Chat input is not started')
-        return await self.queue.get()
-
-    def close(self) -> None:
-        self._stop.set()
-
-
 class QueueInput:
-    """Line input backed by a queue, used by the windowed overlay.
-
-    ``push`` is safe to call from Tk callbacks or any other thread.
-    """
+    """Line input backed by a queue for the sidecar and HUD bridge."""
 
     def __init__(self):
         self.loop: asyncio.AbstractEventLoop | None = None
@@ -409,13 +300,11 @@ class QueueInput:
 
 
 class ChatSession:
-    """Bridge-facing state for terminal or overlay chat clients."""
+    """Bridge-facing chat state using a queue-backed input source."""
 
-    def __init__(self, *, color: bool | None = None, renderer: ChatRenderer | None = None, input_stream=None, input_source=None):
-        if renderer is None:
-            renderer = ChatRenderer(color=bool(color) if color is not None else sys.stdout.isatty())
-        self.renderer = renderer
-        self.input = input_source if input_source is not None else ChatInput(stream=input_stream)
+    def __init__(self, *, renderer: ChatRenderer | None = None, input_source):
+        self.renderer = renderer or ChatRenderer()
+        self.input = input_source
         self.quit_requested = False
         self.connected = False
         self.status = 'starting'
@@ -484,22 +373,6 @@ class ChatSession:
                 self.print("Unknown local command. Type /help for a list. Server commands start with !.")
                 continue
             await send({'cmd': 'Say', 'text': line})
-
-
-def read_profile(path: pathlib.Path) -> dict:
-    try:
-        data = json.loads(path.read_text(encoding='utf8'))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return data if isinstance(data, dict) else {}
-
-
-def write_profile(path: pathlib.Path, profile: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    safe = {key: profile[key] for key in ('server', 'slot', 'save', 'checkpoint_seconds', 'manual_save') if key in profile}
-    temp = path.with_name(path.name + '.new')
-    temp.write_text(json.dumps(safe, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
-    temp.replace(path)
 
 
 def find_saves(folder: pathlib.Path | None = None) -> list[pathlib.Path]:

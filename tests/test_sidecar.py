@@ -1,5 +1,4 @@
 import asyncio
-import io
 import pathlib
 import stat
 import sys
@@ -19,7 +18,6 @@ from sidecar import (
     find_matching_save,
     gates_ready_for_world,
 )
-from terminal_adapter import TerminalSidecarAdapter
 
 
 CONNECTED_PACKET = {
@@ -212,17 +210,6 @@ class SidecarTests(unittest.IsolatedAsyncioTestCase):
         chat_events = [event.text for event in controller.events if isinstance(event, ChatEvent)]
         self.assertIn('Kirin: hello', chat_events)
         self.assertNotIn('tkinter', sys.modules)
-
-    async def test_terminal_adapter_prints_status_and_suppresses_chat_when_disabled(self):
-        packet = {'cmd': 'PrintJSON', 'data': [{'type': 'text', 'text': 'Kirin: hello'}]}
-        bridge = FakeArchipelago(chat_message=packet)
-        controller = self.make_controller(bridge=bridge, ready={'world-a'})
-        settings = ConnectionSettings.from_values('localhost', 'Kirin')
-        output = []
-        adapter = TerminalSidecarAdapter(controller, input_stream=io.StringIO(''), output=output.append, show_chat=False)
-        await adapter.run(settings)
-        self.assertTrue(any('Connected as Kirin' in line for line in output))
-        self.assertNotIn('Kirin: hello', output)
 
 
 def write_gate(path, content, world, slot='Kirin', server='ws://localhost:38281'):

@@ -1,4 +1,3 @@
-import io
 import pathlib
 import sys
 import unittest
@@ -8,17 +7,16 @@ sys.path.insert(0, str(ROOT / 'client'))
 from archipelago_chat import (
     ChatRenderer,
     ChatSession,
+    QueueInput,
     default_save_folder,
     normalize_server_address,
-    read_profile,
     redact_server_address,
-    write_profile,
 )
 
 
 class ChatRendererTests(unittest.TestCase):
     def setUp(self):
-        self.renderer = ChatRenderer(color=False)
+        self.renderer = ChatRenderer()
         self.renderer.update_connected({
             'slot': 2,
             'team': 0,
@@ -70,20 +68,12 @@ class ChatRendererTests(unittest.TestCase):
         }
         self.assertEqual(self.renderer.render_packet(packet), 'Wood Bundle at Discover Amber')
 
-    def test_color_output_contains_ansi_codes_when_enabled(self):
-        renderer = ChatRenderer(color=True)
-        renderer.update_connected({'slot': 1, 'team': 0, 'players': [{'team': 0, 'slot': 1, 'name': 'Kirin'}], 'slot_info': {}})
-        packet = {'cmd': 'PrintJSON', 'data': [{'type': 'player_id', 'text': '1'}, {'type': 'text', 'text': ': hi'}]}
-        rendered = renderer.render_packet(packet)
-        self.assertIn('\x1b[', rendered)
-        self.assertIn('Kirin', rendered)
-
     def test_players_and_help(self):
         self.assertIn('1: Alice', self.renderer.players())
         self.assertIn('/help', self.renderer.help_text())
 
 
-class AddressAndProfileTests(unittest.TestCase):
+class AddressTests(unittest.TestCase):
     def test_normalizes_common_server_inputs(self):
         self.assertEqual(normalize_server_address('localhost'), 'ws://localhost:38281')
         self.assertEqual(normalize_server_address('example.com:4000'), 'ws://example.com:4000')
@@ -91,16 +81,6 @@ class AddressAndProfileTests(unittest.TestCase):
         self.assertEqual(normalize_server_address('http://127.0.0.1:8080'), 'ws://127.0.0.1:8080')
         with self.assertRaises(ValueError):
             normalize_server_address('')
-
-    def test_profile_round_trip_omits_secrets(self):
-        import tempfile
-        with tempfile.TemporaryDirectory() as tmp:
-            path = pathlib.Path(tmp) / 'profile.json'
-            write_profile(path, {'server': 'ws://host:38281', 'slot': 'Kirin', 'save': '/tmp/World_1.sav', 'password': 'secret'})
-            profile = read_profile(path)
-            self.assertEqual(profile['slot'], 'Kirin')
-            self.assertNotIn('password', profile)
-            self.assertEqual(read_profile(path.with_name('missing.json')), {})
 
 
 class SaveDiscoveryTests(unittest.TestCase):
@@ -119,10 +99,12 @@ class SaveDiscoveryTests(unittest.TestCase):
         self.assertEqual(redact_server_address('example.com:38281'), 'ws://example.com:38281')
 
 
-class ChatInputSessionTests(unittest.TestCase):
+class ChatSessionTests(unittest.TestCase):
     def test_quit_command_requests_shutdown(self):
         import asyncio
-        session = ChatSession(color=False, input_stream=io.StringIO('/quit\n'))
+        source = QueueInput()
+        source.push('/quit')
+        session = ChatSession(input_source=source)
         sent = []
         closed = []
 
@@ -141,7 +123,10 @@ class ChatInputSessionTests(unittest.TestCase):
 
     def test_chat_line_is_sent_as_say(self):
         import asyncio
-        session = ChatSession(color=False, input_stream=io.StringIO('hello world\n/status\n/quit\n'))
+        source = QueueInput()
+        for line in ('hello world', '/status', '/quit'):
+            source.push(line)
+        session = ChatSession(input_source=source)
         sent = []
 
         async def run_test():

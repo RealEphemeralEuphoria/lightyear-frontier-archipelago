@@ -12,6 +12,13 @@ from ui_bridge import UIBridge
 from ui_ipc import UIMailbox
 
 
+def write_request(mailbox, lines):
+    mailbox.ensure()
+    target = mailbox.requests_dir / 'request-test.txt'
+    content = '\n'.join('\t'.join(str(item) for item in line) for line in lines) + '\n'
+    target.write_text(content, encoding='utf8')
+
+
 CONNECTED = {
     'cmd': 'Connected', 'slot': 1, 'team': 0,
     'players': [{'team': 0, 'slot': 1, 'alias': 'Kirin', 'name': 'Kirin'}],
@@ -102,7 +109,7 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('default_slot\t\n', text)
             self.assertNotIn('default_password', text)
             self.assertIn('world_id\tworld-a\n', text)
-            mailbox.write_request([['connect', 'example.com:4000', 'Kirin', 'secret']])
+            write_request(mailbox, [['connect', 'example.com:4000', 'Kirin', 'secret']])
             text = await self.wait_for_file(mailbox.state_path, 'status_state\tconnected')
             self.assertIn('login\t0', text)
             self.assertNotIn('secret', text)
@@ -116,12 +123,12 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             bridge = HoldBridge(failure=RuntimeError('Connection refused: [InvalidPassword]'))
             controller, mailbox, ui = await self.start(store=store, root=root, bridge=bridge)
             await self.wait_for_file(mailbox.state_path, 'login\t1')
-            mailbox.write_request([['connect', 'localhost', 'Kirin', 'bad']])
+            write_request(mailbox, [['connect', 'localhost', 'Kirin', 'bad']])
             text = await self.wait_for_file(mailbox.state_path, 'InvalidPassword')
             self.assertIn('login\t1', text)
             self.assertNotIn('bad', text)
             bridge.failure = None
-            mailbox.write_request([['connect', 'localhost', 'Kirin', 'good']])
+            write_request(mailbox, [['connect', 'localhost', 'Kirin', 'good']])
             text = await self.wait_for_file(mailbox.state_path, 'status_state\tconnected')
             self.assertIn('login\t0', text)
 
@@ -140,7 +147,7 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('secret', text)
             self.assertEqual(store.load('world-a').server, 'ws://old.example.com:4000')
             bridge.failure = None
-            mailbox.write_request([['connect', 'old.example.com:4000', 'Kirin', '']])
+            write_request(mailbox, [['connect', 'old.example.com:4000', 'Kirin', '']])
             text = await self.wait_for_file(mailbox.state_path, 'status_state\tconnected')
             self.assertIn('login\t0', text)
             self.assertEqual(bridge.calls[-1].password, 'secret')
@@ -153,7 +160,7 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             bridge = HoldBridge(chat_message={'cmd': 'PrintJSON', 'data': [{'type': 'text', 'text': 'old world'}]})
             controller, mailbox, ui = await self.start(store=store, root=root, bridge=bridge)
             await self.wait_for_file(mailbox.state_path, 'message\told world')
-            mailbox.write_request([['say', 'pending']])
+            write_request(mailbox, [['say', 'pending']])
             ui.handle_event(StatusEvent('Loading game world...', 'world_changed'))
             text = mailbox.state_path.read_text(encoding='utf8')
             self.assertNotIn('message\told world', text)
@@ -201,17 +208,17 @@ class UIBridgeTests(unittest.IsolatedAsyncioTestCase):
             controller, mailbox, ui = await self.start(store=store, root=root, bridge=bridge)
             await self.wait_for_file(mailbox.state_path, 'status_state\tconnected')
             await self.wait_for_file(mailbox.state_path, 'message\tKirin: hello')
-            mailbox.write_request([['say', 'hello world']])
+            write_request(mailbox, [['say', 'hello world']])
             for _ in range(100):
                 if bridge.sent:
                     break
                 await asyncio.sleep(0.01)
             self.assertEqual(bridge.sent, [{'cmd': 'Say', 'text': 'hello world'}])
             bridge.sent.clear()
-            mailbox.write_request([['say', '/help']])
+            write_request(mailbox, [['say', '/help']])
             await self.wait_for_file(mailbox.state_path, 'Local commands:')
             self.assertEqual(bridge.sent, [])
-            mailbox.write_request([['say', '!hint Kirin']])
+            write_request(mailbox, [['say', '!hint Kirin']])
             for _ in range(100):
                 if bridge.sent:
                     break

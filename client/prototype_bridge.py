@@ -4,7 +4,6 @@
 Requires the staged construct bridge and identity probe, configured on an
 approved disposable world. It reports the selected saved milestone goal.
 """
-import argparse
 import asyncio
 import concurrent.futures
 import functools
@@ -32,7 +31,7 @@ from research_events import event_checks as research_event_checks
 from resource_receipts import ResourceRecoveryError,session_tag
 from resource_transport import request_resource
 from upgrade_rules import is_allowed_upgrade_sink
-from archipelago_chat import ChatSession, redact_server_address
+from archipelago_chat import redact_server_address
 
 GAME='Lightyear Frontier Prototype'
 BASE=1078900000
@@ -398,8 +397,6 @@ async def run_once(args, chat=None):
 
 async def run(args, chat=None, *, connect_timeout=15.0):
     loop=asyncio.get_running_loop()
-    if chat is None and getattr(args,'chat',False):
-        chat=ChatSession()
     if chat is not None:
         chat.start(loop)
         chat.set_status('Starting client...')
@@ -428,18 +425,3 @@ async def run(args, chat=None, *, connect_timeout=15.0):
             await asyncio.sleep(2)
     finally:
         if chat is not None:chat.close()
-
-
-if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__)
-    for name in ('server','slot','save','identity-dir','correlated-dir','journal'):
-        parser.add_argument('--'+name,required=True)
-    parser.add_argument('--upgrade-dir',default=str(pathlib.Path(__file__).resolve().parents[1]/'data/runtime/upgrade-bridge'))
-    parser.add_argument('--recipe-dir',default=str(pathlib.Path(__file__).resolve().parents[1]/'data/runtime/recipe-bridge'))
-    parser.add_argument('--quest-events',default=str(pathlib.Path(__file__).resolve().parents[1]/'data/runtime/quest-completions.tsv'))
-    parser.add_argument('--research-events',default=str(pathlib.Path(__file__).resolve().parents[1]/'data/runtime/research-events.tsv'))
-    parser.add_argument('--auto-save',action='store_true',help='Experimental: request a game save after a batch of received unlocks')
-    parser.add_argument('--checkpoint-seconds',type=int,default=120,help='Periodic save interval for check detection; 0 disables periodic saves')
-    parser.add_argument('--save-bridge-dir',default=str(pathlib.Path(__file__).resolve().parents[1]/'data/runtime/save-test'))
-    try:asyncio.run(run(parser.parse_args()))
-    except KeyboardInterrupt:pass

@@ -28,17 +28,16 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--game-root', type=pathlib.Path, default=DEFAULT_GAME)
     parser.add_argument('--undo', type=pathlib.Path, help='Manifest from a previous install')
-    parser.add_argument('--skip-environment', action='store_true', help='Skip the bundled runtime self-test')
     args = parser.parse_args(argv)
     try:
         if args.undo:
             undo(args.undo.resolve(), ROOT)
             print('Restored mod files and mod settings.')
             return 0
-        ensure_environment(ROOT, self_test=not args.skip_environment)
-        options = infer_options(ROOT, lazy_gates=True)
+        ensure_environment(ROOT)
+        options = infer_options(ROOT)
         manifest = install(args.game_root, ROOT, options)
-        print('Enabled:', ', '.join(name for name, value in options.items() if value and name != 'lazy_gates'))
+        print('Enabled:', ', '.join(name for name, value in options.items() if value))
         print('Installed the Lightyear Frontier AP client.')
         print('Undo manifest:', manifest)
         print('Launch Lightyear Frontier from Steam. Open the pause menu to use the in-game panel.')

@@ -4,7 +4,7 @@
 This does not validate seed beatability. Run setup_gate.py first and close the
 game before changing UE4SS files. Backups stay inside this project.
 """
-import argparse,datetime,hashlib,json,os,pathlib,re,shutil,sys
+import datetime,hashlib,json,os,pathlib,re,shutil,sys
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def _default_game_root():
@@ -130,16 +130,11 @@ def _render(source,root):
         text=text.replace('__LAUNCH_COMMAND__',_lua_escape(_launch_command(root)))
     return text.encode('utf8')
 
-def infer_options(project_root, *, manual_save=False, no_quest_events=False, no_research_events=False, lazy_gates=False):
-    runtime=project_root/'data/runtime'
-    return {'upgrades':True if lazy_gates else (runtime/'upgrade-bridge/gate.tsv').is_file(),
-            'recipes':True if lazy_gates else (runtime/'recipe-bridge/gate.tsv').is_file(),
-            'resources':True if lazy_gates else (runtime/'resource-bridge/gate.tsv').is_file(),
-            'auto_save':not manual_save,'quest_events':not no_quest_events,
-            'research_events':not no_research_events,
+def infer_options(project_root):
+    return {'upgrades':True,'recipes':True,'resources':True,
+            'auto_save':True,'quest_events':True,'research_events':True,
             'launcher':(project_root/'Mods/LightyearAPLauncher/Scripts/main.lua').is_file(),
-            'overlay':(project_root/'Mods/LightyearAPOverlay/Scripts/main.lua').is_file(),
-            'lazy_gates':bool(lazy_gates)}
+            'overlay':(project_root/'Mods/LightyearAPOverlay/Scripts/main.lua').is_file()}
 
 def install(game_root,project_root,options):
     game_root=game_root.resolve();project_root=project_root.resolve()
@@ -148,20 +143,6 @@ def install(game_root,project_root,options):
     if _game_running(game_root):raise ValueError('Close Lightyear Frontier before installing the bridge')
     names=list(BASE)+[name for option,name in OPTIONAL.items() if options.get(option)]
     managed=list(BASE)+list(OPTIONAL.values())
-    if not options.get('lazy_gates'):
-        required=[('construct-bridge','gate.tsv')]
-        if options.get('upgrades'):required.append(('upgrade-bridge','gate.tsv'))
-        if options.get('recipes'):required.append(('recipe-bridge','gate.tsv'))
-        if options.get('resources'):required.append(('resource-bridge','gate.tsv'))
-        for directory,name in required:
-            if not (project_root/'data/runtime'/directory/name).is_file():raise ValueError('Missing prepared gate: '+directory+'/'+name)
-        worlds=[]
-        for directory,name in required:
-            lines=(project_root/'data/runtime'/directory/name).read_text(encoding='utf8').splitlines()
-            ids=[line[6:] for line in lines if line.startswith('world\t')]
-            if len(ids)!=1 or not ids[0] or '\t' in ids[0]:raise ValueError('Gate needs a save-scoped world ID; rerun setup_gate.py: '+directory)
-            worlds.append(ids[0])
-        if len(set(worlds))!=1:raise ValueError('Prepared gates belong to different saves; rerun setup_gate.py')
     for directory,name in [('construct-bridge','grant.request'),('upgrade-bridge','grant.request'),('recipe-bridge','grant.request'),('resource-bridge','grant.request'),('resource-bridge','grant.blocked'),('save-test','request.tsv')]:
         if (project_root/'data/runtime'/directory/name).exists():raise ValueError('Pending request must be resolved first: '+directory+'/'+name)
     original=cfg.read_text(encoding='utf8');updated=original;entries={};files=[]
@@ -225,21 +206,3 @@ def undo(manifest_path,project_root):
     for name,value in obj['entries'].items():
         text=_remove_entry(text,name) if value is None else _set_entry(text,name,value)
     cfg.write_text(text,encoding='utf8')
-
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--game-root',type=pathlib.Path,default=DEFAULT_GAME)
-    parser.add_argument('--undo',type=pathlib.Path,help='Manifest from a previous install')
-    parser.add_argument('--manual-save',action='store_true',help='Do not enable the experimental automatic-save bridge')
-    parser.add_argument('--no-quest-events',action='store_true',help='Do not enable the read-only quest observer')
-    parser.add_argument('--no-research-events',action='store_true',help='Do not enable the read-only research observer')
-    a=parser.parse_args()
-    try:
-        if a.undo:undo(a.undo,ROOT);print('Restored bridge files and managed mod settings.')
-        else:
-            options=infer_options(ROOT,manual_save=a.manual_save,no_quest_events=a.no_quest_events,no_research_events=a.no_research_events)
-            manifest=install(a.game_root,ROOT,options)
-            print('Enabled options:',', '.join(name for name,value in options.items() if value and name!='lazy_gates'))
-            print('Installed experimental bridge. Undo manifest:',manifest)
-    except (OSError,ValueError) as exc:parser.exit(1,str(exc)+'\n')
-if __name__=='__main__':main()

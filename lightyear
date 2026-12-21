@@ -8,12 +8,9 @@ if (($#)); then shift; fi
 
 case "$command_name" in
   build) script=scripts/package_world.py ;;
-  install) script=scripts/install_client.py ;;
-  setup|connect) script=dev-$command_name ;;
-  uninstall) script=scripts/install_client.py ;;
+  install|uninstall) script=scripts/install_client.py ;;
   help|-h|--help)
     printf 'Usage: ./lightyear {build|install|uninstall} [options]\n'
-    printf 'Developer diagnostics: ./lightyear setup|connect [options]\n'
     exit 0 ;;
   *) printf 'Unknown command: %s\nRun ./lightyear --help for usage.\n' "$command_name" >&2; exit 2 ;;
 esac
@@ -23,11 +20,6 @@ if [[ "$command_name" == uninstall ]]; then
     printf 'Usage: ./lightyear uninstall --undo /path/to/manifest.json\n' >&2
     exit 2
   fi
-fi
-if [[ "$command_name" == setup ]]; then script=scripts/prepare_playtest.py; fi
-if [[ "$command_name" == connect ]]; then script=client/run_experimental.py; fi
-if [[ "$command_name" == dev-setup || "$command_name" == dev-connect ]]; then
-  printf 'Unknown command: %s\nRun ./lightyear --help for usage.\n' "$command_name" >&2; exit 2
 fi
 RUNTIME_PROBE_TIMEOUT="${LIGHTYEAR_RUNTIME_PROBE_TIMEOUT:-5}"
 run_bounded() {
@@ -60,16 +52,6 @@ for candidate in "$root/runtime/linux-x64/python/bin/python3" "$root/dist/runtim
     break
   fi
 done
-if [[ "$command_name" == build || "$command_name" == install || "$command_name" == uninstall ]]; then
-  if [[ -n "$runtime_python" ]]; then
-    exec "$runtime_python" -I "$script" "$@"
-  fi
-  if ! command -v python3 >/dev/null 2>&1; then
-    printf 'Bundled Python runtime not found and python3 is unavailable.\n' >&2
-    exit 1
-  fi
-  exec python3 "$script" "$@"
-fi
 if [[ -n "$runtime_python" ]]; then
   exec "$runtime_python" -I "$script" "$@"
 fi
@@ -77,15 +59,4 @@ if ! command -v python3 >/dev/null 2>&1; then
   printf 'Bundled Python runtime not found and python3 is unavailable.\n' >&2
   exit 1
 fi
-if [[ ! -x .venv/bin/python ]]; then
-  printf 'Setting up the client for the first time...\n'
-  if ! python3 -m venv .venv; then
-    printf 'Could not create a Python environment. Install your distribution’s Python venv package and try again.\n' >&2
-    exit 1
-  fi
-fi
-if ! .venv/bin/python -c 'from importlib.metadata import version; v=tuple(map(int,version("websockets").split(".")[:2])); assert (12,0) <= v < (16,0)' >/dev/null 2>&1; then
-  printf 'Installing the client dependency...\n'
-  .venv/bin/python -m pip install -r requirements.txt
-fi
-exec .venv/bin/python "$script" "$@"
+exec python3 "$script" "$@"
