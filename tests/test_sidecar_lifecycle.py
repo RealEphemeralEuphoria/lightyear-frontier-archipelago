@@ -109,7 +109,9 @@ class LauncherInstallTests(unittest.TestCase):
             self.assertIn('runtime_args=(-I)', launcher)
             self.assertIn('PYTHONPATH', launcher)
             self.assertIn('site-packages', launcher)
-            self.assertIn('-I', (ROOT / 'install.bat').read_text(encoding='utf8'))
+            batch = (ROOT / 'install.bat').read_text(encoding='utf8')
+            self.assertIn('-I', batch)
+            self.assertIn('WaitForExit(5000)', batch)
 
     def test_windows_sidecar_python_prefers_bundled_runtime(self):
         from unittest import mock

@@ -213,6 +213,74 @@ class RuntimeBundleTests(unittest.TestCase):
             self.assertEqual(undo.returncode, 0, undo.stderr + undo.stdout)
             self.assertFalse((mods / 'LightyearAPLauncher/Scripts/main.lua').exists())
 
+    def _copy_public_project(self, root: pathlib.Path) -> None:
+        for name in ('scripts', 'Mods', 'client', 'worlds'):
+            shutil.copytree(ROOT / name, root / name, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        shutil.copy2(ROOT / 'lightyear', root / 'lightyear')
+
+    def _write_healthy_wrapper(self, bundle: pathlib.Path) -> None:
+        python = sys.executable.replace('"', '\\"')
+        write_bundle(
+            bundle,
+            python_version=platform.python_version(),
+            interpreter_body=f'#!/bin/sh\nexec "{python}" "$@"\n',
+        )
+        manifest = json.loads((bundle / 'manifest.json').read_text(encoding='utf8'))
+        import websockets
+        manifest['dependencies']['websockets'] = websockets.__version__
+        (bundle / 'manifest.json').write_text(json.dumps(manifest), encoding='utf8')
+
+    @unittest.skipIf(os.name == 'nt', 'POSIX launcher behavior')
+    def test_public_linux_launcher_times_out_stalled_probe_and_uses_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp) / 'project'
+            root.mkdir()
+            self._copy_public_project(root)
+            write_bundle(root / 'runtime/linux-x64', interpreter_body='#!/bin/sh\nsleep 30\n')
+            self._write_healthy_wrapper(root / 'dist/runtime/linux-x64')
+            binary = pathlib.Path(tmp) / 'game/FarMech/Binaries/Win64'
+            mods = binary / 'ue4ss/Mods'
+            mods.mkdir(parents=True)
+            (binary / 'dwmapi.dll').write_bytes(b'test')
+            (mods / 'mods.txt').write_text('Unrelated : 1\n', encoding='utf8')
+            env = os.environ.copy()
+            env['LIGHTYEAR_RUNTIME_PROBE_TIMEOUT'] = '0.2'
+            env['LIGHTYEAR_RUNTIME_SELF_TEST_TIMEOUT'] = '0.2'
+            result = subprocess.run(
+                [str(root / 'lightyear'), 'install', '--game-root', str(pathlib.Path(tmp) / 'game')],
+                cwd=root, capture_output=True, text=True, timeout=30, env=env,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+            self.assertIn('exec ', (root / 'runtime/linux-x64/python/bin/python3').read_text(encoding='utf8'))
+
+    @unittest.skipIf(os.name == 'nt', 'POSIX launcher behavior')
+    def test_launch_sidecar_returns_before_detached_probe_and_falls_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp) / 'project'
+            (root / 'client').mkdir(parents=True)
+            (root / 'scripts').mkdir()
+            shutil.copy2(ROOT / 'scripts/launch_sidecar.sh', root / 'scripts/launch_sidecar.sh')
+            (root / 'client/sidecar_main.py').write_text(
+                "import pathlib, sys\n"
+                "if '--self-test' in sys.argv:\n    print('sidecar runtime ok')\n"
+                "elif '--from-game' in sys.argv:\n    pathlib.Path(__file__).resolve().parents[1].joinpath('data/runtime/launched').write_text('ok')\n",
+                encoding='utf8',
+            )
+            write_bundle(root / 'runtime/linux-x64', interpreter_body='#!/bin/sh\nsleep 30\n')
+            self._write_healthy_wrapper(root / 'dist/runtime/linux-x64')
+            env = os.environ.copy()
+            env['LIGHTYEAR_RUNTIME_PROBE_TIMEOUT'] = '0.2'
+            import time
+            started = time.monotonic()
+            result = subprocess.run(['bash', str(root / 'scripts/launch_sidecar.sh')], cwd=root, capture_output=True, text=True, timeout=2, env=env)
+            self.assertEqual(result.returncode, 0)
+            self.assertLess(time.monotonic() - started, 0.5)
+            marker = root / 'data/runtime/launched'
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline and not marker.exists():
+                time.sleep(0.05)
+            self.assertTrue(marker.exists(), (root / 'data/runtime/autostart.log').read_text(encoding='utf8'))
+
     def test_sidecar_self_test_mode_exits_cleanly(self):
         import subprocess
         result = subprocess.run(

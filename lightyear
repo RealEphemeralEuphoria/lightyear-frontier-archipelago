@@ -29,9 +29,33 @@ if [[ "$command_name" == connect ]]; then script=client/run_experimental.py; fi
 if [[ "$command_name" == dev-setup || "$command_name" == dev-connect ]]; then
   printf 'Unknown command: %s\nRun ./lightyear --help for usage.\n' "$command_name" >&2; exit 2
 fi
+RUNTIME_PROBE_TIMEOUT="${LIGHTYEAR_RUNTIME_PROBE_TIMEOUT:-5}"
+run_bounded() {
+  local seconds="$1"
+  shift
+  if command -v timeout >/dev/null 2>&1; then
+    timeout -k 1 "$seconds" "$@"
+    return $?
+  fi
+  "$@" &
+  local pid=$!
+  (
+    sleep "$seconds"
+    kill -TERM "$pid" 2>/dev/null || true
+    sleep 1
+    kill -KILL "$pid" 2>/dev/null || true
+  ) &
+  local killer=$!
+  local status=0
+  wait "$pid" || status=$?
+  kill "$killer" 2>/dev/null || true
+  wait "$killer" 2>/dev/null || true
+  return "$status"
+}
+
 runtime_python=""
 for candidate in "$root/runtime/linux-x64/python/bin/python3" "$root/dist/runtime/linux-x64/python/bin/python3"; do
-  if [[ -x "$candidate" ]] && "$candidate" -I -c 'import websockets' >/dev/null 2>&1; then
+  if [[ -x "$candidate" ]] && run_bounded "$RUNTIME_PROBE_TIMEOUT" "$candidate" -I -c 'import websockets' >/dev/null 2>&1; then
     runtime_python="$candidate"
     break
   fi

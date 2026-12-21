@@ -14,7 +14,7 @@ from dataclasses import dataclass
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_NAME = 'manifest.json'
 SCHEMA_VERSION = 1
-SELF_TEST_TIMEOUT = 60
+SELF_TEST_TIMEOUT = float(os.environ.get('LIGHTYEAR_RUNTIME_SELF_TEST_TIMEOUT', '5'))
 
 
 @dataclass(frozen=True)

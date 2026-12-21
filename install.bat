@@ -14,6 +14,7 @@ exit /b %ERRORLEVEL%
 :try_python
 if defined PY exit /b 0
 if not exist "%~1" exit /b 0
-"%~1" -I -c "import websockets" >nul 2>&1
+set "PROBE_EXE=%~1"
+powershell -NoProfile -NonInteractive -Command "$p=Start-Process -FilePath $env:PROBE_EXE -ArgumentList '-I','-c','__import__(''websockets'')' -PassThru -WindowStyle Hidden; if($p.WaitForExit(5000)){exit $p.ExitCode}; try{$p.Kill()}catch{}; exit 1" >nul 2>&1
 if not errorlevel 1 set "PY=%~1"
 exit /b 0
