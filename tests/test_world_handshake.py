@@ -85,6 +85,14 @@ class BridgeProbeCancellationTests(unittest.IsolatedAsyncioTestCase):
                 await asyncio.gather(task, return_exceptions=True)
                 self.assertLess(asyncio.get_running_loop().time() - started, 0.1)
 
+    async def test_executor_cleanup_uses_exception_type_not_task_cancelling(self):
+        from prototype_bridge import _NonBlockingExecutor
+        executor = _NonBlockingExecutor()
+        await executor.__aenter__()
+        error = asyncio.CancelledError()
+        with mock.patch('prototype_bridge.asyncio.current_task', return_value=object()):
+            await executor.__aexit__(type(error), error, None)
+
     async def test_worker_shutdown_runs_off_event_loop(self):
         from grant_dispatch import WorldMismatch
         from prototype_bridge import run_once

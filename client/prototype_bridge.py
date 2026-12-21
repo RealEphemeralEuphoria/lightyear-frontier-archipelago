@@ -214,10 +214,10 @@ class _NonBlockingExecutor:
         return self.worker
 
     async def __aexit__(self, exc_type, exc, tb):
-        task=asyncio.current_task()
         loop=asyncio.get_running_loop()
         shutdown=functools.partial(self.worker.shutdown,wait=True,cancel_futures=True)
-        if task is not None and task.cancelling():
+        cancelled=exc_type is not None and issubclass(exc_type,asyncio.CancelledError)
+        if cancelled:
             # Do not hold up cancellation on a worker stuck in a blocking read.
             loop.run_in_executor(None,shutdown)
         else:

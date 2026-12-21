@@ -11,7 +11,7 @@ blueprints in return.
 ## What you need
 
 - Lightyear Frontier 1.0 on Windows or Linux with Proton, with UE4SS installed.
-- Python 3. The launcher sets up its own environment and dependency.
+- Python 3.10 or newer. The launcher sets up its own environment and dependency.
 - A new world and a hosted Archipelago seed.
 - The same APWorld version as your seed's host.
 
