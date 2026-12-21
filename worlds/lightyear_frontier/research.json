@@ -2,392 +2,392 @@
   {
     "game_id": "AutoPickupRadius0",
     "location_id": 1079010000,
-    "location_name": "Research: Auto Pickup Radius Lv. 1 [AutoPickupRadius0]",
+    "location_name": "Research: Auto Pickup Radius Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "BalancedSpikeSawDamage0",
     "location_id": 1079010001,
-    "location_name": "Research: Balanced Spike Saw Damage Lv. 1 [BalancedSpikeSawDamage0]",
+    "location_name": "Research: Balanced Spike Saw Damage Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "BoostLungeCost0",
     "location_id": 1079010002,
-    "location_name": "Research: Boost Lunge Cost Lv. 1 [BoostLungeCost0]",
+    "location_name": "Research: Boost Lunge Cost Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "BoostLungeVerticalBias0",
     "location_id": 1079010003,
-    "location_name": "Research: Boost Lunge Vertical Bias Lv. 1 [BoostLungeVerticalBias0]",
+    "location_name": "Research: Boost Lunge Vertical Bias Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "BoostRecharge0",
     "location_id": 1079010004,
-    "location_name": "Research: Boost Lunge Recharge Lv. 1 [BoostRecharge0]",
+    "location_name": "Research: Boost Lunge Recharge Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "CarefulSweep0",
     "location_id": 1079010005,
-    "location_name": "Research: Spike Saw Careful Sweep [CarefulSweep0]",
+    "location_name": "Research: Spike Saw Careful Sweep",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "HoseRadius0",
     "location_id": 1079010006,
-    "location_name": "Research: Irrigation Hose Radius Lv. 1 [HoseRadius0]",
+    "location_name": "Research: Irrigation Hose Radius Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "HoseSpreadWidth0",
     "location_id": 1079010007,
-    "location_name": "Research: Irrigation Hose Hydro Splash Width Lv. 1 [HoseSpreadWidth0]",
+    "location_name": "Research: Irrigation Hose Hydro Splash Width Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "VacuumAngle0",
     "location_id": 1079010008,
-    "location_name": "Research: Resource Vacuum Width Lv. 1 [VacuumAngle0]",
+    "location_name": "Research: Resource Vacuum Width Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "VacuumStrength0",
     "location_id": 1079010009,
-    "location_name": "Research: Resource Vacuum Strength Lv. 1 [VacuumStrength0]",
+    "location_name": "Research: Resource Vacuum Strength Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "WeakPointDamage0",
     "location_id": 1079010010,
-    "location_name": "Research: Weak Point Damage Lv. 1 [WeakPointDamage0]",
+    "location_name": "Research: Weak Point Damage Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "WeakPointMoveSpeed0",
     "location_id": 1079010011,
-    "location_name": "Research: Weak Point Move Speed Combo Lv. 1 [WeakPointMoveSpeed0]",
+    "location_name": "Research: Weak Point Move Speed Combo Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "WeakPointSizeDuration0",
     "location_id": 1079010012,
-    "location_name": "Research: Weak Point Target Lv. 1 [WeakPointSizeDuration0]",
+    "location_name": "Research: Weak Point Target Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "WeakPointSwingDamage0",
     "location_id": 1079010013,
-    "location_name": "Research: Weak Point Damage Combo Lv. 1 [WeakPointSwingDamage0]",
+    "location_name": "Research: Weak Point Damage Combo Lv. 1",
     "pool": "Tier1",
     "required_milestone": "None"
   },
   {
     "game_id": "HardenedSeeds0",
     "location_id": 1079010014,
-    "location_name": "Research: Hardened Seeds Lv. 1 [HardenedSeeds0]",
+    "location_name": "Research: Hardened Seeds Lv. 1",
     "pool": "Tier2",
     "required_milestone": "Milestone4"
   },
   {
     "game_id": "WaterAbsorption0",
     "location_id": 1079010015,
-    "location_name": "Research: Water Absorption Lv. 1 [WaterAbsorption0]",
+    "location_name": "Research: Water Absorption Lv. 1",
     "pool": "Tier2",
     "required_milestone": "Milestone4"
   },
   {
     "game_id": "WeakPointDamage1",
     "location_id": 1079010016,
-    "location_name": "Research: Weak Point Damage Lv. 2 [WeakPointDamage1]",
+    "location_name": "Research: Weak Point Damage Lv. 2",
     "pool": "Tier2",
     "required_milestone": "Milestone4"
   },
   {
     "game_id": "AutoPickupRadius1",
     "location_id": 1079010017,
-    "location_name": "Research: Auto Pickup Radius Lv. 2 [AutoPickupRadius1]",
+    "location_name": "Research: Auto Pickup Radius Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "BalancedSpikeSawDamage1",
     "location_id": 1079010018,
-    "location_name": "Research: Balanced Spike Saw Damage Lv. 2 [BalancedSpikeSawDamage1]",
+    "location_name": "Research: Balanced Spike Saw Damage Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "BoostLungeCost1",
     "location_id": 1079010019,
-    "location_name": "Research: Boost Lunge Cost Lv. 2 [BoostLungeCost1]",
+    "location_name": "Research: Boost Lunge Cost Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "BoostLungeVerticalBias1",
     "location_id": 1079010020,
-    "location_name": "Research: Boost Lunge Vertical Bias Lv. 2 [BoostLungeVerticalBias1]",
+    "location_name": "Research: Boost Lunge Vertical Bias Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "BoostRecharge1",
     "location_id": 1079010021,
-    "location_name": "Research: Boost Lunge Recharge Lv. 2 [BoostRecharge1]",
+    "location_name": "Research: Boost Lunge Recharge Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "CriticalDefense0",
     "location_id": 1079010022,
-    "location_name": "Research: Critical Defense [CriticalDefense0]",
+    "location_name": "Research: Critical Defense",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "HardenedSeeds1",
     "location_id": 1079010023,
-    "location_name": "Research: Hardened Seeds Lv. 2 [HardenedSeeds1]",
+    "location_name": "Research: Hardened Seeds Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "HoseRadius1",
     "location_id": 1079010024,
-    "location_name": "Research: Irrigation Hose Radius Lv. 2 [HoseRadius1]",
+    "location_name": "Research: Irrigation Hose Radius Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "HoseSpreadWidth1",
     "location_id": 1079010025,
-    "location_name": "Research: Irrigation Hose Hydro Splash Width Lv. 2 [HoseSpreadWidth1]",
+    "location_name": "Research: Irrigation Hose Hydro Splash Width Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "OverloadThrusterBoost0",
     "location_id": 1079010026,
-    "location_name": "Research: Overload Thruster Boost [OverloadThrusterBoost0]",
+    "location_name": "Research: Overload Thruster Boost",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "OverloadToolRange0",
     "location_id": 1079010027,
-    "location_name": "Research: Overload Tool Range [OverloadToolRange0]",
+    "location_name": "Research: Overload Tool Range",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "OverloadToolSpeed0",
     "location_id": 1079010028,
-    "location_name": "Research: Overload Tool Speed [OverloadToolSpeed0]",
+    "location_name": "Research: Overload Tool Speed",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "UnstableHoseRange0",
     "location_id": 1079010029,
-    "location_name": "Research: Unstable Water Pressure [UnstableHoseRange0]",
+    "location_name": "Research: Unstable Water Pressure",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "VacuumAngle1",
     "location_id": 1079010030,
-    "location_name": "Research: Resource Vacuum Width Lv. 2 [VacuumAngle1]",
+    "location_name": "Research: Resource Vacuum Width Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "VacuumStrength1",
     "location_id": 1079010031,
-    "location_name": "Research: Resource Vacuum Strength Lv. 2 [VacuumStrength1]",
+    "location_name": "Research: Resource Vacuum Strength Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "WaterAbsorption1",
     "location_id": 1079010032,
-    "location_name": "Research: Water Absorption Lv. 2 [WaterAbsorption1]",
+    "location_name": "Research: Water Absorption Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "WaterTankAddOn0",
     "location_id": 1079010033,
-    "location_name": "Research: Water Tank Add-on [WaterTankAddOn0]",
+    "location_name": "Research: Water Tank Add-on",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "WeakPointFuelRefund0",
     "location_id": 1079010034,
-    "location_name": "Research: Weak Point Fuel Refund [WeakPointFuelRefund0]",
+    "location_name": "Research: Weak Point Fuel Refund",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "WeakPointMoveSpeed1",
     "location_id": 1079010035,
-    "location_name": "Research: Weak Point Move Speed Combo Lv. 2 [WeakPointMoveSpeed1]",
+    "location_name": "Research: Weak Point Move Speed Combo Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "WeakPointSizeDuration1",
     "location_id": 1079010036,
-    "location_name": "Research: Weak Point Target Lv. 2 [WeakPointSizeDuration1]",
+    "location_name": "Research: Weak Point Target Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "WeakPointSwingDamage1",
     "location_id": 1079010037,
-    "location_name": "Research: Weak Point Damage Combo Lv. 2 [WeakPointSwingDamage1]",
+    "location_name": "Research: Weak Point Damage Combo Lv. 2",
     "pool": "Tier3",
     "required_milestone": "Milestone7"
   },
   {
     "game_id": "HardenedSeeds2",
     "location_id": 1079010038,
-    "location_name": "Research: Hardened Seeds Lv. 3 [HardenedSeeds2]",
+    "location_name": "Research: Hardened Seeds Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "AutoPickupRadius2",
     "location_id": 1079010039,
-    "location_name": "Research: Auto Pickup Radius Lv. 3 [AutoPickupRadius2]",
+    "location_name": "Research: Auto Pickup Radius Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "BalancedSpikeSawDamage2",
     "location_id": 1079010040,
-    "location_name": "Research: Balanced Spike Saw Damage Lv. 3 [BalancedSpikeSawDamage2]",
+    "location_name": "Research: Balanced Spike Saw Damage Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "BoostLungeCost2",
     "location_id": 1079010041,
-    "location_name": "Research: Boost Lunge Cost Lv. 3 [BoostLungeCost2]",
+    "location_name": "Research: Boost Lunge Cost Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "BoostLungeVerticalBias2",
     "location_id": 1079010042,
-    "location_name": "Research: Boost Lunge Vertical Bias Lv. 3 [BoostLungeVerticalBias2]",
+    "location_name": "Research: Boost Lunge Vertical Bias Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "BoostRecharge2",
     "location_id": 1079010043,
-    "location_name": "Research: Boost Lunge Recharge Lv. 3 [BoostRecharge2]",
+    "location_name": "Research: Boost Lunge Recharge Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "HoseRadius2",
     "location_id": 1079010044,
-    "location_name": "Research: Irrigation Hose Radius Lv. 3 [HoseRadius2]",
+    "location_name": "Research: Irrigation Hose Radius Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "HoseSpreadWidth2",
     "location_id": 1079010045,
-    "location_name": "Research: Irrigation Hose Hydro Splash Width Lv. 3 [HoseSpreadWidth2]",
+    "location_name": "Research: Irrigation Hose Hydro Splash Width Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "OverloadInventoryCapacity0",
     "location_id": 1079010046,
-    "location_name": "Research: Overload Carry Capacity [OverloadInventoryCapacity0]",
+    "location_name": "Research: Overload Carry Capacity",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "UnstableToolRange0",
     "location_id": 1079010047,
-    "location_name": "Research: Unstable Tool Range [UnstableToolRange0]",
+    "location_name": "Research: Unstable Tool Range",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "UnstableToolSpeed0",
     "location_id": 1079010048,
-    "location_name": "Research: Unstable Tool Speed [UnstableToolSpeed0]",
+    "location_name": "Research: Unstable Tool Speed",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "VacuumAngle2",
     "location_id": 1079010049,
-    "location_name": "Research: Resource Vacuum Width Lv. 3 [VacuumAngle2]",
+    "location_name": "Research: Resource Vacuum Width Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "VacuumStrength2",
     "location_id": 1079010050,
-    "location_name": "Research: Resource Vacuum Strength Lv. 3 [VacuumStrength2]",
+    "location_name": "Research: Resource Vacuum Strength Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "WaterAbsorption2",
     "location_id": 1079010051,
-    "location_name": "Research: Water Absorption Lv. 3 [WaterAbsorption2]",
+    "location_name": "Research: Water Absorption Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "WeakPointDamage2",
     "location_id": 1079010052,
-    "location_name": "Research: Weak Point Damage Lv. 3 [WeakPointDamage2]",
+    "location_name": "Research: Weak Point Damage Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "WeakPointMoveSpeed2",
     "location_id": 1079010053,
-    "location_name": "Research: Weak Point Move Speed Combo Lv. 3 [WeakPointMoveSpeed2]",
+    "location_name": "Research: Weak Point Move Speed Combo Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "WeakPointSizeDuration2",
     "location_id": 1079010054,
-    "location_name": "Research: Weak Point Target Lv. 3 [WeakPointSizeDuration2]",
+    "location_name": "Research: Weak Point Target Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   },
   {
     "game_id": "WeakPointSwingDamage2",
     "location_id": 1079010055,
-    "location_name": "Research: Weak Point Damage Combo Lv. 3 [WeakPointSwingDamage2]",
+    "location_name": "Research: Weak Point Damage Combo Lv. 3",
     "pool": "Tier4",
     "required_milestone": "Milestone10"
   }
