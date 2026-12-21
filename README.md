@@ -27,29 +27,31 @@ Proton:  ~/.steam/steam/steamapps/compatdata/1677110/pfx/drive_c/users/steamuser
 
 Set `LIGHTYEAR_SAVE_DIR` to override this path.
 
-## Build the APWorld
+## Hosting a seed
 
-Building the APWorld from source needs Python 3.10 or newer when no bundled
-runtime is present. A release bundle can run `./lightyear build` with its
-bundled runtime. Players who use an APWorld from the seed host can skip this
-section.
+You need two files to generate a seed: an APWorld and a YAML. Skip either step
+if the seed host already has it.
+
+### APWorld
+
+Run this to build the APWorld:
 
 ```sh
 ./lightyear build
 ```
 
-Give `dist/lightyear_frontier.apworld` to the seed host. Use the matching YAML,
-such as [Lightyear-Playtest.yaml](examples/Lightyear-Playtest.yaml). Change
-`name` to your slot name. The playtest YAML adds 134 checks. To keep all 112
-artifacts and every quest objective in an older config, set
+It writes `dist/lightyear_frontier.apworld`. Send that file to the seed host. A
+release bundle uses its bundled runtime. A source checkout without the runtime
+needs Python 3.10 or newer.
+
+### YAML
+
+Copy [Lightyear-Playtest.yaml](examples/Lightyear-Playtest.yaml). Change `name`
+to your slot name and edit the options under `Lightyear Frontier Prototype:`.
+Boolean options accept `true` or `false`. The playtest defaults add 134 checks.
+To include all 112 artifacts and every quest objective, set
 `artifact_checks: all_candidates`, `artifact_check_count: 112`, and
 `quest_check_granularity: all_objectives`.
-
-### YAML options
-
-Copy [Lightyear-Playtest.yaml](examples/Lightyear-Playtest.yaml), change `name`
-to your slot name, and edit the options under `Lightyear Frontier Prototype:`.
-Boolean options accept `true` or `false`.
 
 | Option | Values | Default | Effect |
 | --- | --- | --- | --- |
