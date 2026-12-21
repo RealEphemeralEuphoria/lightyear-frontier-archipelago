@@ -29,9 +29,10 @@ Set `LIGHTYEAR_SAVE_DIR` to override this path.
 
 ## Build the APWorld
 
-The bundled runtime only runs the game sidecar. It does not build the APWorld.
-Building the APWorld needs Python 3.10 or newer on the build machine. Players
-who use an APWorld from the seed host can skip this section.
+Building the APWorld from source needs Python 3.10 or newer when no bundled
+runtime is present. A release bundle can run `./lightyear build` with its
+bundled runtime. Players who use an APWorld from the seed host can skip this
+section.
 
 ```sh
 ./lightyear build
