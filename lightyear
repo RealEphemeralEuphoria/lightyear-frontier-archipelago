@@ -31,7 +31,10 @@ if [[ "$command_name" == dev-setup || "$command_name" == dev-connect ]]; then
 fi
 runtime_python=""
 for candidate in "$root/runtime/linux-x64/python/bin/python3" "$root/dist/runtime/linux-x64/python/bin/python3"; do
-  if [[ -x "$candidate" ]]; then runtime_python="$candidate"; break; fi
+  if [[ -x "$candidate" ]] && "$candidate" -I -c 'import websockets' >/dev/null 2>&1; then
+    runtime_python="$candidate"
+    break
+  fi
 done
 if [[ "$command_name" == build || "$command_name" == install || "$command_name" == uninstall ]]; then
   if [[ -n "$runtime_python" ]]; then

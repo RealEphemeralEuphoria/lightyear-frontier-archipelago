@@ -14,6 +14,7 @@ from dataclasses import dataclass
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_NAME = 'manifest.json'
 SCHEMA_VERSION = 1
+SELF_TEST_TIMEOUT = 60
 
 
 @dataclass(frozen=True)
@@ -107,10 +108,14 @@ def validate_runtime_bundle(bundle_dir, *, platform: str | None = None, root=Non
         if os.name == 'nt':
             flags |= getattr(subprocess, 'CREATE_NO_WINDOW', 0x08000000)
             kwargs['creationflags'] = flags
-        result = subprocess.run(
-            [str(interpreter), '-I', str(script), '--self-test'],
-            cwd=project_root, env=_self_test_env(), capture_output=True, text=True, timeout=60, **kwargs,
-        )
+        try:
+            result = subprocess.run(
+                [str(interpreter), '-I', str(script), '--self-test'],
+                cwd=project_root, env=_self_test_env(), capture_output=True, text=True,
+                timeout=SELF_TEST_TIMEOUT, **kwargs,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise ValueError('Bundled runtime self-test failed: ' + str(exc)) from exc
         if result.returncode != 0 or 'sidecar runtime ok' not in result.stdout:
             detail = (result.stderr or result.stdout).strip()
             raise ValueError('Bundled runtime self-test failed: ' + detail[-400:])
@@ -154,18 +159,20 @@ def ensure_bundled_runtime(root=ROOT, *, platform: str | None = None, self_test:
             return validated
         # Validate a staged copy before replacing any broken canonical runtime.
         temp = canonical.with_name(canonical.name + '.installing')
-        if temp.exists():
-            shutil.rmtree(temp)
-        temp.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(candidate, temp, symlinks=True)
+        promoted = False
         try:
+            if temp.exists():
+                shutil.rmtree(temp)
+            temp.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(candidate, temp, symlinks=True)
             validate_runtime_bundle(temp, platform=platform, root=root, self_test=self_test)
-        except (OSError, ValueError):
-            shutil.rmtree(temp, ignore_errors=True)
-            raise
-        if canonical.exists():
-            shutil.rmtree(canonical)
-        temp.replace(canonical)
+            if canonical.exists():
+                shutil.rmtree(canonical)
+            temp.replace(canonical)
+            promoted = True
+        finally:
+            if not promoted and temp.exists():
+                shutil.rmtree(temp, ignore_errors=True)
         return validate_runtime_bundle(canonical, platform=platform, root=root, self_test=False)
     if errors:
         raise ValueError('No valid bundled Python runtime was found: ' + '; '.join(errors))

@@ -2,11 +2,18 @@
 setlocal
 set "ROOT=%~dp0"
 set "PY="
-if exist "%ROOT%runtime\windows-x64\python\python.exe" set "PY=%ROOT%runtime\windows-x64\python\python.exe"
-if not defined PY if exist "%ROOT%dist\runtime\windows-x64\python\python.exe" set "PY=%ROOT%dist\runtime\windows-x64\python\python.exe"
+if exist "%ROOT%runtime\windows-x64\python\python.exe" call :try_python "%ROOT%runtime\windows-x64\python\python.exe"
+if not defined PY if exist "%ROOT%dist\runtime\windows-x64\python\python.exe" call :try_python "%ROOT%dist\runtime\windows-x64\python\python.exe"
 if not defined PY (
-  echo Bundled Python runtime not found. Use a release bundle or run scripts/package_runtime.py first. 1>&2
+  echo Bundled Python runtime not found or unusable. Use a release bundle or run scripts/package_runtime.py first. 1>&2
   exit /b 1
 )
 "%PY%" -I "%ROOT%scripts\install_client.py" %*
 exit /b %ERRORLEVEL%
+
+:try_python
+if defined PY exit /b 0
+if not exist "%~1" exit /b 0
+"%~1" -I -c "import websockets" >nul 2>&1
+if not errorlevel 1 set "PY=%~1"
+exit /b 0

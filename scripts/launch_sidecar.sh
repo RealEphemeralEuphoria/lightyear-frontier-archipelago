@@ -5,7 +5,10 @@ cd "$root"
 mkdir -p data/runtime
 runtime_python=""
 for candidate in "$root/runtime/linux-x64/python/bin/python3" "$root/dist/runtime/linux-x64/python/bin/python3"; do
-  if [[ -x "$candidate" ]]; then runtime_python="$candidate"; break; fi
+  if [[ -x "$candidate" ]] && "$candidate" -I "$root/client/sidecar_main.py" --self-test >/dev/null 2>&1; then
+    runtime_python="$candidate"
+    break
+  fi
 done
 runtime_args=()
 if [[ -n "$runtime_python" ]]; then

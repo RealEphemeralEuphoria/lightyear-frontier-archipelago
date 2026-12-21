@@ -1,7 +1,10 @@
 import json
 import os
 import pathlib
+import platform
+import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -146,6 +149,69 @@ class RuntimeBundleTests(unittest.TestCase):
             restored = out / 'runtime/linux-x64/python/bin/python3'
             self.assertTrue(restored.is_symlink())
             self.assertTrue(os.access(out / 'runtime/linux-x64/python/bin/python3.12', os.X_OK))
+
+    def test_timeout_falls_back_to_healthy_bundle_and_replaces_canonical(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'client').mkdir()
+            (root / 'client/sidecar_main.py').write_text('', encoding='utf8')
+            write_bundle(root / 'runtime/linux-x64', interpreter_body='#!/bin/sh\nsleep 2\n')
+            write_bundle(root / 'dist/runtime/linux-x64')
+            with mock.patch.object(runtime_bundle, 'SELF_TEST_TIMEOUT', 0.05):
+                result = runtime_bundle.ensure_bundled_runtime(root, platform='linux-x64', self_test=True)
+            self.assertEqual(result.directory, (root / 'runtime/linux-x64').resolve())
+            self.assertIn('sidecar runtime ok', subprocess.run([str(result.interpreter)], capture_output=True, text=True).stdout)
+
+    def test_timeout_during_staged_validation_raises_value_error_and_cleans_staging(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'client').mkdir()
+            (root / 'client/sidecar_main.py').write_text('', encoding='utf8')
+            write_bundle(root / 'dist/runtime/linux-x64', interpreter_body='#!/bin/sh\nsleep 2\n')
+            with mock.patch.object(runtime_bundle, 'SELF_TEST_TIMEOUT', 0.05):
+                with self.assertRaises(ValueError):
+                    runtime_bundle.ensure_bundled_runtime(root, platform='linux-x64', self_test=True)
+            self.assertFalse((root / 'runtime/linux-x64').exists())
+            self.assertFalse((root / 'runtime/linux-x64.installing').exists())
+
+    @unittest.skipIf(os.name == 'nt', 'POSIX launcher behavior')
+    def test_public_linux_launcher_recovers_from_broken_canonical_runtime(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp) / 'project'
+            root.mkdir()
+            for name in ('scripts', 'Mods', 'client', 'worlds'):
+                shutil.copytree(ROOT / name, root / name, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+            shutil.copy2(ROOT / 'lightyear', root / 'lightyear')
+            write_bundle(root / 'runtime/linux-x64', interpreter_body='#!/bin/sh\nexit 1\n')
+            python = sys.executable.replace('"', '\"')
+            write_bundle(
+                root / 'dist/runtime/linux-x64',
+                python_version=platform.python_version(),
+                interpreter_body=f'#!/bin/sh\nexec "{python}" "$@"\n',
+            )
+            manifest = json.loads((root / 'dist/runtime/linux-x64/manifest.json').read_text(encoding='utf8'))
+            import websockets
+            manifest['dependencies']['websockets'] = websockets.__version__
+            (root / 'dist/runtime/linux-x64/manifest.json').write_text(json.dumps(manifest), encoding='utf8')
+            binary = pathlib.Path(tmp) / 'game/FarMech/Binaries/Win64'
+            mods = binary / 'ue4ss/Mods'
+            mods.mkdir(parents=True)
+            (binary / 'dwmapi.dll').write_bytes(b'test')
+            (mods / 'mods.txt').write_text('Unrelated : 1\n', encoding='utf8')
+            result = subprocess.run(
+                [str(root / 'lightyear'), 'install', '--game-root', str(pathlib.Path(tmp) / 'game')],
+                cwd=root, capture_output=True, text=True, timeout=120,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+            manifest_line = next(line for line in result.stdout.splitlines() if line.startswith('Undo manifest: '))
+            undo_manifest = manifest_line.split(': ', 1)[1]
+            self.assertTrue((mods / 'LightyearAPLauncher/Scripts/main.lua').is_file())
+            undo = subprocess.run(
+                [str(root / 'lightyear'), 'uninstall', '--undo', undo_manifest],
+                cwd=root, capture_output=True, text=True, timeout=120,
+            )
+            self.assertEqual(undo.returncode, 0, undo.stderr + undo.stdout)
+            self.assertFalse((mods / 'LightyearAPLauncher/Scripts/main.lua').exists())
 
     def test_sidecar_self_test_mode_exits_cleanly(self):
         import subprocess
