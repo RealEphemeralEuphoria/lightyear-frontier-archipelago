@@ -1,6 +1,0 @@
-source: https://github.com/mattpocock/skills
-commit: 5863806dd4e15c63174bee4e7515a4256792ecfa
-installed: 2026-11-13 (manual copy, no auto-update)
-included: engineering, productivity, misc, in-progress (all)
-note: code-review shares a name with the built-in /code-review; check which one runs
-update: re-clone, diff against these folders, copy by hand

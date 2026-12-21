@@ -5,3 +5,8 @@ data/runtime/
 data/install-backup/
 dist/
 runtime/
+.ruff_cache/
+/AGENTS.md
+/CLAUDE.md
+/docs/agents/
+/skills/
