@@ -23,8 +23,10 @@ local umg_created_reported = false
 local umg = nil
 local update_umg = function() end
 
-local PANEL_W, PANEL_H = 440, 296
+local PANEL_W, PANEL_H = 560, 250
 local PANEL_MARGIN, PANEL_TOP = 30, 188
+local ROW_Y = {server = 48, slot = 88, password = 128}
+local BUTTON_Y = 176
 
 local function get_value(param)
     if param == nil then return nil end
@@ -280,12 +282,26 @@ local function make_widget(class_path, outer)
     return nil
 end
 
-local function create_text(outer, text)
+local function set_font_size(widget, size)
+    if not widget or not widget:IsValid() then return end
+    local ok, err = pcall(function()
+        local font = widget.Font
+        font.Size = size
+        widget:SetFont(font)
+    end)
+    if not ok then
+        local ok2, err2 = pcall(function() widget:SetFont({Size = size}) end)
+        if not ok2 then debug_log("font size error: " .. tostring(err) .. " / " .. tostring(err2)) end
+    end
+end
+
+local function create_text(outer, text, size)
     local widget = make_widget("/Script/UMG.TextBlock", outer)
     if not widget then return nil end
     pcall(function() widget:SetText(FText(text)) end)
     pcall(function() widget:SetShadowColorAndOpacity({R=0, G=0, B=0, A=0.8}) end)
     pcall(function() widget:SetShadowOffset({X=1, Y=1}) end)
+    set_font_size(widget, size or 12)
     return widget
 end
 
@@ -365,31 +381,31 @@ local function ensure_umg()
         return widget
     end
     umg.panel_bg = register(panel_bg, 0, 0, PANEL_W, PANEL_H, 900, "panel")
-    umg.status = register(create_text(outer, "Archipelago  Status: Not Connected"), 18, 14, PANEL_W - 36, 46, 902, "panel")
+    umg.status = register(create_text(outer, "Archipelago  Status: Not Connected", 14), 18, 12, PANEL_W - 36, 26, 902, "panel")
     pcall(function() umg.status:SetAutoWrapText(true) end)
     local rows = {
-        {id = "server", label = "Host:", y = 62},
-        {id = "slot", label = "PlayerName:", y = 102},
-        {id = "password", label = "Password:", y = 142},
+        {id = "server", label = "Host:", y = ROW_Y.server},
+        {id = "slot", label = "PlayerName:", y = ROW_Y.slot},
+        {id = "password", label = "Password:", y = ROW_Y.password},
     }
     umg.labels = {}
     umg.field_bgs = {}
     umg.field_texts = {}
     for _, row in ipairs(rows) do
-        umg.labels[row.id] = register(create_text(outer, row.label), 20, row.y + 4, 128, 26, 902, "login")
-        umg.field_bgs[row.id] = register(create_border(outer, {R=0.30, G=0.33, B=0.36, A=1}), 150, row.y, PANEL_W - 170, 32, 901, "login")
-        umg.field_texts[row.id] = register(create_text(outer, ""), 160, row.y + 5, PANEL_W - 190, 24, 902, "login")
+        umg.labels[row.id] = register(create_text(outer, row.label, 12), 20, row.y + 7, 116, 20, 902, "login")
+        umg.field_bgs[row.id] = register(create_border(outer, {R=0.30, G=0.33, B=0.36, A=1}), 140, row.y, PANEL_W - 160, 30, 901, "login")
+        umg.field_texts[row.id] = register(create_text(outer, "", 12), 150, row.y + 6, PANEL_W - 180, 20, 902, "login")
     end
-    umg.button_bg = register(create_border(outer, {R=0.40, G=0.43, B=0.46, A=1}), 20, 190, 110, 34, 901, "login")
-    umg.button_text = register(create_text(outer, "Connect"), 52, 196, 90, 24, 902, "login")
-    umg.login_hint = register(create_text(outer, "Tab/Enter: next or connect   Esc: hide"), 150, 196, PANEL_W - 170, 24, 902, "login")
-    umg.chat_text = register(create_text(outer, ""), 20, 68, PANEL_W - 40, 156, 902, "chat")
+    umg.button_bg = register(create_border(outer, {R=0.40, G=0.43, B=0.46, A=1}), 20, BUTTON_Y, 110, 32, 901, "login")
+    umg.button_text = register(create_text(outer, "Connect", 12), 52, BUTTON_Y + 7, 90, 20, 902, "login")
+    umg.login_hint = register(create_text(outer, "Tab/Enter: next or connect   Esc: hide", 10), 145, BUTTON_Y + 8, PANEL_W - 165, 20, 902, "login")
+    umg.chat_text = register(create_text(outer, "", 11), 20, 50, PANEL_W - 40, 132, 902, "chat")
     pcall(function() umg.chat_text:SetAutoWrapText(true) end)
-    umg.chat_input_bg = register(create_border(outer, {R=0.28, G=0.31, B=0.34, A=1}), 16, PANEL_H - 62, PANEL_W - 32, 34, 901, "chat")
-    umg.chat_input_text = register(create_text(outer, "> _"), 26, PANEL_H - 55, PANEL_W - 52, 26, 902, "chat")
-    umg.chat_hint = register(create_text(outer, "Enter: send   Esc: hide"), 20, PANEL_H - 24, PANEL_W - 40, 20, 902, "chat")
-    umg.compact_bg = register(create_border(outer, {R=0.12, G=0.14, B=0.16, A=0.82}), 0, 0, 420, 32, 900, "compact")
-    umg.compact_text = register(create_text(outer, "[AP] Starting Archipelago...  [Esc]"), 12, 6, 400, 24, 902, "compact")
+    umg.chat_input_bg = register(create_border(outer, {R=0.28, G=0.31, B=0.34, A=1}), 16, PANEL_H - 64, PANEL_W - 32, 32, 901, "chat")
+    umg.chat_input_text = register(create_text(outer, "> _", 12), 26, PANEL_H - 56, PANEL_W - 52, 22, 902, "chat")
+    umg.chat_hint = register(create_text(outer, "Enter: send   Esc: hide", 10), 20, PANEL_H - 26, PANEL_W - 40, 18, 902, "chat")
+    umg.compact_bg = register(create_border(outer, {R=0.12, G=0.14, B=0.16, A=0.82}), 0, 0, 460, 30, 900, "compact")
+    umg.compact_text = register(create_text(outer, "[AP] Starting Archipelago...  [Esc]", 11), 12, 5, 440, 22, 902, "compact")
     position_umg()
     if not umg_created_reported then
         umg_created_reported = true
@@ -442,7 +458,7 @@ update_umg = function()
         end
     else
         local lines = {}
-        local max_lines = 4
+        local max_lines = 8
         local start_index = math.max(1, #state.messages - max_lines + 1)
         for index = start_index, #state.messages do lines[#lines + 1] = clean(state.messages[index]) end
         pcall(function() umg.chat_text:SetText(FText(table.concat(lines, "\n"))) end)
@@ -464,12 +480,12 @@ local function on_click()
     set_game_input_blocked(true)
     if state.login then
         local field_y = my - r.y
-        if mx >= r.x + 150 and mx <= r.x + r.w - 20 then
-            if field_y >= 62 and field_y < 94 then active_field = "server"
-            elseif field_y >= 102 and field_y < 134 then active_field = "slot"
-            elseif field_y >= 142 and field_y < 174 then active_field = "password" end
+        if mx >= r.x + 140 and mx <= r.x + r.w - 20 then
+            if field_y >= ROW_Y.server and field_y < ROW_Y.server + 30 then active_field = "server"
+            elseif field_y >= ROW_Y.slot and field_y < ROW_Y.slot + 30 then active_field = "slot"
+            elseif field_y >= ROW_Y.password and field_y < ROW_Y.password + 30 then active_field = "password" end
         end
-        if mx >= r.x + 20 and mx <= r.x + 130 and my >= r.y + 190 and my <= r.y + 224 then
+        if mx >= r.x + 20 and mx <= r.x + 130 and my >= r.y + BUTTON_Y and my <= r.y + BUTTON_Y + 32 then
             submit_login()
         end
         update_umg()
