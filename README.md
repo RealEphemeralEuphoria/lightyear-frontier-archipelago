@@ -11,7 +11,6 @@ mostly run on Linux/Proton. Windows support exists but is unverified in game.
 ## AI disclosure
 
 AI tools wrote parts of this project, including code, tests, and documentation.
-Review changes and test them in game before relying on them.
 
 ## Requirements
 
