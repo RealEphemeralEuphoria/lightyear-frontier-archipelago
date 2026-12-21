@@ -14,6 +14,11 @@ local request_counter = 0
 local draw_error_reported = false
 local last_world_id = nil
 local last_pause_open = nil
+local state_initialized = false
+local last_message_count = 0
+local last_message_tail = ""
+local display_until = 0
+local DISPLAY_SECONDS = 8
 local last_panel = {x = 0, y = 0, w = 0, h = 0}
 local umg_owner, umg_canvas, umg_text, umg_slot = nil, nil, nil, nil
 local umg_reported = false
@@ -80,6 +85,20 @@ local function refresh_state()
         fields.slot = state.default_slot or ""
         fields.password = state.default_password or ""
     end
+    local new_message = false
+    local msg_count = #state.messages
+    local msg_tail = msg_count > 0 and state.messages[msg_count] or ""
+    if state_initialized then
+        if msg_count > last_message_count then
+            new_message = true
+        elseif msg_count == last_message_count and msg_count > 0 and msg_tail ~= last_message_tail then
+            new_message = true
+        end
+    end
+    state_initialized = true
+    last_message_count = msg_count
+    last_message_tail = msg_tail
+    return new_message
 end
 
 local function set_game_input_blocked(blocked)
@@ -438,7 +457,8 @@ update_umg = function()
             local color = active and {R=0.36, G=0.43, B=0.50, A=1} or {R=0.28, G=0.31, B=0.34, A=1}
             pcall(function() umg.field_bgs[id]:SetBrushColor(color) end)
         end
-        local hint = panel_focused and "Tab/Enter: next or connect   Click outside: release" or "Click panel to interact"
+        local hint = panel_focused and "Tab/Enter: next or connect   Click outside: release"
+            or (last_pause_open and "Click panel to interact" or "Open pause menu to interact")
         pcall(function() umg.login_hint:SetText(FText(hint)) end)
     else
         local lines = {}
@@ -448,14 +468,15 @@ update_umg = function()
         pcall(function() umg.chat_text:SetText(FText(table.concat(lines, "\n"))) end)
         local suffix = panel_focused and "_" or ""
         pcall(function() umg.chat_input_text:SetText(FText("> " .. clean(chat_input) .. suffix)) end)
-        local hint = panel_focused and "Enter: send   Click outside: release" or "Click panel to interact"
+        local hint = panel_focused and "Enter: send   Click outside: release"
+            or (last_pause_open and "Click panel to interact" or "Open pause menu to interact")
         pcall(function() umg.chat_hint:SetText(FText(hint)) end)
     end
 end
 
 local function on_click()
     local mx, my = get_mouse_position()
-    if not mx or not panel_visible then return end
+    if not mx or not panel_visible or not last_pause_open then return end
     local r = last_panel
     local inside = mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + r.h
     if not inside then
@@ -683,18 +704,26 @@ LoopInGameThreadWithDelay(250, function()
     install_hud_hook()
     ensure_hud()
     local ui = ensure_umg()
+    local new_message = refresh_state()
+    local now = os.time()
+    if new_message and not state.login then
+        display_until = now + DISPLAY_SECONDS
+    end
     local pause_open, pause_source = get_pause_menu_open()
     if pause_open ~= last_pause_open then
         last_pause_open = pause_open
         debug_log("pause menu " .. (pause_open and "opened" or "closed") .. " source=" .. tostring(pause_source))
         if pause_open then
-            refresh_state()
             set_panel(true)
         else
-            set_panel(false)
+            set_panel_focused(false)
         end
-    elseif pause_open then
-        refresh_state()
+    end
+    local should_show = pause_open or now < display_until
+    if should_show and not panel_visible then
+        set_panel(true)
+    elseif not should_show and panel_visible then
+        set_panel(false)
     end
     if ui then
         position_umg()

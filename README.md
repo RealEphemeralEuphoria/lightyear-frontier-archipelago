@@ -66,13 +66,14 @@ and later launches connect automatically with those last known good values. If
 a saved connection fails, the pause menu panel shows the saved values and an
 error so you can check whether the room address changed.
 
-While the pause menu is open, click the chat panel to type a message and press
-Enter to send it. Local commands such as `/help`, `/players`, `/status`, and
-`/quit` work in the panel, and server commands start with `!`. The panel shows
-connection status and the Archipelago event feed, including chat and item
-send/receive, location, hint, and goal messages. It only appears and accepts
-input while the pause menu is open. It uses the Unreal HUD inside the game; no
-terminal or external overlay is needed.
+When a new Archipelago event arrives, including lobby chat and item
+send/receive, location, hint, and goal messages, the panel briefly appears for
+display. It only accepts clicks and keyboard input while the game pause menu is
+open: open the pause menu, click the chat panel to type a message, and press
+Enter to send it. Click outside the panel to release keyboard input back to the
+pause menu. Local commands such as `/help`, `/players`, `/status`, and `/quit`
+work in the panel, and server commands start with `!`. It uses the Unreal HUD
+inside the game; no terminal or external overlay is needed.
 
 The client requests a save after receiving an unlock and periodically to send
 checks that rely on saved state. The client exits when the game closes.
