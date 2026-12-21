@@ -4,7 +4,7 @@ def saved_checks(state, *, discovery_checks=None, delivery_checks=None, mileston
     """Return checks supported by the supplied slot-specific maps.
 
     Delivery mappings are group -> {zero-based completed tier: location ID}.
-    Only wheat tiers 0–2 have been compared to live events so far; other
+    Only wheat tiers from 0 to 2 have been compared to live events so far; other
     groups and tiers must not be mapped without verification.
     """
     result=set()

@@ -1,6 +1,6 @@
 """Turn persisted item discoveries into AP checks for the experimental bridge.
 
-Only use explicit IDs from the configured slot. Only wheat delivery tiers 0–2
+Only use explicit IDs from the configured slot. Only wheat delivery tiers from 0 to 2
 have been checked against live events; quests need a separate source. The
 caller still must verify live WorldId on the game thread.
 """
