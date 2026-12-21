@@ -308,6 +308,7 @@ local function create_text(outer, text, size)
     pcall(function() widget:SetText(FText(text)) end)
     pcall(function() widget:SetShadowColorAndOpacity({R=0, G=0, B=0, A=0.8}) end)
     pcall(function() widget:SetShadowOffset({X=1, Y=1}) end)
+    pcall(function() widget:SetClipping(1) end)
     set_font_size(widget, size or 12)
     return widget
 end
@@ -463,7 +464,7 @@ local function render_surface(surface, show_panel)
         end
     else
         local lines = {}
-        local max_lines = 8
+        local max_lines = 4
         local start_index = math.max(1, #state.messages - max_lines + 1)
         for index = start_index, #state.messages do lines[#lines + 1] = clean(state.messages[index]) end
         pcall(function() surface.chat_text:SetText(FText(table.concat(lines, "\n"))) end)

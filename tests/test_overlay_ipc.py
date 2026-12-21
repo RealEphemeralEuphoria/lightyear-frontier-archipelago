@@ -46,6 +46,8 @@ class MailboxTests(unittest.TestCase):
         self.assertIn('panel_focused', rendered)
         self.assertIn('DISPLAY_SECONDS', rendered)
         self.assertIn('display_until', rendered)
+        self.assertIn('SetClipping(1)', rendered)
+        self.assertIn('max_lines = 4', rendered)
         self.assertNotIn('SetGamePaused', rendered)
         self.assertNotIn('Key.F7', rendered)
         self.assertNotIn('Tab/Enter: next or connect', rendered)

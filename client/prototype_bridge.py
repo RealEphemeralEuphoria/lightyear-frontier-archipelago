@@ -297,7 +297,14 @@ async def run_once(args, chat=None):
                                 else:
                                     adapter=CorrelatedAdapter(challenge=lambda:query_world(args.identity_dir),read_saved_state=snapshot_source,transport_dir=args.correlated_dir,request=transport)
                                     registry=blueprints
-                                task=asyncio.create_task(pump(BridgeEngine(state,adapter,registry,noop_items={TEST_TOKEN}),slot_data))
+                                owned_saved=await call(read_state,args.save)
+                                owned_unlocks=(
+                                    {f'construct:{name}' for name in getattr(owned_saved,'constructs',())} |
+                                    {f'chip:{name}' for name in getattr(owned_saved,'chips',())} |
+                                    {f'module:{name}' for name in getattr(owned_saved,'modules',())} |
+                                    {f'recipe:{name}' for name in getattr(owned_saved,'recipes',())})
+                                already_owned={item_id for item_id,unlock in registry.items() if unlock in owned_unlocks}
+                                task=asyncio.create_task(pump(BridgeEngine(state,adapter,registry,noop_items={TEST_TOKEN}|already_owned),slot_data))
                                 print('Connected to Archipelago.',flush=True)
                                 if chat is not None:print('Type a message to chat, or /help for local commands.',flush=True)
                             elif command=='ReceivedItems':
@@ -334,7 +341,7 @@ async def run(args, chat=None):
                 if chat is not None:chat.set_status('Waiting for game: '+str(exc))
             if chat is not None and chat.quit_requested:return
             print('Reconnecting in 2 seconds',flush=True)
-            if chat is not None:chat.set_status('Reconnecting in 2 seconds...')
+            if chat is not None:chat.set_status('Retrying')
             await asyncio.sleep(2)
     finally:
         if chat is not None:chat.close()
