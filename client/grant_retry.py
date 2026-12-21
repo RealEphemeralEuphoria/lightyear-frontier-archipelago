@@ -3,7 +3,7 @@ import time
 
 
 class GrantReceipts:
-    def __init__(self, *, clock=time.monotonic, retry_after=30):
+    def __init__(self, *, clock=time.monotonic, retry_after=300):
         self.clock = clock
         self.retry_after = retry_after
         self.timestamps = {}
