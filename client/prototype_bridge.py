@@ -304,7 +304,8 @@ async def run_once(args, chat=None):
                                     {f'module:{name}' for name in getattr(owned_saved,'modules',())} |
                                     {f'recipe:{name}' for name in getattr(owned_saved,'recipes',())})
                                 already_owned={item_id for item_id,unlock in registry.items() if unlock in owned_unlocks}
-                                task=asyncio.create_task(pump(BridgeEngine(state,adapter,registry,noop_items={TEST_TOKEN}|already_owned),slot_data))
+                                engine_registry={item_id:unlock for item_id,unlock in registry.items() if item_id not in already_owned}
+                                task=asyncio.create_task(pump(BridgeEngine(state,adapter,engine_registry,noop_items={TEST_TOKEN}|already_owned),slot_data))
                                 print('Connected to Archipelago.',flush=True)
                                 if chat is not None:print('Type a message to chat, or /help for local commands.',flush=True)
                             elif command=='ReceivedItems':
