@@ -42,6 +42,7 @@ class MailboxTests(unittest.TestCase):
         self.assertIn('requests', rendered)
         self.assertIn('SetAnchors', rendered)
         self.assertIn('Widget_PauseMenu_C', rendered)
+        self.assertIn('ensure_pause_umg', rendered)
         self.assertIn('panel_focused', rendered)
         self.assertIn('DISPLAY_SECONDS', rendered)
         self.assertIn('display_until', rendered)

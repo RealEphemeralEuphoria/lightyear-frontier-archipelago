@@ -23,7 +23,7 @@ local last_panel = {x = 0, y = 0, w = 0, h = 0}
 local umg_owner, umg_canvas, umg_text, umg_slot = nil, nil, nil, nil
 local umg_reported = false
 local umg_created_reported = false
-local umg = nil
+local hud_ui, pause_ui = nil, nil
 local update_umg = function() end
 
 local PANEL_W, PANEL_H = 560, 216
@@ -326,26 +326,26 @@ local function set_widget_visible(widget, visible)
     if not ok then pcall(function() widget.Visibility = value end) end
 end
 
-local function add_element(widget, dx, dy, width, height, z, group)
+local function add_element(surface, widget, dx, dy, width, height, z, group)
     if not widget or not widget:IsValid() then return nil end
-    local ok, slot = pcall(function() return umg.canvas:AddChildToCanvas(widget) end)
+    local ok, slot = pcall(function() return surface.canvas:AddChildToCanvas(widget) end)
     if not ok or not slot or not slot:IsValid() then return nil end
     local element = {widget = widget, slot = slot, dx = dx, dy = dy, w = width, h = height, group = group}
-    umg.elements[#umg.elements + 1] = element
+    surface.elements[#surface.elements + 1] = element
     element.slot:SetAutoSize(false)
     element.slot:SetSize({X = width, Y = height})
     element.slot:SetZOrder(z)
     return element
 end
 
-local function position_umg()
-    if not umg then return end
+local function position_umg(surface)
+    if not surface then return end
     local vw, vh = get_viewport_size()
     local width, height = PANEL_W, PANEL_H
     local x = math.max(24, vw - width - PANEL_MARGIN)
     local y = PANEL_TOP
     if y + height > vh - 24 then y = math.max(24, vh - height - 24) end
-    for _, element in ipairs(umg.elements) do
+    for _, element in ipairs(surface.elements) do
         if element.widget and element.widget:IsValid() and element.slot and element.slot:IsValid() then
             pcall(function()
                 element.slot:SetAnchors({Minimum = {X = 1, Y = 0}, Maximum = {X = 1, Y = 0}})
@@ -358,8 +358,48 @@ local function position_umg()
     last_panel.x, last_panel.y, last_panel.w, last_panel.h = x, y, width, height
 end
 
+local function build_surface(canvas, outer, label, owner)
+    local panel_bg = create_border(outer, {R=0.16, G=0.18, B=0.20, A=0.95})
+    if not panel_bg then
+        debug_log("Border widget creation failed on " .. tostring(label))
+        return nil
+    end
+    local surface = {canvas = canvas, elements = {}, label = label, owner = owner}
+    local function register(widget, dx, dy, w, h, z, group)
+        local element = add_element(surface, widget, dx, dy, w, h, z, group)
+        if not element then debug_log("failed to add UMG widget group=" .. tostring(group) .. " surface=" .. tostring(label)) end
+        return widget
+    end
+    surface.panel_bg = register(panel_bg, 0, 0, PANEL_W, PANEL_H, 900, "panel")
+    surface.status = register(create_text(outer, "Archipelago  Status: Not Connected", 14), 18, 10, PANEL_W - 36, 22, 902, "panel")
+    pcall(function() surface.status:SetAutoWrapText(true) end)
+    local rows = {
+        {id = "server", label = "Host:", y = ROW_Y.server},
+        {id = "slot", label = "PlayerName:", y = ROW_Y.slot},
+        {id = "password", label = "Password:", y = ROW_Y.password},
+    }
+    surface.labels = {}
+    surface.field_bgs = {}
+    surface.field_texts = {}
+    for _, row in ipairs(rows) do
+        surface.labels[row.id] = register(create_text(outer, row.label, 12), 20, row.y + 6, 116, 18, 902, "login")
+        surface.field_bgs[row.id] = register(create_border(outer, {R=0.30, G=0.33, B=0.36, A=1}), 140, row.y, PANEL_W - 160, 28, 901, "login")
+        surface.field_texts[row.id] = register(create_text(outer, "", 12), 150, row.y + 5, PANEL_W - 180, 18, 902, "login")
+    end
+    surface.button_bg = register(create_border(outer, {R=0.40, G=0.43, B=0.46, A=1}), 20, BUTTON_Y, 110, 30, 901, "login")
+    surface.button_text = register(create_text(outer, "Connect", 12), 52, BUTTON_Y + 6, 90, 18, 902, "login")
+    surface.login_hint = register(create_text(outer, "Click panel to interact", 10), 145, BUTTON_Y + 7, PANEL_W - 165, 18, 902, "login")
+    surface.chat_text = register(create_text(outer, "", 11), 20, 40, PANEL_W - 40, 116, 902, "chat")
+    pcall(function() surface.chat_text:SetAutoWrapText(true) end)
+    surface.chat_input_bg = register(create_border(outer, {R=0.28, G=0.31, B=0.34, A=1}), 16, 162, PANEL_W - 32, 30, 901, "chat")
+    surface.chat_input_text = register(create_text(outer, "> ", 12), 26, 168, PANEL_W - 52, 20, 902, "chat")
+    surface.chat_hint = register(create_text(outer, "Click panel to interact", 10), 20, 196, PANEL_W - 40, 18, 902, "chat")
+    position_umg(surface)
+    return surface
+end
+
 local function ensure_umg()
-    if umg then return umg end
+    if hud_ui then return hud_ui end
     local widget = FindFirstOf("Widget_HUD_C")
     if not widget or not widget:IsValid() then
         if not umg_reported then umg_reported = true; debug_log("Widget_HUD_C instance not found") end
@@ -376,50 +416,15 @@ local function ensure_umg()
     end
     umg_canvas = canvas
     local outer = widget.WidgetTree or widget
-    local panel_bg = create_border(outer, {R=0.16, G=0.18, B=0.20, A=0.95})
-    if not panel_bg then
-        if not umg_reported then umg_reported = true; debug_log("Border widget creation failed") end
-        return nil
-    end
-    umg = {canvas = canvas, elements = {}}
-    local function register(widget, dx, dy, w, h, z, group)
-        local element = add_element(widget, dx, dy, w, h, z, group)
-        if not element then debug_log("failed to add UMG widget group=" .. tostring(group)) end
-        return widget
-    end
-    umg.panel_bg = register(panel_bg, 0, 0, PANEL_W, PANEL_H, 900, "panel")
-    umg.status = register(create_text(outer, "Archipelago  Status: Not Connected", 14), 18, 10, PANEL_W - 36, 22, 902, "panel")
-    pcall(function() umg.status:SetAutoWrapText(true) end)
-    local rows = {
-        {id = "server", label = "Host:", y = ROW_Y.server},
-        {id = "slot", label = "PlayerName:", y = ROW_Y.slot},
-        {id = "password", label = "Password:", y = ROW_Y.password},
-    }
-    umg.labels = {}
-    umg.field_bgs = {}
-    umg.field_texts = {}
-    for _, row in ipairs(rows) do
-        umg.labels[row.id] = register(create_text(outer, row.label, 12), 20, row.y + 6, 116, 18, 902, "login")
-        umg.field_bgs[row.id] = register(create_border(outer, {R=0.30, G=0.33, B=0.36, A=1}), 140, row.y, PANEL_W - 160, 28, 901, "login")
-        umg.field_texts[row.id] = register(create_text(outer, "", 12), 150, row.y + 5, PANEL_W - 180, 18, 902, "login")
-    end
-    umg.button_bg = register(create_border(outer, {R=0.40, G=0.43, B=0.46, A=1}), 20, BUTTON_Y, 110, 30, 901, "login")
-    umg.button_text = register(create_text(outer, "Connect", 12), 52, BUTTON_Y + 6, 90, 18, 902, "login")
-    umg.login_hint = register(create_text(outer, "Click panel to interact", 10), 145, BUTTON_Y + 7, PANEL_W - 165, 18, 902, "login")
-    umg.chat_text = register(create_text(outer, "", 11), 20, 40, PANEL_W - 40, 116, 902, "chat")
-    pcall(function() umg.chat_text:SetAutoWrapText(true) end)
-    umg.chat_input_bg = register(create_border(outer, {R=0.28, G=0.31, B=0.34, A=1}), 16, 162, PANEL_W - 32, 30, 901, "chat")
-    umg.chat_input_text = register(create_text(outer, "> ", 12), 26, 168, PANEL_W - 52, 20, 902, "chat")
-    umg.chat_hint = register(create_text(outer, "Click panel to interact", 10), 20, 196, PANEL_W - 40, 18, 902, "chat")
-    position_umg()
-    if not umg_created_reported then
+    hud_ui = build_surface(canvas, outer, "hud", widget)
+    if hud_ui and not umg_created_reported then
         umg_created_reported = true
         local vw, vh = get_viewport_size()
         local pc = FindFirstOf("FarMechPlayerController")
         local scale = pc and get_viewport_scale(pc) or 1
-        debug_log("UMG form created on " .. tostring(canvas:GetFullName()) .. " viewport=" .. tostring(vw) .. "x" .. tostring(vh) .. " scale=" .. tostring(scale) .. " elements=" .. tostring(#umg.elements))
+        debug_log("UMG form created on " .. tostring(canvas:GetFullName()) .. " viewport=" .. tostring(vw) .. "x" .. tostring(vh) .. " scale=" .. tostring(scale) .. " elements=" .. tostring(#hud_ui.elements))
     end
-    return umg
+    return hud_ui
 end
 
 local function compact_status()
@@ -428,11 +433,10 @@ local function compact_status()
     return text
 end
 
-update_umg = function()
-    if not umg then return end
+local function render_surface(surface, show_panel)
+    if not surface then return end
     local login = state.login
-    local show_panel = panel_visible
-    for _, element in ipairs(umg.elements) do
+    for _, element in ipairs(surface.elements) do
         local group = element.group
         local visible = false
         if group == "panel" then visible = show_panel
@@ -442,7 +446,7 @@ update_umg = function()
         set_widget_visible(element.widget, visible)
     end
     if not show_panel then return end
-    pcall(function() umg.status:SetText(FText("Archipelago  Status: " .. compact_status())) end)
+    pcall(function() surface.status:SetText(FText("Archipelago  Status: " .. compact_status())) end)
     if login then
         local values = {
             server = fields.server,
@@ -452,26 +456,32 @@ update_umg = function()
         for _, id in ipairs({"server", "slot", "password"}) do
             local value = values[id]
             if panel_focused and active_field == id then value = value .. "_" end
-            pcall(function() umg.field_texts[id]:SetText(FText(clean(value))) end)
+            pcall(function() surface.field_texts[id]:SetText(FText(clean(value))) end)
             local active = panel_focused and active_field == id
             local color = active and {R=0.36, G=0.43, B=0.50, A=1} or {R=0.28, G=0.31, B=0.34, A=1}
-            pcall(function() umg.field_bgs[id]:SetBrushColor(color) end)
+            pcall(function() surface.field_bgs[id]:SetBrushColor(color) end)
         end
         local hint = panel_focused and "Tab/Enter: next or connect   Click outside: release"
             or (last_pause_open and "Click panel to interact" or "Open pause menu to interact")
-        pcall(function() umg.login_hint:SetText(FText(hint)) end)
+        pcall(function() surface.login_hint:SetText(FText(hint)) end)
     else
         local lines = {}
         local max_lines = 8
         local start_index = math.max(1, #state.messages - max_lines + 1)
         for index = start_index, #state.messages do lines[#lines + 1] = clean(state.messages[index]) end
-        pcall(function() umg.chat_text:SetText(FText(table.concat(lines, "\n"))) end)
+        pcall(function() surface.chat_text:SetText(FText(table.concat(lines, "\n"))) end)
         local suffix = panel_focused and "_" or ""
-        pcall(function() umg.chat_input_text:SetText(FText("> " .. clean(chat_input) .. suffix)) end)
+        pcall(function() surface.chat_input_text:SetText(FText("> " .. clean(chat_input) .. suffix)) end)
         local hint = panel_focused and "Enter: send   Click outside: release"
             or (last_pause_open and "Click panel to interact" or "Open pause menu to interact")
-        pcall(function() umg.chat_hint:SetText(FText(hint)) end)
+        pcall(function() surface.chat_hint:SetText(FText(hint)) end)
     end
+end
+
+update_umg = function()
+    local pause_open = last_pause_open and true or false
+    render_surface(hud_ui, panel_visible and not pause_open)
+    render_surface(pause_ui, panel_visible and pause_open)
 end
 
 local function on_click()
@@ -550,6 +560,54 @@ local function get_pause_menu_open()
     return false, "game_menu=" .. tostring(game_menu_present) .. "/" .. tostring(game_menu_active)
         .. " widget=" .. tostring(widget_present) .. "/" .. tostring(widget_active)
         .. " in_menu=" .. tostring(in_menu) .. " paused=" .. tostring(game_paused)
+end
+
+local function get_active_pause_menu()
+    local pc = FindFirstOf("FarMechPlayerController")
+    if pc and pc:IsValid() then
+        local ok, menu = pcall(function() return pc.GameMenu end)
+        if ok and menu and menu:IsValid() and user_widget_active(menu) then return menu end
+    end
+    local pause_widget = FindFirstOf("Widget_PauseMenu_C")
+    if pause_widget and pause_widget:IsValid() and user_widget_active(pause_widget) then return pause_widget end
+    return nil
+end
+
+local function pause_menu_canvas(menu)
+    if not menu or not menu:IsValid() then return nil end
+    local ok, canvas = pcall(function() return menu.CanvasPanel_0 end)
+    if ok and canvas and canvas:IsValid() then return canvas end
+    local ok_tree, tree = pcall(function() return menu.WidgetTree end)
+    if ok_tree and tree and tree:IsValid() then
+        local ok_root, root = pcall(function() return tree.RootWidget end)
+        if ok_root and root and root:IsValid() then
+            local ok_canvas, is_canvas = pcall(function() return root:IsA("/Script/UMG.CanvasPanel") end)
+            if ok_canvas and is_canvas then return root end
+        end
+    end
+    return nil
+end
+
+local function ensure_pause_umg()
+    local menu = get_active_pause_menu()
+    if not menu then return nil end
+    local ok_name, menu_name = pcall(function() return menu:GetFullName() end)
+    if not ok_name then menu_name = tostring(menu) end
+    if pause_ui and pause_ui.owner and pause_ui.owner:IsValid() and pause_ui.owner_name == menu_name then
+        return pause_ui
+    end
+    local canvas = pause_menu_canvas(menu)
+    if not canvas then
+        debug_log("pause menu has no usable canvas")
+        return nil
+    end
+    local outer = menu.WidgetTree or menu
+    pause_ui = build_surface(canvas, outer, "pause", menu)
+    if pause_ui then
+        pause_ui.owner_name = menu_name
+        debug_log("UMG pause form created on " .. tostring(canvas:GetFullName()) .. " elements=" .. tostring(#pause_ui.elements))
+    end
+    return pause_ui
 end
 
 local function bind_keys()
@@ -645,7 +703,7 @@ local hook_installed = false
 local hook_seen = false
 local ensure_hud_reported = false
 local function render_callback(context, size_x, size_y)
-    if umg then return end
+    if hud_ui then return end
     if not hook_seen then hook_seen = true; debug_log("HUD draw callback fired") end
     local hud = context and context:get() or context
     if not hud or not hud:IsValid() then return end
@@ -728,10 +786,13 @@ LoopInGameThreadWithDelay(250, function()
         last_pause_open = pause_open
         debug_log("pause menu " .. (pause_open and "opened" or "closed") .. " source=" .. tostring(pause_source))
         if pause_open then
+            ensure_pause_umg()
             set_panel(true)
         else
             set_panel_focused(false)
         end
+    elseif pause_open then
+        ensure_pause_umg()
     end
     local should_show = pause_open or now < display_until
     if should_show and not panel_visible then
@@ -740,7 +801,8 @@ LoopInGameThreadWithDelay(250, function()
         set_panel(false)
     end
     if ui then
-        position_umg()
+        position_umg(hud_ui)
+        position_umg(pause_ui)
         update_umg()
     end
 end)
