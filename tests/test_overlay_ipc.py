@@ -48,6 +48,8 @@ class MailboxTests(unittest.TestCase):
         self.assertIn('display_until', rendered)
         self.assertNotIn('SetGamePaused', rendered)
         self.assertNotIn('Key.F7', rendered)
+        self.assertNotIn('Tab/Enter: next or connect', rendered)
+        self.assertNotIn('Click outside: release', rendered)
         self.assertNotIn('lightyear-archipelago\\\\data', rendered)
 
 

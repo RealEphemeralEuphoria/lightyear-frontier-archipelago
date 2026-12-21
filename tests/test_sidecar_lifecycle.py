@@ -98,8 +98,11 @@ class LauncherInstallTests(unittest.TestCase):
             rendered = installer._render(source, root).decode('utf8')
             self.assertIn('launch_sidecar.sh', rendered)
             self.assertNotIn('__LAUNCH_COMMAND__', rendered)
-            self.assertIn('--from-game', (ROOT / 'scripts/launch_sidecar.sh').read_text())
-            self.assertIn('sidecar_main.py', (ROOT / 'scripts/launch_sidecar.sh').read_text())
+            launcher = (ROOT / 'scripts/launch_sidecar.sh').read_text()
+            self.assertIn('--from-game', launcher)
+            self.assertIn('sidecar_main.py', launcher)
+            self.assertIn('PYTHONPATH', launcher)
+            self.assertIn('site-packages', launcher)
 
     def test_installer_enables_launcher_mod_and_undo_removes_it(self):
         with tempfile.TemporaryDirectory(prefix='launcher-install-', dir=ROOT / 'data/runtime') as tmp:
