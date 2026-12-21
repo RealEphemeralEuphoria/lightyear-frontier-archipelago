@@ -8,6 +8,11 @@ This integration is experimental. We have not verified the full story or some
 progression rules in a real run, so a seed may need manual fixes. Testing has
 mostly run on Linux/Proton. Windows support exists but is unverified in game.
 
+## AI disclosure
+
+AI tools wrote parts of this project, including code, tests, and documentation.
+Review changes and test them in game before relying on them.
+
 ## Requirements
 
 - Lightyear Frontier 1.0 on Windows or Linux/Proton with UE4SS installed.
