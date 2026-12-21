@@ -26,7 +26,7 @@ local umg_created_reported = false
 local hud_ui, pause_ui = nil, nil
 local update_umg = function() end
 
-local PANEL_W, PANEL_H = 560, 216
+local PANEL_W, PANEL_H = 560, 200
 local PANEL_MARGIN, PANEL_TOP = 30, 188
 local ROW_Y = {server = 40, slot = 78, password = 116}
 local BUTTON_Y = 158
@@ -388,12 +388,10 @@ local function build_surface(canvas, outer, label, owner)
     end
     surface.button_bg = register(create_border(outer, {R=0.40, G=0.43, B=0.46, A=1}), 20, BUTTON_Y, 110, 30, 901, "login")
     surface.button_text = register(create_text(outer, "Connect", 12), 52, BUTTON_Y + 6, 90, 18, 902, "login")
-    surface.login_hint = register(create_text(outer, "Click panel to interact", 10), 145, BUTTON_Y + 7, PANEL_W - 165, 18, 902, "login")
-    surface.chat_text = register(create_text(outer, "", 11), 20, 40, PANEL_W - 40, 116, 902, "chat")
+    surface.chat_text = register(create_text(outer, "", 11), 20, 40, PANEL_W - 40, 108, 902, "chat")
     pcall(function() surface.chat_text:SetAutoWrapText(true) end)
-    surface.chat_input_bg = register(create_border(outer, {R=0.28, G=0.31, B=0.34, A=1}), 16, 162, PANEL_W - 32, 30, 901, "chat")
-    surface.chat_input_text = register(create_text(outer, "> ", 12), 26, 168, PANEL_W - 52, 20, 902, "chat")
-    surface.chat_hint = register(create_text(outer, "Click panel to interact", 10), 20, 196, PANEL_W - 40, 18, 902, "chat")
+    surface.chat_input_bg = register(create_border(outer, {R=0.28, G=0.31, B=0.34, A=1}), 16, 156, PANEL_W - 32, 30, 901, "chat")
+    surface.chat_input_text = register(create_text(outer, "> ", 12), 26, 162, PANEL_W - 52, 20, 902, "chat")
     position_umg(surface)
     return surface
 end
@@ -429,7 +427,9 @@ end
 
 local function compact_status()
     local text = clean(state.status_text)
-    if state.status_state == "needs_connection" then return "Not Connected" end
+    if state.status_state == "needs_connection" and (text == "" or text:find("^Enter Archipelago connection details")) then
+        return "Not Connected"
+    end
     return text
 end
 
@@ -461,9 +461,6 @@ local function render_surface(surface, show_panel)
             local color = active and {R=0.36, G=0.43, B=0.50, A=1} or {R=0.28, G=0.31, B=0.34, A=1}
             pcall(function() surface.field_bgs[id]:SetBrushColor(color) end)
         end
-        local hint = panel_focused and "Tab/Enter: next or connect   Click outside: release"
-            or (last_pause_open and "Click panel to interact" or "Open pause menu to interact")
-        pcall(function() surface.login_hint:SetText(FText(hint)) end)
     else
         local lines = {}
         local max_lines = 8
@@ -472,9 +469,6 @@ local function render_surface(surface, show_panel)
         pcall(function() surface.chat_text:SetText(FText(table.concat(lines, "\n"))) end)
         local suffix = panel_focused and "_" or ""
         pcall(function() surface.chat_input_text:SetText(FText("> " .. clean(chat_input) .. suffix)) end)
-        local hint = panel_focused and "Enter: send   Click outside: release"
-            or (last_pause_open and "Click panel to interact" or "Open pause menu to interact")
-        pcall(function() surface.chat_hint:SetText(FText(hint)) end)
     end
 end
 
