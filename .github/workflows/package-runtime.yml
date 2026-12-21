@@ -24,9 +24,13 @@ jobs:
           python-version: '3.12'
       - name: Package and self-test runtime
         run: python scripts/package_runtime.py --platform ${{ matrix.platform }} --output dist/runtime
-      - name: Upload runtime artifact
+      - name: Archive runtime with permissions and symlinks
+        run: python scripts/archive_runtime.py --platform ${{ matrix.platform }} --input dist/runtime/${{ matrix.platform }} --output dist/lightyear-runtime-${{ matrix.platform }}.tar.gz
+      - name: Verify extracted release archive install and undo
+        run: python scripts/verify_runtime_release.py --platform ${{ matrix.platform }} --archive dist/lightyear-runtime-${{ matrix.platform }}.tar.gz
+      - name: Upload runtime archive
         uses: actions/upload-artifact@v4
         with:
           name: runtime-${{ matrix.platform }}
-          path: dist/runtime/${{ matrix.platform }}
+          path: dist/lightyear-runtime-${{ matrix.platform }}.tar.gz
           if-no-files-found: error

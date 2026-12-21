@@ -19,6 +19,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from runtime_bundle import MANIFEST_NAME, SCHEMA_VERSION, current_platform, validate_runtime_bundle  # noqa: E402
 
+EXPECTED_WEBSOCKETS_VERSION = '15.0.1'
+EXPECTED_WEBSOCKETS_SHA256 = 'f7a866fbc1e97b5c617ee4116daaa09b722101d4a3c170c787450ba409f9736f'
+
 SPECS = {
     'linux-x64': {
         'python_version': '3.12.16',
@@ -103,6 +106,7 @@ def install_dependencies(site_packages: pathlib.Path, requirements: pathlib.Path
     command = [
         pip_python(), '-m', 'pip', 'install',
         '--disable-pip-version-check', '--no-compile', '--upgrade',
+        '--only-binary=:all:', '--require-hashes',
         '--target', str(site_packages), '-r', str(requirements),
     ]
     subprocess.run(command, check=True)
@@ -119,6 +123,8 @@ def install_dependencies(site_packages: pathlib.Path, requirements: pathlib.Path
     if not version:
         found = re.search(r'websockets-([^-]+)\.dist-info', matches[-1].name)
         version = found.group(1) if found else 'unknown'
+    if version != EXPECTED_WEBSOCKETS_VERSION:
+        raise ValueError(f'Unexpected websockets version installed: {version}')
     return version
 
 
@@ -155,6 +161,7 @@ def build_platform(platform: str, *, output: pathlib.Path, cache_dir: pathlib.Pa
             'windowed_interpreter': spec['windowed_interpreter'],
             'site_packages': site_packages.relative_to(temp).as_posix(),
             'dependencies': {'websockets': websockets_version},
+            'dependency_sha256': {'websockets': EXPECTED_WEBSOCKETS_SHA256},
         }
         (temp / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n', encoding='utf8')
         validate_runtime_bundle(temp, platform=platform, root=ROOT, self_test=(platform == current_platform()))

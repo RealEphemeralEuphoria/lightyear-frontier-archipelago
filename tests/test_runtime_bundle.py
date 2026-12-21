@@ -14,9 +14,11 @@ import runtime_bundle
 import install_client
 
 
-def write_bundle(directory: pathlib.Path, platform='linux-x64', *, interpreter_body='#!/bin/sh\necho "sidecar runtime ok"\n'):
+def write_bundle(directory: pathlib.Path, platform='linux-x64', *, python_version='3.12.16', websockets_version='15.0.1', interpreter_body=None):
     directory.mkdir(parents=True, exist_ok=True)
     interpreter_rel = 'python/bin/python3' if platform == 'linux-x64' else 'python/python.exe'
+    if interpreter_body is None:
+        interpreter_body = f'#!/bin/sh\necho "sidecar runtime ok python={python_version} websockets={websockets_version}"\n'
     interpreter = directory / interpreter_rel
     interpreter.parent.mkdir(parents=True, exist_ok=True)
     interpreter.write_text(interpreter_body, encoding='utf8')
@@ -31,13 +33,14 @@ def write_bundle(directory: pathlib.Path, platform='linux-x64', *, interpreter_b
     manifest = {
         'schema': 1,
         'platform': platform,
-        'python_version': '3.12.16',
+        'python_version': python_version,
         'archive': 'archive.tar.gz',
         'archive_sha256': '0' * 64,
         'interpreter': interpreter_rel,
         'windowed_interpreter': windowed,
         'site_packages': site_rel,
-        'dependencies': {'websockets': '15.0.1'},
+        'dependencies': {'websockets': websockets_version},
+        'dependency_sha256': {'websockets': '1' * 64},
     }
     (directory / 'manifest.json').write_text(json.dumps(manifest), encoding='utf8')
     return interpreter
@@ -85,6 +88,64 @@ class RuntimeBundleTests(unittest.TestCase):
                 interpreter = install_client.ensure_environment(root, self_test=False)
             self.assertTrue(interpreter.is_file())
             self.assertFalse((root / '.venv').exists())
+
+    def test_manifest_versions_must_match_loaded_interpreter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = pathlib.Path(tmp) / 'bundle'
+            write_bundle(bundle, python_version='3.11.0')
+            validated = runtime_bundle.validate_runtime_bundle(bundle, root=ROOT, self_test=True)
+            self.assertEqual(validated.platform, 'linux-x64')
+            manifest_path = bundle / 'manifest.json'
+            manifest = json.loads(manifest_path.read_text(encoding='utf8'))
+            manifest['python_version'] = '3.12.16'
+            manifest['dependencies']['websockets'] = '14.0'
+            manifest_path.write_text(json.dumps(manifest), encoding='utf8')
+            with self.assertRaises(ValueError):
+                runtime_bundle.validate_runtime_bundle(bundle, root=ROOT, self_test=True)
+
+    def test_broken_canonical_runtime_is_replaced_by_valid_dist_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'client').mkdir()
+            (root / 'client/sidecar_main.py').write_text('', encoding='utf8')
+            broken = root / 'runtime/linux-x64'
+            write_bundle(broken)
+            (broken / 'python/bin/python3').unlink()
+            write_bundle(root / 'dist/runtime/linux-x64')
+            result = runtime_bundle.ensure_bundled_runtime(root, platform='linux-x64', self_test=True)
+            self.assertEqual(result.directory, broken.resolve())
+            self.assertTrue(result.interpreter.is_file())
+
+    def test_invalid_bundle_is_not_promoted_to_canonical_runtime(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'client').mkdir()
+            (root / 'client/sidecar_main.py').write_text('', encoding='utf8')
+            dist = root / 'dist/runtime/linux-x64'
+            write_bundle(dist, interpreter_body='#!/bin/sh\nexit 1\n')
+            with self.assertRaises(ValueError):
+                runtime_bundle.ensure_bundled_runtime(root, platform='linux-x64', self_test=True)
+            self.assertFalse((root / 'runtime/linux-x64').exists())
+            self.assertFalse((root / 'runtime/linux-x64.installing').exists())
+
+    def test_archive_preserves_executable_bits_and_symlinks(self):
+        import tarfile
+        import archive_runtime
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            bundle = root / 'bundle'
+            interpreter = write_bundle(bundle)
+            target = bundle / 'python/bin/python3.12'
+            interpreter.rename(target)
+            interpreter.symlink_to('python3.12')
+            archive = root / 'runtime.tar.gz'
+            archive_runtime.main(['--platform', 'linux-x64', '--input', str(bundle), '--output', str(archive)])
+            out = root / 'extracted'
+            with tarfile.open(archive, 'r:gz') as handle:
+                handle.extractall(out, filter='data')
+            restored = out / 'runtime/linux-x64/python/bin/python3'
+            self.assertTrue(restored.is_symlink())
+            self.assertTrue(os.access(out / 'runtime/linux-x64/python/bin/python3.12', os.X_OK))
 
     def test_sidecar_self_test_mode_exits_cleanly(self):
         import subprocess

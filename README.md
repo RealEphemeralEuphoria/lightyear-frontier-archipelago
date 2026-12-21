@@ -73,8 +73,11 @@ python scripts/package_runtime.py --platform linux-x64   # or windows-x64 / all
 
 The runtime archives and dependency versions are pinned and checksum-verified
 in `scripts/package_runtime.py`; the GitHub workflow
-`.github/workflows/package-runtime.yml` builds per-platform runtime artifacts
-and runs the offline sidecar self-test on native runners.
+`.github/workflows/package-runtime.yml` builds per-platform runtime artifacts,
+publishes permission-preserving `lightyear-runtime-<platform>.tar.gz` archives,
+and verifies offline install/undo from each extracted archive on native
+runners. Extract that archive at the project root to create
+`runtime/<platform>`.
 
 Keep your existing UE4SS Steam launch option (for example
 `WINEDLLOVERRIDES="dwmapi=n,b" %command% -d3d12`); the installer does not

@@ -5,6 +5,7 @@ import json
 import os
 import pathlib
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -90,6 +91,12 @@ def validate_runtime_bundle(bundle_dir, *, platform: str | None = None, root=Non
         raise ValueError('Bundled runtime site-packages is missing')
     if not any(site_packages.glob('websockets')) and not any(site_packages.glob('websockets*.dist-info')):
         raise ValueError('Bundled runtime is missing the websockets dependency')
+    dependencies = manifest.get('dependencies')
+    hashes = manifest.get('dependency_sha256')
+    if not isinstance(dependencies, dict) or not isinstance(dependencies.get('websockets'), str):
+        raise ValueError('Runtime manifest is missing dependency versions')
+    if not isinstance(hashes, dict) or not re.fullmatch(r'[0-9a-f]{64}', str(hashes.get('websockets', ''))):
+        raise ValueError('Runtime manifest is missing dependency hashes')
     if self_test and bundle_platform == current_platform():
         project_root = pathlib.Path(root or ROOT).resolve()
         script = project_root / 'client/sidecar_main.py'
@@ -107,6 +114,13 @@ def validate_runtime_bundle(bundle_dir, *, platform: str | None = None, root=Non
         if result.returncode != 0 or 'sidecar runtime ok' not in result.stdout:
             detail = (result.stderr or result.stdout).strip()
             raise ValueError('Bundled runtime self-test failed: ' + detail[-400:])
+        version_match = re.search(r'sidecar runtime ok python=(\S+) websockets=(\S+)', result.stdout)
+        if not version_match:
+            raise ValueError('Bundled runtime self-test did not report versions')
+        if manifest.get('python_version') != version_match.group(1):
+            raise ValueError('Runtime manifest Python version does not match the bundled interpreter')
+        if dependencies.get('websockets') != version_match.group(2):
+            raise ValueError('Runtime manifest websockets version does not match the bundled package')
     return RuntimeBundle(bundle_dir, bundle_platform, interpreter, windowed, site_packages, manifest)
 
 
@@ -119,23 +133,43 @@ def find_runtime_bundle(root, platform: str | None = None) -> pathlib.Path | Non
     return None
 
 
+def _runtime_candidates(root: pathlib.Path, platform: str) -> list[pathlib.Path]:
+    return [root / 'runtime' / platform, root / 'dist/runtime' / platform]
+
+
 def ensure_bundled_runtime(root=ROOT, *, platform: str | None = None, self_test: bool = True) -> RuntimeBundle:
     root = pathlib.Path(root).resolve()
     platform = platform or current_platform()
     canonical = root / 'runtime' / platform
-    source = find_runtime_bundle(root, platform)
-    if source is None:
-        raise ValueError(
-            f'Bundled Python runtime for {platform} was not found. '
-            f'Run scripts/package_runtime.py --platform {platform} before installing.'
-        )
-    if canonical != source:
+    errors = []
+    for candidate in _runtime_candidates(root, platform):
+        if not (candidate / MANIFEST_NAME).is_file():
+            continue
+        try:
+            validated = validate_runtime_bundle(candidate, platform=platform, root=root, self_test=self_test)
+        except (OSError, ValueError) as exc:
+            errors.append(f'{candidate}: {exc}')
+            continue
+        if candidate == canonical:
+            return validated
+        # Validate a staged copy before replacing any broken canonical runtime.
         temp = canonical.with_name(canonical.name + '.installing')
         if temp.exists():
             shutil.rmtree(temp)
         temp.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(source, temp, symlinks=True)
+        shutil.copytree(candidate, temp, symlinks=True)
+        try:
+            validate_runtime_bundle(temp, platform=platform, root=root, self_test=self_test)
+        except (OSError, ValueError):
+            shutil.rmtree(temp, ignore_errors=True)
+            raise
         if canonical.exists():
             shutil.rmtree(canonical)
         temp.replace(canonical)
-    return validate_runtime_bundle(canonical, platform=platform, root=root, self_test=self_test)
+        return validate_runtime_bundle(canonical, platform=platform, root=root, self_test=False)
+    if errors:
+        raise ValueError('No valid bundled Python runtime was found: ' + '; '.join(errors))
+    raise ValueError(
+        f'Bundled Python runtime for {platform} was not found. '
+        f'Run scripts/package_runtime.py --platform {platform} before installing.'
+    )

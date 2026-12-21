@@ -5,6 +5,8 @@ This is for disposable tests: progression logic and recipe gating remain
 incomplete. Run setup_gate.py and install_experimental_bridge.py first.
 """
 import argparse,asyncio,atexit,hashlib,os,pathlib,sys,types
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'client'))
 from saved_state import SaveSnapshotError, read_state
 from prototype_bridge import run
 from correlated_bridge import BridgeProtocolError
@@ -15,7 +17,6 @@ from sidecar import ConnectionSettings, SidecarController, WorldSettingsStore
 from terminal_adapter import TerminalSidecarAdapter
 from world_handshake import query_world_async
 
-ROOT=pathlib.Path(__file__).resolve().parents[1]
 
 def make_args(*,server,slot,save,manual_save=False,journal=None,checkpoint_seconds=30,chat=False,password=None):
     if not server or not slot:raise ValueError('Server and slot are required')

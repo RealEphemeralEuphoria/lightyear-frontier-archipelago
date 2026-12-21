@@ -8,6 +8,7 @@ import argparse,asyncio,hashlib,json,os,pathlib,sys,uuid
 import websockets
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'client'))
 sys.path.insert(0,str(ROOT/'scripts'))
 from prepare_construct_gate import make_config, scope_config
 from prepare_upgrade_gate import make_upgrade_config

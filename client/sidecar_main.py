@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import datetime
 import pathlib
+import platform
 import sys
 import time
 
@@ -147,7 +148,7 @@ def main(argv=None) -> int:
         version = tuple(map(int, websockets.__version__.split('.')[:2]))
         if not ((12, 0) <= version < (16, 0)):
             raise RuntimeError('Unsupported websockets version: ' + websockets.__version__)
-        print('sidecar runtime ok', flush=True)
+        print(f'sidecar runtime ok python={platform.python_version()} websockets={websockets.__version__}', flush=True)
         return 0
     runtime = args.runtime_dir.resolve()
     secure_directory(runtime)

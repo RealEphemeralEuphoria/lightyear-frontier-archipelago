@@ -108,7 +108,7 @@ def _launch_command(root):
     python=_sidecar_python(root.resolve())
     script=root.resolve()/'client/sidecar_main.py'
     if sys.platform=='win32':
-        return f'start "" /B "{python}" "{script}" --from-game'
+        return f'start "" /B "{python}" -I "{script}" --from-game'
     launcher=root.resolve()/'scripts/launch_sidecar.sh'
     command=_wine_path(launcher, shorten=True)
     if any(ch in command for ch in ' \t'):

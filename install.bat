@@ -8,5 +8,5 @@ if not defined PY (
   echo Bundled Python runtime not found. Use a release bundle or run scripts/package_runtime.py first. 1>&2
   exit /b 1
 )
-"%PY%" "%ROOT%scripts\install_client.py" %*
+"%PY%" -I "%ROOT%scripts\install_client.py" %*
 exit /b %ERRORLEVEL%

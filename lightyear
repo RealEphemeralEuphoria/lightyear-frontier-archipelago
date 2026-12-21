@@ -35,7 +35,7 @@ for candidate in "$root/runtime/linux-x64/python/bin/python3" "$root/dist/runtim
 done
 if [[ "$command_name" == build || "$command_name" == install || "$command_name" == uninstall ]]; then
   if [[ -n "$runtime_python" ]]; then
-    exec "$runtime_python" "$script" "$@"
+    exec "$runtime_python" -I "$script" "$@"
   fi
   if ! command -v python3 >/dev/null 2>&1; then
     printf 'Bundled Python runtime not found and python3 is unavailable.\n' >&2
@@ -44,7 +44,7 @@ if [[ "$command_name" == build || "$command_name" == install || "$command_name" 
   exec python3 "$script" "$@"
 fi
 if [[ -n "$runtime_python" ]]; then
-  exec "$runtime_python" "$script" "$@"
+  exec "$runtime_python" -I "$script" "$@"
 fi
 if ! command -v python3 >/dev/null 2>&1; then
   printf 'Bundled Python runtime not found and python3 is unavailable.\n' >&2

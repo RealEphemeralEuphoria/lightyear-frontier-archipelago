@@ -7,8 +7,10 @@ runtime_python=""
 for candidate in "$root/runtime/linux-x64/python/bin/python3" "$root/dist/runtime/linux-x64/python/bin/python3"; do
   if [[ -x "$candidate" ]]; then runtime_python="$candidate"; break; fi
 done
+runtime_args=()
 if [[ -n "$runtime_python" ]]; then
   python_bin="$runtime_python"
+  runtime_args=(-I)
 else
   python_bin="$root/.venv/bin/python"
   site_packages="$(ls -d "$root"/.venv/lib/python*/site-packages 2>/dev/null | head -n 1 || true)"
@@ -20,5 +22,5 @@ if [[ ! -x "$python_bin" ]]; then
   printf 'Bundled Python runtime not found and no development venv is available.\n' >> "$root/data/runtime/autostart.log"
   exit 1
 fi
-setsid "$python_bin" "$root/client/sidecar_main.py" --from-game >> "$root/data/runtime/autostart.log" 2>&1 < /dev/null &
+setsid "$python_bin" "${runtime_args[@]}" "$root/client/sidecar_main.py" --from-game >> "$root/data/runtime/autostart.log" 2>&1 < /dev/null &
 exit 0
