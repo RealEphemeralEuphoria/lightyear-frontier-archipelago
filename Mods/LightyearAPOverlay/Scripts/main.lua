@@ -6,27 +6,25 @@ local request_dir = base .. "requests\\"
 
 local state = {status_state = "", status_text = "Starting Archipelago...", login = false, default_server = "", default_slot = "", default_password = "", world_id = "", messages = {}}
 local panel_visible = false
+local panel_focused = false
 local chat_input = ""
 local active_field = "server"
 local fields = {server = "", slot = "", password = ""}
 local request_counter = 0
 local draw_error_reported = false
-local login_ui_active = false
-local paused_by_panel = false
 local last_world_id = nil
-local last_status_key = ""
+local last_pause_open = nil
 local last_panel = {x = 0, y = 0, w = 0, h = 0}
-local status_bar = {x = 20, y = 20, w = 430, h = 30}
 local umg_owner, umg_canvas, umg_text, umg_slot = nil, nil, nil, nil
 local umg_reported = false
 local umg_created_reported = false
 local umg = nil
 local update_umg = function() end
 
-local PANEL_W, PANEL_H = 560, 250
+local PANEL_W, PANEL_H = 560, 216
 local PANEL_MARGIN, PANEL_TOP = 30, 188
-local ROW_Y = {server = 48, slot = 88, password = 128}
-local BUTTON_Y = 176
+local ROW_Y = {server = 40, slot = 78, password = 116}
+local BUTTON_Y = 158
 
 local function get_value(param)
     if param == nil then return nil end
@@ -89,16 +87,21 @@ local function set_game_input_blocked(blocked)
     if not pc or not pc:IsValid() then return end
     pcall(function() pc:SetIgnoreMoveInput(blocked) end)
     pcall(function() pc:SetIgnoreLookInput(blocked) end)
-    pcall(function() pc.bShowMouseCursor = blocked end)
 end
 
-local function set_game_paused(paused)
-    local pc = FindFirstOf("FarMechPlayerController")
-    if not pc or not pc:IsValid() then return end
-    local lib = StaticFindObject("/Script/Engine.Default__GameplayStatics")
+local function set_focus_to_game_viewport()
+    local lib = StaticFindObject("/Script/UMG.Default__WidgetBlueprintLibrary")
     if lib and lib:IsValid() then
-        pcall(function() lib:SetGamePaused(pc, paused) end)
+        pcall(function() lib:SetFocusToGameViewport() end)
     end
+end
+
+local function set_panel_focused(focused)
+    if not panel_visible then focused = false end
+    panel_focused = focused and true or false
+    set_game_input_blocked(panel_focused)
+    if panel_focused then set_focus_to_game_viewport() end
+    update_umg()
 end
 
 local function get_viewport_scale(pc)
@@ -147,11 +150,8 @@ end
 
 local function set_panel(visible)
     panel_visible = visible
-    set_game_input_blocked(visible)
-    if not visible and paused_by_panel then
-        set_game_paused(false)
-        paused_by_panel = false
-    end
+    if not visible then panel_focused = false end
+    set_game_input_blocked(panel_focused and panel_visible)
     if visible then
         refresh_state()
         if state.login then active_field = (fields.server == "" and "server") or (fields.slot == "" and "slot") or "server" end
@@ -180,7 +180,7 @@ local function submit_chat()
 end
 
 local function append_text(text)
-    if not panel_visible then return end
+    if not panel_visible or not panel_focused then return end
     if state.login then
         if active_field == "server" or active_field == "slot" then
             if #fields[active_field] < 120 then fields[active_field] = fields[active_field] .. text end
@@ -194,7 +194,7 @@ local function append_text(text)
 end
 
 local function backspace()
-    if not panel_visible then return end
+    if not panel_visible or not panel_focused then return end
     local function trim(value)
         if #value == 0 then return value end
         return value:sub(1, -2)
@@ -208,7 +208,7 @@ local function backspace()
 end
 
 local function cycle_field()
-    if not state.login then return end
+    if not panel_visible or not panel_focused or not state.login then return end
     if active_field == "server" then active_field = "slot"
     elseif active_field == "slot" then active_field = "password"
     else active_field = "server" end
@@ -216,7 +216,7 @@ local function cycle_field()
 end
 
 local function on_return()
-    if not panel_visible then return end
+    if not panel_visible or not panel_focused then return end
     if state.login then
         if fields.server ~= "" and fields.slot ~= "" and (active_field == "password" or active_field == "slot") then
             submit_login()
@@ -225,18 +225,6 @@ local function on_return()
         end
     else
         submit_chat()
-    end
-end
-
-local function on_escape()
-    if panel_visible then
-        set_panel(false)
-    else
-        refresh_state()
-        set_panel(true)
-        paused_by_panel = true
-        set_game_paused(true)
-        update_umg()
     end
 end
 
@@ -381,7 +369,7 @@ local function ensure_umg()
         return widget
     end
     umg.panel_bg = register(panel_bg, 0, 0, PANEL_W, PANEL_H, 900, "panel")
-    umg.status = register(create_text(outer, "Archipelago  Status: Not Connected", 14), 18, 12, PANEL_W - 36, 26, 902, "panel")
+    umg.status = register(create_text(outer, "Archipelago  Status: Not Connected", 14), 18, 10, PANEL_W - 36, 22, 902, "panel")
     pcall(function() umg.status:SetAutoWrapText(true) end)
     local rows = {
         {id = "server", label = "Host:", y = ROW_Y.server},
@@ -392,20 +380,18 @@ local function ensure_umg()
     umg.field_bgs = {}
     umg.field_texts = {}
     for _, row in ipairs(rows) do
-        umg.labels[row.id] = register(create_text(outer, row.label, 12), 20, row.y + 7, 116, 20, 902, "login")
-        umg.field_bgs[row.id] = register(create_border(outer, {R=0.30, G=0.33, B=0.36, A=1}), 140, row.y, PANEL_W - 160, 30, 901, "login")
-        umg.field_texts[row.id] = register(create_text(outer, "", 12), 150, row.y + 6, PANEL_W - 180, 20, 902, "login")
+        umg.labels[row.id] = register(create_text(outer, row.label, 12), 20, row.y + 6, 116, 18, 902, "login")
+        umg.field_bgs[row.id] = register(create_border(outer, {R=0.30, G=0.33, B=0.36, A=1}), 140, row.y, PANEL_W - 160, 28, 901, "login")
+        umg.field_texts[row.id] = register(create_text(outer, "", 12), 150, row.y + 5, PANEL_W - 180, 18, 902, "login")
     end
-    umg.button_bg = register(create_border(outer, {R=0.40, G=0.43, B=0.46, A=1}), 20, BUTTON_Y, 110, 32, 901, "login")
-    umg.button_text = register(create_text(outer, "Connect", 12), 52, BUTTON_Y + 7, 90, 20, 902, "login")
-    umg.login_hint = register(create_text(outer, "Tab/Enter: next or connect   Esc: hide", 10), 145, BUTTON_Y + 8, PANEL_W - 165, 20, 902, "login")
-    umg.chat_text = register(create_text(outer, "", 11), 20, 50, PANEL_W - 40, 132, 902, "chat")
+    umg.button_bg = register(create_border(outer, {R=0.40, G=0.43, B=0.46, A=1}), 20, BUTTON_Y, 110, 30, 901, "login")
+    umg.button_text = register(create_text(outer, "Connect", 12), 52, BUTTON_Y + 6, 90, 18, 902, "login")
+    umg.login_hint = register(create_text(outer, "Click panel to interact", 10), 145, BUTTON_Y + 7, PANEL_W - 165, 18, 902, "login")
+    umg.chat_text = register(create_text(outer, "", 11), 20, 40, PANEL_W - 40, 116, 902, "chat")
     pcall(function() umg.chat_text:SetAutoWrapText(true) end)
-    umg.chat_input_bg = register(create_border(outer, {R=0.28, G=0.31, B=0.34, A=1}), 16, PANEL_H - 64, PANEL_W - 32, 32, 901, "chat")
-    umg.chat_input_text = register(create_text(outer, "> _", 12), 26, PANEL_H - 56, PANEL_W - 52, 22, 902, "chat")
-    umg.chat_hint = register(create_text(outer, "Enter: send   Esc: hide", 10), 20, PANEL_H - 26, PANEL_W - 40, 18, 902, "chat")
-    umg.compact_bg = register(create_border(outer, {R=0.12, G=0.14, B=0.16, A=0.82}), 0, 0, 460, 30, 900, "compact")
-    umg.compact_text = register(create_text(outer, "[AP] Starting Archipelago...  [Esc]", 11), 12, 5, 440, 22, 902, "compact")
+    umg.chat_input_bg = register(create_border(outer, {R=0.28, G=0.31, B=0.34, A=1}), 16, 162, PANEL_W - 32, 30, 901, "chat")
+    umg.chat_input_text = register(create_text(outer, "> ", 12), 26, 168, PANEL_W - 52, 20, 902, "chat")
+    umg.chat_hint = register(create_text(outer, "Click panel to interact", 10), 20, 196, PANEL_W - 40, 18, 902, "chat")
     position_umg()
     if not umg_created_reported then
         umg_created_reported = true
@@ -427,21 +413,16 @@ update_umg = function()
     if not umg then return end
     local login = state.login
     local show_panel = panel_visible
-    -- visibility
     for _, element in ipairs(umg.elements) do
         local group = element.group
         local visible = false
         if group == "panel" then visible = show_panel
-        elseif group == "compact" then visible = not show_panel
         elseif group == "login" then visible = show_panel and login
         elseif group == "chat" then visible = show_panel and not login
         end
         set_widget_visible(element.widget, visible)
     end
-    if not show_panel then
-        pcall(function() umg.compact_text:SetText(FText("[AP] " .. clean(state.status_text) .. "  [Esc]")) end)
-        return
-    end
+    if not show_panel then return end
     pcall(function() umg.status:SetText(FText("Archipelago  Status: " .. compact_status())) end)
     if login then
         local values = {
@@ -451,50 +432,93 @@ update_umg = function()
         }
         for _, id in ipairs({"server", "slot", "password"}) do
             local value = values[id]
-            if active_field == id then value = value .. "_" end
+            if panel_focused and active_field == id then value = value .. "_" end
             pcall(function() umg.field_texts[id]:SetText(FText(clean(value))) end)
-            local color = (active_field == id) and {R=0.36, G=0.43, B=0.50, A=1} or {R=0.28, G=0.31, B=0.34, A=1}
+            local active = panel_focused and active_field == id
+            local color = active and {R=0.36, G=0.43, B=0.50, A=1} or {R=0.28, G=0.31, B=0.34, A=1}
             pcall(function() umg.field_bgs[id]:SetBrushColor(color) end)
         end
+        local hint = panel_focused and "Tab/Enter: next or connect   Click outside: release" or "Click panel to interact"
+        pcall(function() umg.login_hint:SetText(FText(hint)) end)
     else
         local lines = {}
         local max_lines = 8
         local start_index = math.max(1, #state.messages - max_lines + 1)
         for index = start_index, #state.messages do lines[#lines + 1] = clean(state.messages[index]) end
         pcall(function() umg.chat_text:SetText(FText(table.concat(lines, "\n"))) end)
-        pcall(function() umg.chat_input_text:SetText(FText("> " .. clean(chat_input) .. "_")) end)
+        local suffix = panel_focused and "_" or ""
+        pcall(function() umg.chat_input_text:SetText(FText("> " .. clean(chat_input) .. suffix)) end)
+        local hint = panel_focused and "Enter: send   Click outside: release" or "Click panel to interact"
+        pcall(function() umg.chat_hint:SetText(FText(hint)) end)
     end
 end
 
 local function on_click()
     local mx, my = get_mouse_position()
-    if not mx then return end
+    if not mx or not panel_visible then return end
     local r = last_panel
-    if not panel_visible then
-        if r.w > 0 and mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + 36 then
-            set_panel(true)
-        end
+    local inside = mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + r.h
+    if not inside then
+        if panel_focused then set_panel_focused(false) end
         return
     end
-    if mx < r.x or mx > r.x + r.w or my < r.y or my > r.y + r.h then return end
-    set_game_input_blocked(true)
+    if not panel_focused then set_panel_focused(true) end
     if state.login then
         local field_y = my - r.y
         if mx >= r.x + 140 and mx <= r.x + r.w - 20 then
-            if field_y >= ROW_Y.server and field_y < ROW_Y.server + 30 then active_field = "server"
-            elseif field_y >= ROW_Y.slot and field_y < ROW_Y.slot + 30 then active_field = "slot"
-            elseif field_y >= ROW_Y.password and field_y < ROW_Y.password + 30 then active_field = "password" end
+            if field_y >= ROW_Y.server and field_y < ROW_Y.server + 28 then active_field = "server"
+            elseif field_y >= ROW_Y.slot and field_y < ROW_Y.slot + 28 then active_field = "slot"
+            elseif field_y >= ROW_Y.password and field_y < ROW_Y.password + 28 then active_field = "password" end
         end
-        if mx >= r.x + 20 and mx <= r.x + 130 and my >= r.y + BUTTON_Y and my <= r.y + BUTTON_Y + 32 then
+        if mx >= r.x + 20 and mx <= r.x + 130 and my >= r.y + BUTTON_Y and my <= r.y + BUTTON_Y + 30 then
             submit_login()
         end
-        update_umg()
     end
+    update_umg()
+end
+
+local function widget_is_visible(widget)
+    if not widget or not widget:IsValid() then return false end
+    local ok, vis = pcall(function() return widget:GetVisibility() end)
+    if ok and type(vis) == "number" then
+        return vis == 0 or vis == 3 or vis == 4
+    end
+    return true
+end
+
+local function get_pause_menu_open()
+    local pause_widget = FindFirstOf("Widget_PauseMenu_C")
+    local widget_present = pause_widget and pause_widget:IsValid() and true or false
+    local widget_visible = widget_present and widget_is_visible(pause_widget) or false
+    local player_state = FindFirstOf("BP_FarMechPlayerState_C")
+    local in_menu = false
+    if player_state and player_state:IsValid() then
+        local ok, value = pcall(function() return player_state.IsInMenu end)
+        if ok then in_menu = value and true or false end
+    end
+    local pc = FindFirstOf("FarMechPlayerController")
+    local game_paused = false
+    if pc and pc:IsValid() then
+        local lib = StaticFindObject("/Script/Engine.Default__GameplayStatics")
+        if lib and lib:IsValid() then
+            local ok, value = pcall(function() return lib:IsGamePaused(pc) end)
+            if ok then game_paused = value and true or false end
+        end
+        local ok_gm, menu = pcall(function() return pc.GameMenu end)
+        if ok_gm and menu and menu:IsValid() then
+            local ok_name, name = pcall(function() return menu:GetFullName() end)
+            if ok_name and type(name) == "string" and name:find("PauseMenu") then
+                return true, "pc.GameMenu"
+            end
+        end
+    end
+    if widget_visible then return true, "pause_widget" end
+    if in_menu and game_paused then return true, "player_state+paused" end
+    return false, "widget=" .. tostring(widget_present) .. "/" .. tostring(widget_visible) .. " in_menu=" .. tostring(in_menu) .. " paused=" .. tostring(game_paused)
 end
 
 local function bind_keys()
     RegisterKeyBind(Key.LEFT_MOUSE_BUTTON, on_click)
-    RegisterKeyBind(Key.ESCAPE, on_escape)
     RegisterKeyBind(Key.RETURN, on_return)
     RegisterKeyBind(Key.TAB, cycle_field)
     RegisterKeyBind(Key.BACKSPACE, backspace)
@@ -522,10 +546,10 @@ local function bind_keys()
 end
 
 local function panel_geometry(sx, sy)
-    local panel_w = math.min(620, math.max(360, sx - 80))
-    local panel_h = math.min(420, math.max(260, sy - 160))
-    local x = math.max(24, sx - panel_w - 36)
-    local y = math.max(24, 48)
+    local panel_w, panel_h = PANEL_W, PANEL_H
+    local x = math.max(24, sx - panel_w - PANEL_MARGIN)
+    local y = PANEL_TOP
+    if y + panel_h > sy - 24 then y = math.max(24, sy - panel_h - 24) end
     return x, y, panel_w, panel_h
 end
 
@@ -542,15 +566,7 @@ local function draw(hud, sx, sy)
     local warn = {R=0.92, G=0.72, B=0.25, A=1.0}
     local bad = {R=0.95, G=0.43, B=0.43, A=1.0}
 
-    if not panel_visible then
-        local status_color = muted
-        if state.status_state == "connected" then status_color = good
-        elseif state.status_state == "connecting" then status_color = warn
-        elseif state.status_state == "error" or state.status_state == "validation_error" then status_color = bad end
-        hud:DrawRect(bg, status_bar.x, status_bar.y, status_bar.w, status_bar.h)
-        hud:DrawText("[AP] " .. clean(state.status_text) .. "  [Esc / click]", status_color, status_bar.x + 12, status_bar.y + 7, nil, 1.0, false)
-        return
-    end
+    if not panel_visible then return end
 
     hud:DrawRect(bg, x, y, panel_w, panel_h)
     hud:DrawRect(header, x, y, panel_w, 34)
@@ -666,18 +682,19 @@ install_hud_hook()
 LoopInGameThreadWithDelay(250, function()
     install_hud_hook()
     ensure_hud()
-    refresh_state()
     local ui = ensure_umg()
-    local ui_ready = (ui ~= nil) or hook_seen
-    if state.login then
-        if not login_ui_active and ui_ready then
+    local pause_open, pause_source = get_pause_menu_open()
+    if pause_open ~= last_pause_open then
+        last_pause_open = pause_open
+        debug_log("pause menu " .. (pause_open and "opened" or "closed") .. " source=" .. tostring(pause_source))
+        if pause_open then
+            refresh_state()
             set_panel(true)
-            active_field = "server"
-            login_ui_active = true
+        else
+            set_panel(false)
         end
-    else
-        if login_ui_active then set_panel(false) end
-        login_ui_active = false
+    elseif pause_open then
+        refresh_state()
     end
     if ui then
         position_umg()

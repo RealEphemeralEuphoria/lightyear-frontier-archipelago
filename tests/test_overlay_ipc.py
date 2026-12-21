@@ -41,6 +41,10 @@ class MailboxTests(unittest.TestCase):
         self.assertIn('lightyear-frontier-archipelago', rendered)
         self.assertIn('requests', rendered)
         self.assertIn('SetAnchors', rendered)
+        self.assertIn('Widget_PauseMenu_C', rendered)
+        self.assertIn('panel_focused', rendered)
+        self.assertNotIn('SetGamePaused', rendered)
+        self.assertNotIn('Key.F7', rendered)
         self.assertNotIn('lightyear-archipelago\\\\data', rendered)
 
 

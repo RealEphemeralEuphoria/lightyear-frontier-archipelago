@@ -57,19 +57,21 @@ the hidden client launcher, and needs no server, slot, or save arguments.
 Keep your existing UE4SS Steam launch option (for example
 `WINEDLLOVERRIDES="dwmapi=n,b" %command% -d3d12`); the installer does not
 change it. Launch Lightyear Frontier normally from Steam. The client starts
-automatically with the game. On first use, the in-game Archipelago panel opens and asks for
-the server, slot, and password. Press Enter to move between fields or connect;
-the connection is saved for that world only after a successful connection, and
-later launches connect automatically with those last known good values. If a
-saved connection fails, the panel reopens with the saved values and reports the
+automatically with the game. Open the game pause menu with `Escape` to see the
+in-game Archipelago panel. On first use, click the panel to interact with its
+server, slot, and password fields; press Enter to move between fields or
+connect. Click outside the panel to release keyboard input back to the pause
+menu. The connection is saved for that world only after a successful connection,
+and later launches connect automatically with those last known good values. If
+a saved connection fails, the pause menu panel shows the saved values and an
 error so you can check whether the room address changed.
 
-While playing, press `Escape` to pause the game and open the panel, type a
-message, and press Enter to send it. Press `Escape` again to hide the panel and
-resume. Local commands such as `/help`, `/players`, `/status`, and `/quit` work
-in the panel, and server commands start with `!`. The panel shows connection
-status and the Archipelago event feed, including chat and item send/receive,
-location, hint, and goal messages. It uses the Unreal HUD inside the game; no
+While the pause menu is open, click the chat panel to type a message and press
+Enter to send it. Local commands such as `/help`, `/players`, `/status`, and
+`/quit` work in the panel, and server commands start with `!`. The panel shows
+connection status and the Archipelago event feed, including chat and item
+send/receive, location, hint, and goal messages. It only appears and accepts
+input while the pause menu is open. It uses the Unreal HUD inside the game; no
 terminal or external overlay is needed.
 
 The client requests a save after receiving an unlock and periodically to send
