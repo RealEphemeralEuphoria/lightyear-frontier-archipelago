@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -24,6 +25,15 @@ def _copy_release_sources(destination: pathlib.Path) -> None:
         )
 
 
+def _extract_archive(path: pathlib.Path, destination: pathlib.Path) -> None:
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as archive:
+            archive.extractall(destination)
+    else:
+        with tarfile.open(path, 'r:gz') as archive:
+            archive.extractall(destination)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform', required=True, choices=('linux-x64', 'windows-x64'))
@@ -33,9 +43,9 @@ def main(argv=None) -> int:
         temp = pathlib.Path(tmp)
         release = temp / 'release'
         release.mkdir()
-        _copy_release_sources(release)
-        with tarfile.open(args.archive.resolve(), 'r:gz') as archive:
-            archive.extractall(release)
+        _extract_archive(args.archive.resolve(), release)
+        if not (release / 'client').is_dir():
+            _copy_release_sources(release)
         runtime_dir = release / 'runtime' / args.platform
         bundle = validate_runtime_bundle(runtime_dir, platform=args.platform, root=release, self_test=True)
         if os.name != 'nt' and not os.access(bundle.interpreter, os.X_OK):

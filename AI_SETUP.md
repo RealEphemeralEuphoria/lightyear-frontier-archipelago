@@ -10,13 +10,15 @@ mod files through the installer.
 ```
 
 1. Close the game and back up your saves.
-2. Get the matching `.apworld`, or run `./lightyear build`.
-3. Run `./lightyear install` on Linux/Proton or `install.bat` on Windows.
-4. Launch from Steam, open the pause menu with `Escape`, and enter the server,
+2. Download the release bundle for the platform from GitHub Releases and
+   extract it, or use the source checkout and package the runtime with
+   `python scripts/package_runtime.py --platform linux-x64` (or `windows-x64` /
+   `all`).
+3. Get the matching `.apworld`, or run `./lightyear build`.
+4. Run `./lightyear install` on Linux/Proton or `install.bat` on Windows.
+5. Launch from Steam, open the pause menu with `Escape`, and enter the server,
    slot, and password.
-5. To uninstall, run `./lightyear uninstall --undo <manifest>` or
+6. To uninstall, run `./lightyear uninstall --undo <manifest>` or
    `install.bat --undo <manifest>` with the manifest path from install.
 
-If the runtime is missing in a source checkout, run
-`python scripts/package_runtime.py --platform linux-x64` (or `windows-x64` /
-`all`). Mac is unsupported. Windows is unverified in game.
+Mac is unsupported. Windows is unverified in game.

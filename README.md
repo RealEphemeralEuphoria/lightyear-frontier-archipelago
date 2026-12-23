@@ -13,8 +13,9 @@ implemented but has not been tested in game yet.
 You need:
 
 - Lightyear Frontier 1.0 on Windows or Linux/Proton, with UE4SS installed.
-- The release bundle. It includes everything the game needs, so you do not need
-  Python.
+- A release bundle for your platform from
+  [Releases](https://github.com/RealEphemeralEuphoria/lightyear-frontier-archipelago/releases).
+  It includes everything the game needs, so you do not need Python.
 - A new save, plus the server address and player name from your host. Use the
   same version as your host.
 
@@ -29,10 +30,14 @@ If your save is somewhere else, set `LIGHTYEAR_SAVE_DIR` to the folder.
 
 ## Install and play
 
+Download `lightyear-linux-x64.tar.gz` or `lightyear-windows-x64.zip` from
+[Releases](https://github.com/RealEphemeralEuphoria/lightyear-frontier-archipelago/releases)
+and extract it. Then:
+
 1. Start the game, create a new world, and save once. Close the game.
-2. Run `./lightyear install` on Linux/Proton, or run `install.bat` on Windows.
-   This installs the game mods and the hidden Archipelago client. It does not
-   need your server or save details.
+2. Run `./lightyear install` on Linux/Proton, or run `install.bat` on Windows
+   from the extracted folder. This installs the game mods and the hidden
+   Archipelago client. It does not need your server or save details.
 3. Launch the game normally from Steam. Keep your existing UE4SS launch option
    unchanged.
 4. Open the pause menu with `Escape`. Click the Archipelago panel and enter the
